@@ -95,6 +95,15 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.4.17
+
+- **A one-time "New" bar after an update.** When a release adds something you might not find on your own, a thin bar under the title says what it is, with a **What's new** link and a **✕** to close it. It shows once per update on each device, never to a first-time visitor, and it isn't part of **Back up & restore**.
+- **A permanent What's new link.** The footer at the bottom of every tab now reads **Back up & restore · Help & guides · What's new · Send feedback**, so you can open the latest notes any time.
+
+## What's new in v4.4.16
+
+- **Large text fits narrow screens.** With **Text size: Large** (and especially with Safari's page zoom turned up), a few things ran past the edge of the screen. **Back up & restore** now fits its button, the **Uncheck all / Expand / Collapse** row wraps instead of pushing the page sideways, and the **Limits** boxes in Settings drop under their label when there is no room.
+
 ## What's new in v4.4.15
 
 - **Text size: Normal or Large.** In **Settings → Preferences**, under **Appearance**, the new **Text size** row makes all the text about 20% bigger on every screen. It is remembered on that device and included in **Back up & restore**. Saved PDFs and flight records still use the PDF layout choice.
