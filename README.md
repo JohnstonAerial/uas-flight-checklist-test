@@ -99,7 +99,7 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ## What's new in v4.4.18
 
-- **Settings folds open and shut.** **Display**, **Limits**, **Your info** and **PDF** are now tappable headings. **Display** starts open; the others start closed with a one-line summary, such as *Wind 24/28 mph · Kp 4/5*. Your choice is remembered on that device. The gear on the Wind, Temperature and Kp tiles and **Edit drones & limits** still jump straight to Limits.
+- **Settings folds open and shut.** **Display**, **Limits**, **Flight records** (formerly *Your info*) and **PDF** are now tappable headings. **Display** starts open; the others start closed with a one-line note of what is inside, such as *Drones, wind, Kp, temperature*. Your choice is remembered on that device. The gear on the Wind, Temperature and Kp tiles and **Edit drones & limits** still jump straight to Limits.
 - **Shorter drone list.** One line per drone. A drone shows numbers only where it differs from the default, otherwise *same as default*. **Use & edit** is now **Edit limits**.
 - **Fits narrow screens and Large text.** The **°F** on the Cold and Heat rows, the air traffic buttons, the **Default pilot / drone / reg. #** boxes, **Where you fly** and **Your checklist & tab** no longer run past the edge or cut off.
 - **Shorter intro.** The save and sync note sits behind a small **About saving** line. **Hide explanations** now reads **Hide setting descriptions**.
