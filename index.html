@@ -3728,7 +3728,7 @@ function bigTextApply() {
 function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else localStorage.removeItem(BT_KEY); } catch (e) {} bigTextApply(); }
 bigTextApply();
 // 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own.
-var NEW_ID = '4.4.17', NEW_KEY = 'uasNewSeen';
+var NEW_ID = '4.4.18', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="github.com"]'); const h = a ? (a.getAttribute('href') || '') : ''; return h.replace(/#.*$/, '') + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
@@ -3742,7 +3742,7 @@ function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="gith
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New:</b> Text size in Settings, a pick list for batteries, SD cards and filters, and tap any hour in the forecast for details. <a href="#" target="_blank" rel="noopener">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New:</b> Settings groups now fold open and shut. Tap Limits, Flight records or PDF to open them. <a href="#" target="_blank" rel="noopener">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
   const a = bar.querySelector('a'); a.onclick = () => { a.href = newHelpUrl(); setTimeout(done, 0); };
