@@ -1106,7 +1106,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .check-icon { width: 10px; height: 10px; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
-  /* 4.5a: Shot Cards tab (cards come from files you import; nothing is built in) */
+  /* 4.5b: Shot Cards tab (cards come from files you import; nothing is built in) */
   .tab.tab-shot[hidden] { display: none; }
   #shotcards { display: none; padding: 0 0 28px; }
   body.view-ck.shots-on #shotcards { display: block; }
@@ -1135,10 +1135,11 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-h { margin: 0; font-size: 22px; line-height: 1.2; }
   .shot-sub { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
   .shot-intro { color: var(--text-muted); font-size: 14px; }
-  .shot-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+  .shot-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
   .shot-key div { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
   .shot-key b { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
-  .shot-key span { display: block; font-size: 20px; font-weight: 800; color: var(--link); white-space: nowrap; }
+  .shot-key span { display: block; font-size: 20px; font-weight: 800; color: var(--link); white-space: nowrap; line-height: 1.2; }
+  .shot-key span.long { font-size: 16px; white-space: normal; overflow-wrap: anywhere; }
   .shot-prog { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
   .shot-prog i { flex: 1; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; display: block; }
   .shot-prog i u { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; text-decoration: none; }
@@ -1170,7 +1171,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5a</p>
+      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5b</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -6615,7 +6616,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
 })();
 </script>
 <script>
-/* 4.5a: Shot Cards. Cards are imported from .json files and kept in this browser only. Nothing is built in. */
+/* 4.5b: Shot Cards. Cards are imported from .json files and kept in this browser only. Nothing is built in. */
 (function () {
   'use strict';
   var KEY = 'uasShotCards', TKEY = 'uasShotTicks';
@@ -6654,7 +6655,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     return { id: id, title: title, intro: str(o.intro, 400), tags: tags, settings: set, sections: secs };
   }
   function persist() { return jset(KEY, cards) && jset(TKEY, ticks); }
-  function short(v) { return String(v).replace(/\s*seconds?\b/g, ' s'); }
+  function short(v) { return String(v).replace(/\s*seconds?\b/g, 's').replace(/(\d)\s+s\b/g, '$1s').replace(/(\d)\s+to\s+(?=[\d1])/g, '$1\u2013'); }
   function split(t) { var m = t.match(/^(.*?)\s*\((.*)\)\s*$/); return m ? { main: m[1], sub: m[2] } : { main: t, sub: '' }; }
   function text(c) {
     return (c.title + ' ' + c.intro + ' ' + c.tags.join(' ') + ' ' + c.settings.map(function (p) { return p[0] + ' ' + p[1]; }).join(' ') + ' ' +
@@ -6714,7 +6715,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bk.onclick = function () { st.id = ''; render(); window.scrollTo(0, 0); }; wrap.appendChild(bk);
     var t = split(c.title), hd = el('div'); hd.appendChild(el('h2', 'shot-h', t.main)); if (t.sub) hd.appendChild(el('div', 'shot-sub', t.sub)); wrap.appendChild(hd);
     if (c.intro) wrap.appendChild(el('div', 'shot-intro', c.intro));
-    if (c.settings.length) { var key = el('div', 'shot-key'); c.settings.forEach(function (p) { var d = el('div'); d.appendChild(el('b', null, p[0])); d.appendChild(el('span', null, short(p[1]))); key.appendChild(d); }); wrap.appendChild(key); }
+    if (c.settings.length) { var key = el('div', 'shot-key'); c.settings.forEach(function (p) { var d = el('div'); var sv = short(p[1]), sp = el('span', sv.length > 10 ? 'long' : null, sv); d.appendChild(el('b', null, p[0])); d.appendChild(sp); key.appendChild(d); }); wrap.appendChild(key); }
     var total = 0; c.sections.forEach(function (s) { s.items.forEach(function (i) { if (i.t === 'step') total++; }); });
     var done = new Set(Array.isArray(ticks[c.id]) ? ticks[c.id] : []);
     var pr = el('div', 'shot-prog'), bar = el('i'), fill = el('u'), lab = el('span'), un = el('button', 'shot-link', 'Uncheck all'); un.type = 'button';
