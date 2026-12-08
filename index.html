@@ -6805,7 +6805,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     b1.appendChild(field('Short description (optional)', d.intro, true, function (v) { d.intro = v; }));
     b1.appendChild(field('Tags, separated by commas (optional)', d.tags, false, function (v) { d.tags = v; }));
     var rl = el('label', 'shot-ed-ref'), rc = el('input'); rc.type = 'checkbox'; rc.checked = !!d.ref; rc.onchange = function () { d.ref = rc.checked; };
-    rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: open every section and skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
+    rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
     var b2 = el('div', 'shot-card shot-ed-box'); ed.appendChild(b2);
     b2.appendChild(el('b', null, 'Quick settings'));
     b2.appendChild(el('div', 'shot-ed-hint', 'Big tiles at the top of the card, such as ISO and 100. Up to 8.'));
