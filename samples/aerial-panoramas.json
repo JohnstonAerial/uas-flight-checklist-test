@@ -43,7 +43,7 @@
     },
     {
      "t": "step",
-     "v": "Custom (called Free Panorama on some drones): lets you set up your own panorama instead of using a preset. Check your app to see what you can choose. Names and options differ between drones."
+     "v": "Free Panorama: lets you set up your own panorama instead of using a preset. Check your app to see what you can choose. Options differ between drones."
     },
     {
      "t": "step",
@@ -139,7 +139,7 @@
     },
     {
      "t": "step",
-     "v": "If your drone's Custom or Free panorama mode allows the tele camera, try it first. If not, shoot rows by hand."
+     "v": "If your drone's Free Panorama mode allows the tele camera, try it first. If not, shoot rows by hand."
     },
     {
      "t": "step",
