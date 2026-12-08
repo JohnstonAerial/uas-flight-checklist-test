@@ -43,7 +43,7 @@
     },
     {
      "t": "step",
-     "v": "Free Panorama: lets you set up your own panorama instead of using a preset. Check your app to see what you can choose. Options differ between drones."
+     "v": "Free Panorama: on some drones you set a start position and an end position, and it covers the scene between them, up and down and side to side. It works like a custom mode. Check your app to see what you can choose. Options differ between drones."
     },
     {
      "t": "step",
@@ -139,7 +139,7 @@
     },
     {
      "t": "step",
-     "v": "If your drone's Free Panorama mode allows the tele camera, try it first. If not, shoot rows by hand."
+     "v": "Check which of your drone's panorama modes allow the tele camera. On some drones only Free Panorama does, and the preset modes stay on the main camera. Try the tele in a mode that allows it first. If none does, shoot rows by hand."
     },
     {
      "t": "step",
