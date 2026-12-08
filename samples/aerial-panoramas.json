@@ -1,0 +1,168 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "aerial-panoramas-generic",
+ "title": "Aerial Panoramas (any drone)",
+ "intro": "Wide, vertical and 360 sphere panoramas that stitch cleanly. Lock your exposure, stay still, and overlap your frames. Run the preflight checklist first.",
+ "tags": [
+  "Stills"
+ ],
+ "settings": [
+  [
+   "Exposure",
+   "Manual, locked"
+  ],
+  [
+   "Format",
+   "RAW"
+  ],
+  [
+   "Focus",
+   "Infinity"
+  ],
+  [
+   "Overlap",
+   "30–50%"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Pick the type",
+   "items": [
+    {
+     "t": "step",
+     "v": "Wide pano: a row of photos left to right. Good for skylines and landscapes."
+    },
+    {
+     "t": "step",
+     "v": "Vertical pano: a column of photos, bottom to top. Good for tall buildings and tall subjects."
+    },
+    {
+     "t": "step",
+     "v": "180° or sphere: your drone's automatic mode shoots dozens of photos and stitches a full view. Good for 360 viewers and little planets."
+    },
+    {
+     "t": "step",
+     "v": "Gigapixel: many tele photos in rows and columns. Slow, but very detailed. It needs still air and still subjects."
+    }
+   ]
+  },
+  {
+   "h": "Choose the moment",
+   "items": [
+    {
+     "t": "step",
+     "v": "Even light is easiest. Overcast or the hour around sunrise and sunset keeps exposure similar all the way around."
+    },
+    {
+     "t": "step",
+     "v": "Avoid moving subjects: people, cars, boats, fast clouds and water. They show up as ghosts in the stitch."
+    },
+    {
+     "t": "step",
+     "v": "Midday sun can make the sun side much brighter than the shade side. Plan brackets or pick a better time."
+    },
+    {
+     "t": "step",
+     "v": "Calm air matters. A panorama takes minutes, and wobble causes stitch errors."
+    }
+   ]
+  },
+  {
+   "h": "Camera settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Manual exposure. Set it once and do not change it. Auto exposure changes between frames and leaves visible seams."
+    },
+    {
+     "t": "step",
+     "v": "Fixed white balance and lowest ISO."
+    },
+    {
+     "t": "step",
+     "v": "Lock focus on infinity or on a distant subject. Check one frame at full zoom."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW so you can stitch with the most detail. If your drone's automatic mode only makes JPEG, you can also shoot a manual set."
+    },
+    {
+     "t": "step",
+     "v": "If the scene is bright in one direction and dark in another, take brackets. Set it up before the run starts."
+    }
+   ]
+  },
+  {
+   "h": "Taking it",
+   "items": [
+    {
+     "t": "step",
+     "v": "Get to the altitude you want and hover. Above about 100 feet, close objects cause fewer stitching problems."
+    },
+    {
+     "t": "step",
+     "v": "Keep clear of nearby objects. Anything close to the drone looks different from each frame, which is called parallax, and it stitches badly."
+    },
+    {
+     "t": "step",
+     "v": "Automatic mode: start it, keep the drone in view, and do not touch the sticks until it finishes."
+    },
+    {
+     "t": "step",
+     "v": "Manual wide pano: turn the drone, not the gimbal, with about 30 to 50 percent overlap from frame to frame. Level the horizon first."
+    },
+    {
+     "t": "step",
+     "v": "Manual vertical pano: shoot in portrait orientation if you can, and tilt the gimbal in small steps with the same overlap."
+    },
+    {
+     "t": "step",
+     "v": "For a sphere, include the straight-down view so the bottom is covered."
+    },
+    {
+     "t": "step",
+     "v": "Take a second pass if the first one had a gust or a passing person."
+    }
+   ]
+  },
+  {
+   "h": "Stitching",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use your drone's app, or stitch RAW files in Lightroom's Photo Merge, PTGui or Hugin."
+    },
+    {
+     "t": "step",
+     "v": "Check the result at full size. Look for ghosts, misaligned lines and exposure steps."
+    },
+    {
+     "t": "step",
+     "v": "Mask or replace moving things, such as people and cars, with a clean frame from the set."
+    },
+    {
+     "t": "step",
+     "v": "For 360 viewers, the file needs 360 metadata. Some apps add it for you, and others need a tool."
+    }
+   ]
+  },
+  {
+   "h": "Safe flying",
+   "items": [
+    {
+     "t": "step",
+     "v": "A sphere takes several minutes. Check the battery before you start and keep a safe reserve."
+    },
+    {
+     "t": "step",
+     "v": "Keep the drone in sight. Do not rely on the screen while the camera turns."
+    },
+    {
+     "t": "step",
+     "v": "Do not fly over people or roads for the long hover."
+    }
+   ]
+  }
+ ]
+}
