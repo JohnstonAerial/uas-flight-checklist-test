@@ -1192,7 +1192,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5c</p>
+      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5d</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -3403,7 +3403,7 @@ function xferWarm(el) {
   xferEncode(snap).then(code => { xferPre = { key, code }; }).catch(() => {});
 }
 // Back-up reminder: shown under the Settings / Back up & restore buttons after anything that a backup carries is changed
-const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme'];
+const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
 let bkReady = false;
 setTimeout(() => { bkReady = true; }, 2000);
 // ?notrack on the address turns off the back-up reminder (and, on the public site, Cloudflare counting); ?track turns both back on
@@ -3453,6 +3453,7 @@ function xferSnapshot(withProgress) {
     let v = null; try { v = localStorage.getItem(k); } catch (e) {}
     if (v !== null) data[k] = v;
   });
+  try { const sc = localStorage.getItem('uasShotCards'); if (sc && sc !== '[]') data.uasShotCards = sc; } catch (e) {}   // shot cards ride along in every backup; ticks do not
   return { app: 'uas-checklist', v: 1, at: Date.now(), data };
 }
 function b64enc(bytes) { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -3555,9 +3556,12 @@ function xferApply(el, obj) {
     } catch (e) {}
     if (!ok) { delete data[XFER_PROGRESS]; note = ' The progress in this backup has already expired, so it will be left out.'; }
   }
+  let shotN = 0; const shotRaw = obj.data.uasShotCards;
+  if (typeof shotRaw === 'string' && shotRaw.length < 2500000 && window.shotMerge) { try { const a = JSON.parse(shotRaw); if (Array.isArray(a)) shotN = a.length; } catch (e) {} }
   const withProg = XFER_PROGRESS in data;
   const when = obj.at ? new Date(obj.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'an earlier time';
-  if (!confirm('Replace this browser\'s settings' + (withProg ? ' and progress' : '') + ' with the backup from ' + when + '?' + note)) return;
+  if (!confirm('Replace this browser\'s settings' + (withProg ? ' and progress' : '') + ' with the backup from ' + when + '?' + (shotN ? ' Its ' + shotN + (shotN === 1 ? ' shot card' : ' shot cards') + ' will be added or updated. No cards here are removed.' : '') + note)) return;
+  if (shotN) { try { window.shotMerge(JSON.parse(shotRaw)); } catch (e) {} }
   XFER_KEYS.forEach(k => {
     if (k === XFER_PROGRESS && !withProg) return;               // no progress in the backup: keep what is here
     try { if (k in data) localStorage.setItem(k, data[k]); else localStorage.removeItem(k); } catch (e) {}
@@ -6869,6 +6873,17 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     document.body.classList.add('shots-on'); render(); window.scrollTo(0, 0);
   };
   window.shotClose = function () { document.body.classList.remove('shots-on'); };
+  // Used by Restore: add or update cards by id, never remove any
+  window.shotMerge = function (arr) {
+    if (!Array.isArray(arr)) return 0; var n = 0;
+    var fresh = jget(KEY, []); if (Array.isArray(fresh)) cards = fresh;   // another tab may have changed the cards
+    arr.forEach(function (raw) {
+      var c = clean(raw); if (!c) return;
+      var i = cards.findIndex(function (x) { return x.id === c.id; });
+      if (i >= 0) { cards[i] = c; n++; } else if (cards.length < 300) { cards.push(c); n++; }
+    });
+    persist(); return n;
+  };
   // Import and export live in Settings > Back up & restore
   var fin = el('input'); fin.type = 'file'; fin.multiple = true; fin.accept = '.json,application/json'; fin.hidden = true; document.body.appendChild(fin);
   function say(msg, bad) { document.querySelectorAll('.shot-bak-msg').forEach(function (m) { m.textContent = msg; m.className = 'xfer-msg shot-bak-msg' + (bad ? ' bad' : ''); }); }
@@ -6924,7 +6939,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var ex = el('button', 'cust-btn shot-bak-ex', 'Export cards'); ex.type = 'button'; ex.onclick = doExport;
     row.appendChild(imp); row.appendChild(ex); bb.appendChild(row);
     var row2 = el('div', 'xfer-btns rc'); var rm = el('button', 'cust-btn shot-bak-rm', 'Remove all shot cards'); rm.type = 'button'; rm.onclick = removeAll; row2.appendChild(rm); bb.appendChild(row2);
-    bb.appendChild(el('div', 'xfer-hint', 'Pick one or more card files (.json). A card with the same id is updated. Cards you make or import stay on this device only and are not part of the normal backup, so keep your card files.'));
+    bb.appendChild(el('div', 'xfer-hint', 'Pick one or more card files (.json). A card with the same id is updated. Cards you make or import stay on this device. They are included when you Save file, Copy code or Share a backup, so keep backup files to yourself. Export cards saves just the cards.'));
     var msg = el('div', 'xfer-msg shot-bak-msg'); msg.setAttribute('aria-live', 'polite'); bb.appendChild(msg);
   });
   sync();
