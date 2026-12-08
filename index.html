@@ -1158,6 +1158,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-step input:checked::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
   .shot-step input:checked + span { color: var(--text-muted); text-decoration: line-through; }
   .shot-step span { font-size: 15px; line-height: 1.4; }
+  .shot-tools { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
   .shot-ref { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.4; }
   .shot-ref:last-child { border-bottom: 0; }
   .shot-ed-ref { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-muted); margin-top: 6px; }
@@ -1211,7 +1212,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5k</p>
+      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5l</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -6893,8 +6894,10 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     if (!cards.length) {
       var em = el('div', 'shot-card shot-empty'); em.appendChild(el('b', null, 'No shot cards yet'));
       em.appendChild(document.createTextNode('A shot card is a short checklist for one kind of shot, like a sunset timelapse. Make your own, or start from a sample.'));
-      var er = el('div', 'shot-row'); var sb = el('button', 'shot-btn', 'Add sample cards'); sb.type = 'button'; sb.onclick = openPicker; er.appendChild(sb); em.appendChild(er);
-      em.appendChild(el('small', null, 'Have card files? Import them in Settings, under Back up & restore.'));
+      var er = el('div', 'shot-row'); var sb = el('button', 'shot-btn', 'Add sample cards'); sb.type = 'button'; sb.onclick = openPicker; er.appendChild(sb);
+      var ib = el('button', 'shot-btn pri', 'Import card files'); ib.type = 'button'; ib.onclick = function () { fin.click(); }; er.appendChild(ib); em.appendChild(er);
+      em.appendChild(el('small', null, 'Have a full backup instead? Restore it in Settings.'));
+      var bl = el('button', 'shot-link', 'Back up & restore in Settings \u203A'); bl.type = 'button'; bl.onclick = goBackup; em.appendChild(bl);
       wrap.appendChild(em); return;
     }
     var s = el('input', 'shot-search'); s.type = 'search'; s.placeholder = 'Search cards or settings'; s.value = st.q; s.setAttribute('aria-label', 'Search shot cards');
@@ -6923,6 +6926,17 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     }
     s.oninput = function () { st.q = s.value.trim(); paint(); };
     paint();
+    var ft = el('div', 'shot-card shot-tools'); wrap.appendChild(ft);
+    ft.appendChild(el('b', null, 'Back up or move your cards'));
+    var fr = el('div', 'shot-row');
+    var im2 = el('button', 'shot-btn', 'Import cards\u2026'); im2.type = 'button'; im2.onclick = function () { fin.click(); };
+    var ex2 = el('button', 'shot-btn', 'Export cards'); ex2.type = 'button'; ex2.onclick = doExport;
+    fr.appendChild(im2); fr.appendChild(ex2); ft.appendChild(fr);
+    var bl2 = el('button', 'shot-link', 'Full back up & restore in Settings \u203A'); bl2.type = 'button'; bl2.onclick = goBackup; ft.appendChild(bl2);
+  }
+  function goBackup() {
+    window.shotClose(); setView('set'); setSection('tg-bak');
+    setTimeout(function () { var h = document.querySelector('.panel.active .bk-h, .bk-h'); var all = document.querySelectorAll('.bk-h'); for (var i = 0; i < all.length; i++) if (all[i].offsetParent) { h = all[i]; break; } if (h) h.scrollIntoView({ block: 'start' }); }, 80);
   }
   function detail(wrap, c) {
     var bk = el('button', 'shot-back', '‹ All cards'); bk.type = 'button';
@@ -7014,6 +7028,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (bad) m += ' ' + bad + (bad === 1 ? ' file or card' : ' files or cards') + ' could not be read.';
       if (!ok) m += ' This browser would not save them. Storage may be full or blocked.';
       say(m, !n || !ok || !!bad, true);
+      if (document.body.classList.contains('shots-on') && !st.edit && !st.id) render();   // show the message on the Shot Cards tab too
     });
   };
   function doExport() {
