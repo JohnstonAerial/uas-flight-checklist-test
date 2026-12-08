@@ -43,6 +43,10 @@
     },
     {
      "t": "step",
+     "v": "Custom (called Free Panorama on some drones): lets you set up your own panorama instead of using a preset. Check your app to see what you can choose. Names and options differ between drones."
+    },
+    {
+     "t": "step",
      "v": "Gigapixel: DJI has no gigapixel mode, so you build one from many tele photos taken in rows and columns. It needs still air and still subjects."
     }
    ]
@@ -135,7 +139,7 @@
     },
     {
      "t": "step",
-     "v": "If your drone's panorama modes allow the tele camera, use them. If not, shoot rows by hand."
+     "v": "If your drone's Custom or Free panorama mode allows the tele camera, try it first. If not, shoot rows by hand."
     },
     {
      "t": "step",
