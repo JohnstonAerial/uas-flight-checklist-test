@@ -1182,6 +1182,14 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-ed-msg:empty { display: none; }
   .shot-ed-hint { color: var(--text-muted); font-size: 12px; }
   .shot-bak-msg:empty { display: none; }
+  .shot-msg:not(:empty) { margin: 4px 16px 14px; padding: 11px 14px; border: 1px solid var(--green); border-radius: 10px; background: var(--green-light); font-weight: 600; font-size: 14px; line-height: 1.35; }
+  .shot-msg.bad:not(:empty) { border-color: #e0301e; background: rgba(224,48,30,.08); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot-msg.bad:not(:empty) { border-color: #ff3b30; background: rgba(255,59,48,.10); } }
+  :root[data-theme="dark"] .shot-msg.bad:not(:empty) { border-color: #ff3b30; background: rgba(255,59,48,.10); }
+  .shot-count { font-size: 13px; color: var(--text-muted); padding: 0 16px 8px; margin: 0; }
+  .shot-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border: 1px solid var(--green); border-radius: 12px; background: var(--green-light); font-weight: 600; font-size: 14px; }
+  .shot-note.bad { border-color: #e0301e; background: rgba(224,48,30,.08); }
+  .shot-note button { font: inherit; min-width: 44px; min-height: 44px; background: none; border: 0; color: var(--text-muted); font-size: 16px; cursor: pointer; }
   @media print { #shotcards, .tab-shot { display: none !important; } }
 </style>
 </head>
@@ -1192,7 +1200,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5d</p>
+      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5e</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -6645,7 +6653,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
 (function () {
   'use strict';
   var KEY = 'uasShotCards', TKEY = 'uasShotTicks';
-  var cards = [], ticks = {}, st = { id: '', q: '', tag: '', edit: null };
+  var cards = [], ticks = {}, st = { id: '', q: '', tag: '', edit: null, note: null };
   var host = document.getElementById('shotcards'), tabBtn = document.getElementById('tab-shot');
   if (!host || !tabBtn) return;
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -6798,6 +6806,10 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   }
   function list(wrap) {
     var top = el('div', 'shot-card shot-top'); wrap.appendChild(top);
+    if (st.note) {
+      var nt = el('div', 'shot-note' + (st.note.bad ? ' bad' : '')); nt.setAttribute('role', 'status'); nt.appendChild(el('span', null, st.note.text));
+      var nx = el('button', null, '\u2715'); nx.type = 'button'; nx.setAttribute('aria-label', 'Dismiss'); nx.onclick = function () { st.note = null; render(); }; nt.appendChild(nx); wrap.appendChild(nt);
+    }
     var tr = el('div', 'shot-row'); top.appendChild(tr);
     var hd = el('div'); var b = el('b', null, 'Shot Cards'); hd.appendChild(b);
     hd.appendChild(el('small', null, cards.length + (cards.length === 1 ? ' card' : ' cards') + ' · on this device'));
@@ -6868,8 +6880,16 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     un.onclick = function () { done.clear(); delete ticks[c.id]; jset(TKEY, ticks); boxes.forEach(function (b) { b.checked = false; }); upd(); };
     upd();
   }
+  function reload() {   // always trust what is saved, so this page never shows an old list
+    var c = jget(KEY, []); cards = Array.isArray(c) ? c : [];
+    var t = jget(TKEY, {}); ticks = t && typeof t === 'object' ? t : {};
+    sync();
+  }
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === TKEY || e.key === null) { reload(); if (document.body.classList.contains('shots-on') && !st.edit) render(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { reload(); if (document.body.classList.contains('shots-on') && !st.edit) render(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { reload(); if (document.body.classList.contains('shots-on') && !st.edit) render(); } });
   window.shotOpen = function () {
-    st.edit = null;
+    reload(); st.edit = null;
     document.body.classList.add('shots-on'); render(); window.scrollTo(0, 0);
   };
   window.shotClose = function () { document.body.classList.remove('shots-on'); };
@@ -6886,10 +6906,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   };
   // Import and export live in Settings > Back up & restore
   var fin = el('input'); fin.type = 'file'; fin.multiple = true; fin.accept = '.json,application/json'; fin.hidden = true; document.body.appendChild(fin);
-  function say(msg, bad) { document.querySelectorAll('.shot-bak-msg').forEach(function (m) { m.textContent = msg; m.className = 'xfer-msg shot-bak-msg' + (bad ? ' bad' : ''); }); }
+  function say(msg, bad, keep) { document.querySelectorAll('.shot-bak-msg').forEach(function (m) { m.textContent = msg; m.className = 'shot-msg shot-bak-msg' + (bad ? ' bad' : ''); }); if (keep) st.note = { text: msg, bad: !!bad }; }
   fin.onchange = function () {
     var files = Array.prototype.slice.call(fin.files || []); fin.value = '';
     if (!files.length) return;
+    reload(); say('Importing ' + files.length + (files.length === 1 ? ' file\u2026' : ' files\u2026'), false);
     var added = 0, upd = 0, bad = 0;
     Promise.all(files.map(function (f) {
       if (f.size > 2000000) { bad++; return null; }
@@ -6904,11 +6925,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       }, function () { bad++; });
     })).then(function () {
       var ok = persist();
-      sync(); if (st.id) render();
+      sync(); if (document.body.classList.contains('shots-on')) render();
       var m = (added + upd) ? 'Imported ' + (added + upd) + (added + upd === 1 ? ' card' : ' cards') + (upd ? ' (' + upd + ' updated)' : '') + '.' : 'No cards were imported.';
       if (bad) m += ' ' + bad + (bad === 1 ? ' file or card' : ' files or cards') + ' could not be read.';
       if (!ok) m += ' This browser would not save them. Storage may be full or blocked.';
-      say(m, !(added + upd) || !ok || !!bad);
+      say(m, !(added + upd) || !ok || !!bad, true);
     });
   };
   function doExport() {
@@ -6929,18 +6950,18 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function removeAll() {
     if (!cards.length) return;
     if (!confirm('Remove all ' + cards.length + ' shot cards from this device? Your card files are not touched. You can import them again.')) return;
-    cards = []; ticks = {}; persist(); st.id = ''; st.edit = null; window.shotClose(); sync(); say('All shot cards removed.', false);
+    cards = []; ticks = {}; persist(); st.id = ''; st.edit = null; st.note = null; window.shotClose(); sync(); say('All shot cards removed.', false);
   }
   document.querySelectorAll('.body-bak').forEach(function (bb) {
     bb.appendChild(el('div', 'bk-div')); bb.appendChild(el('div', 'bk-h', 'Shot cards'));
-    var cnt = el('div', 'xfer-hint shot-count'); bb.appendChild(cnt);
+    var cnt = el('div', 'shot-count'); bb.appendChild(cnt);
     var row = el('div', 'xfer-btns');
     var imp = el('button', 'cust-btn shot-bak-im', 'Import cards…'); imp.type = 'button'; imp.onclick = function () { fin.click(); };
     var ex = el('button', 'cust-btn shot-bak-ex', 'Export cards'); ex.type = 'button'; ex.onclick = doExport;
     row.appendChild(imp); row.appendChild(ex); bb.appendChild(row);
+    var msg = el('div', 'shot-msg shot-bak-msg'); msg.setAttribute('aria-live', 'polite'); bb.appendChild(msg);
     var row2 = el('div', 'xfer-btns rc'); var rm = el('button', 'cust-btn shot-bak-rm', 'Remove all shot cards'); rm.type = 'button'; rm.onclick = removeAll; row2.appendChild(rm); bb.appendChild(row2);
     bb.appendChild(el('div', 'xfer-hint', 'Pick one or more card files (.json). A card with the same id is updated. Cards you make or import stay on this device. They are included when you Save file, Copy code or Share a backup, so keep backup files to yourself. Export cards saves just the cards.'));
-    var msg = el('div', 'xfer-msg shot-bak-msg'); msg.setAttribute('aria-live', 'polite'); bb.appendChild(msg);
   });
   sync();
 })();
