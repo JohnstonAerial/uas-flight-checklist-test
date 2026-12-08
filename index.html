@@ -1158,6 +1158,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-step input:checked::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
   .shot-step input:checked + span { color: var(--text-muted); text-decoration: line-through; }
   .shot-step span { font-size: 15px; line-height: 1.4; }
+  .shot-ref { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.4; }
+  .shot-ref:last-child { border-bottom: 0; }
+  .shot-ed-ref { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+  .shot-ed-ref input { margin-top: 2px; flex: none; }
   .shot-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
   .shot-chips span { background: var(--section-bg); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .shot-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -1207,7 +1211,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5j</p>
+      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5k</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -6683,7 +6687,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
         if (it.t === 'chips' && Array.isArray(it.v)) {
           var v = it.v.slice(0, 40).map(function (x) { return str(String(x), 12); }).filter(Boolean);
           if (v.length) items.push({ t: 'chips', v: v });
-        } else if (typeof it.v === 'string' && str(it.v, 600)) items.push({ t: 'step', v: str(it.v, 600) });
+        } else if (it.t === 'note' && typeof it.v === 'string' && str(it.v, 600)) items.push({ t: 'note', v: str(it.v, 600) });
+        else if (typeof it.v === 'string' && str(it.v, 600)) items.push({ t: 'step', v: str(it.v, 600) });
       });
       var h = str(sec.h, 100); if (h || items.length) secs.push({ h: h, items: items });
     });
@@ -6692,7 +6697,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (Array.isArray(p) && p.length >= 2) { var a = str(String(p[0]), 24), b = str(String(p[1]), 40); if (a && b) set.push([a, b]); }
     });
     var tags = (Array.isArray(o.tags) ? o.tags : []).slice(0, 6).map(function (x) { return str(String(x), 24); }).filter(Boolean);
-    return { id: id, title: title, intro: str(o.intro, 400), tags: tags, settings: set, sections: secs };
+    var out = { id: id, title: title, intro: str(o.intro, 400), tags: tags, settings: set, sections: secs };
+    if (o.ref === true) out.ref = true;   // reference card: sections open, no progress bar
+    return out;
   }
   function persist() { return jset(KEY, cards) && jset(TKEY, ticks); }
   function short(v) { return String(v).replace(/\s*seconds?\b/g, 's').replace(/(\d)\s+s\b/g, '$1s').replace(/(\d)\s+to\s+(?=[\d1])/g, '$1\u2013'); }
@@ -6768,12 +6775,12 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     });
   }
   function draftOf(c) {
-    if (!c) return { id: '', title: '', intro: '', tags: '', settings: [['', '']], sections: [{ h: '', items: [{ t: 'step', v: '' }] }], err: '' };
-    return { id: c.id, title: c.title, intro: c.intro, tags: c.tags.join(', '), err: '',
+    if (!c) return { id: '', title: '', intro: '', tags: '', ref: false, settings: [['', '']], sections: [{ h: '', items: [{ t: 'step', v: '' }] }], err: '' };
+    return { id: c.id, title: c.title, intro: c.intro, tags: c.tags.join(', '), ref: !!c.ref, err: '',
       settings: c.settings.map(function (p) { return [p[0], p[1]]; }),
       sections: c.sections.map(function (s) { return { h: s.h, items: s.items.map(function (i) { return { t: i.t, v: Array.isArray(i.v) ? i.v.join(', ') : i.v }; }) }; }) };
   }
-  function snap(d) { return JSON.stringify([d.title, d.intro, d.tags, d.settings, d.sections]); }
+  function snap(d) { return JSON.stringify([d.title, d.intro, d.tags, d.settings, d.sections, !!d.ref]); }
   function sig(c) { return c.sections.map(function (s) { return s.items.map(function (i) { return i.t; }).join(','); }).join('|'); }
   function mv(a, i, d) { var j = i + d; if (j < 0 || j >= a.length) return; var t = a[i]; a[i] = a[j]; a[j] = t; }
   function rerender() { var y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -6796,6 +6803,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     b1.appendChild(field('Title', d.title, false, function (v) { d.title = v; }));
     b1.appendChild(field('Short description (optional)', d.intro, true, function (v) { d.intro = v; }));
     b1.appendChild(field('Tags, separated by commas (optional)', d.tags, false, function (v) { d.tags = v; }));
+    var rl = el('label', 'shot-ed-ref'), rc = el('input'); rc.type = 'checkbox'; rc.checked = !!d.ref; rc.onchange = function () { d.ref = rc.checked; };
+    rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: open every section and skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
     var b2 = el('div', 'shot-card shot-ed-box'); ed.appendChild(b2);
     b2.appendChild(el('b', null, 'Quick settings'));
     b2.appendChild(el('div', 'shot-ed-hint', 'Big tiles at the top of the card, such as ISO and 100. Up to 8.'));
@@ -6817,7 +6826,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       col.appendChild(sq('✕', 'Remove this section', function () { if (confirm('Remove this section and its steps?')) { d.sections.splice(si, 1); rerender(); } }, true));
       hr.appendChild(col); bx.appendChild(hr);
       s.items.forEach(function (it, ii) {
-        var row = el('div', 'shot-ed-it'), f = field(it.t === 'chips' ? 'Chip row, separated by commas' : 'Step', it.v, it.t !== 'chips', function (v) { it.v = v; });
+        var row = el('div', 'shot-ed-it'), f = field(it.t === 'chips' ? 'Chip row, separated by commas' : (it.t === 'note' ? 'Note (no check box)' : 'Step'), it.v, it.t !== 'chips', function (v) { it.v = v; });
         row.appendChild(f);
         var c2 = el('div', 'col'); c2.style.marginTop = '20px';
         c2.appendChild(sq('↑', 'Move up', function () { mv(s.items, ii, -1); rerender(); }));
@@ -6829,7 +6838,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (s.items.length < 80) {
         var a1 = el('button', 'shot-btn', 'Add a step'); a1.type = 'button'; a1.onclick = function () { s.items.push({ t: 'step', v: '' }); rerender(); };
         var a2 = el('button', 'shot-btn', 'Add a chip row'); a2.type = 'button'; a2.onclick = function () { s.items.push({ t: 'chips', v: '' }); rerender(); };
-        ar.appendChild(a1); ar.appendChild(a2);
+        var a3 = el('button', 'shot-btn', 'Add a note'); a3.type = 'button'; a3.onclick = function () { s.items.push({ t: 'note', v: '' }); rerender(); };
+        ar.appendChild(a1); ar.appendChild(a3); ar.appendChild(a2);
       }
       bx.appendChild(ar);
     });
@@ -6841,8 +6851,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   }
   function saveDraft(d, msg) {
     var raw = { id: d.id, title: d.title, intro: d.intro,
-      tags: d.tags.split(','), settings: d.settings,
-      sections: d.sections.map(function (s) { return { h: s.h, items: s.items.map(function (i) { return i.t === 'chips' ? { t: 'chips', v: i.v.split(',') } : { t: 'step', v: i.v }; }) }; }) };
+      tags: d.tags.split(','), settings: d.settings, ref: !!d.ref,
+      sections: d.sections.map(function (s) { return { h: s.h, items: s.items.map(function (i) { return i.t === 'chips' ? { t: 'chips', v: i.v.split(',') } : { t: i.t === 'note' ? 'note' : 'step', v: i.v }; }) }; }) };
     if (!str(d.title, 120)) { msg.textContent = 'Give the card a title first.'; return; }
     if (!d.id) { var base = slug(str(d.title, 120)) || 'card', n = 1, id = base; while (cards.some(function (x) { return x.id === id; })) { n++; id = base + '-' + n; } raw.id = id; }
     var c = clean(raw); if (!c) { msg.textContent = 'This card could not be saved. Check the title.'; return; }
@@ -6931,11 +6941,12 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var boxes = [];
     function upd() { fill.style.width = (total ? 100 * done.size / total : 0) + '%'; lab.textContent = done.size + ' of ' + total; }
     c.sections.forEach(function (s, si) {
-      var d = el('details', 'shot-det'), sm = el('summary'), n = s.items.filter(function (i) { return i.t === 'step'; }).length;
+      var d = el('details', 'shot-det'), sm = el('summary'), n = s.items.filter(function (i) { return i.t === 'step' || i.t === 'note'; }).length;
       var hh = el('span', null, s.h || 'Overview'); if (n) hh.appendChild(el('span', 'shot-cnt', n + (n === 1 ? ' item' : ' items'))); sm.appendChild(hh); d.appendChild(sm);
-      if (!s.h || /rules|set once|^camera|^start|safety|overview|phases/i.test(s.h)) d.open = true;
+      if (c.ref || !s.h || /rules|set once|^camera|^start|safety|overview|phases/i.test(s.h)) d.open = true;
       s.items.forEach(function (it, ii) {
         if (it.t === 'chips') { var ch = el('div', 'shot-chips'); it.v.forEach(function (v) { ch.appendChild(el('span', null, v)); }); d.appendChild(ch); return; }
+        if (it.t === 'note') { d.appendChild(el('div', 'shot-ref', it.v)); return; }
         var key = si + '-' + ii, lb = el('label', 'shot-step'), cb = el('input'); cb.type = 'checkbox'; cb.checked = done.has(key); boxes.push(cb);
         cb.onchange = function () { if (cb.checked) done.add(key); else done.delete(key); ticks[c.id] = Array.from(done); jset(TKEY, ticks); upd(); };
         lb.appendChild(cb); lb.appendChild(el('span', null, it.v)); d.appendChild(lb);
