@@ -153,6 +153,83 @@
     "Places"
    ],
    "steps": 26
+  },
+  {
+   "file": "storm-timelapse.json",
+   "id": "storm-timelapse-generic",
+   "title": "Storm Timelapse (any drone)",
+   "blurb": "Fast, dark skies before or after a storm, with safety rules first.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 17
+  },
+  {
+   "file": "progress-timelapse.json",
+   "id": "progress-timelapse-generic",
+   "title": "Progress Timelapse (days, weeks or months)",
+   "blurb": "One frame per visit from the same spot, for construction, land or seasons.",
+   "tags": [
+    "Repeat visits",
+    "Places"
+   ],
+   "steps": 21
+  },
+  {
+   "file": "farm-and-field.json",
+   "id": "farm-and-field-generic",
+   "title": "Farm and Field Timelapse (growth, planting, harvest)",
+   "blurb": "Season-long crop growth and short timelapses of planting and harvest.",
+   "tags": [
+    "Repeat visits",
+    "Places"
+   ],
+   "steps": 27
+  },
+  {
+   "file": "crowd-and-event.json",
+   "id": "crowd-and-event-generic",
+   "title": "Crowd and Event Timelapse (any drone)",
+   "blurb": "Festivals, parades and parks, shot beside the crowd and never over it.",
+   "tags": [
+    "Places",
+    "Timelapse"
+   ],
+   "steps": 25
+  },
+  {
+   "file": "city-traffic-night.json",
+   "id": "city-traffic-night-generic",
+   "title": "City and Traffic at Night (any drone)",
+   "blurb": "City lights and traffic after dark, crisp or as light trails.",
+   "tags": [
+    "Night",
+    "Places"
+   ],
+   "steps": 22
+  },
+  {
+   "file": "golden-hour-moon.json",
+   "id": "golden-hour-moon-generic",
+   "title": "Daytime and Golden Hour Moon (any drone)",
+   "blurb": "A moon timelapse in daylight or at moonrise, using long zoom.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 21
+  },
+  {
+   "file": "sunrise-timelapse.json",
+   "id": "sunrise-timelapse-generic",
+   "title": "Sunrise Timelapse (any drone)",
+   "blurb": "Dark to daylight, with ND steps that run the opposite way from a sunset.",
+   "tags": [
+    "Timelapse",
+    "Sunrise"
+   ],
+   "steps": 36
   }
  ]
 }
