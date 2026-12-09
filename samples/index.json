@@ -230,6 +230,17 @@
     "Sunrise"
    ],
    "steps": 36
+  },
+  {
+   "file": "timelapse-exposure-reference.json",
+   "id": "timelapse-exposure-reference",
+   "title": "Timelapse and Exposure Quick Reference (any drone)",
+   "blurb": "A look-up card: interval and clip math, ND and shutter, moon speed and weather limits. No check boxes.",
+   "tags": [
+    "Reference",
+    "Timelapse"
+   ],
+   "steps": 0
   }
  ]
 }
