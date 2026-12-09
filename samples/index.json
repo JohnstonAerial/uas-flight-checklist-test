@@ -54,6 +54,28 @@
     "Places"
    ],
    "steps": 25
+  },
+  {
+   "file": "night-moon.json",
+   "id": "night-moon-generic",
+   "title": "Night Moon (any drone)",
+   "blurb": "The moon alone or over a landscape: long zoom, fast shutter, locked focus.",
+   "tags": [
+    "Night",
+    "Sky and water"
+   ],
+   "steps": 29
+  },
+  {
+   "file": "moving-hyperlapse.json",
+   "id": "moving-hyperlapse-generic",
+   "title": "Moving Hyperlapse (any drone)",
+   "blurb": "Interval photos while the drone travels: path, interval math and smooth movement.",
+   "tags": [
+    "Hyperlapse",
+    "Timelapse"
+   ],
+   "steps": 31
   }
  ]
 }
