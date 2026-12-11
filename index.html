@@ -883,8 +883,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wind-ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
   .dr-ico { height: 1.15em; width: auto; vertical-align: -0.22em; }
   .wx-gear { float: right; width: 26px; height: 26px; margin: -5px -5px 0 4px; padding: 0; border: none; border-radius: 50%; background: rgba(37,99,235,0.14); color: var(--link, #2563EB); font-size: 14px; line-height: 26px; text-align: center; cursor: pointer; }
-  /* 4.2.3b: once a drone is added the pill menu's 'Edit drones & limits' is the way in, so the tile gears step aside */
-  body.has-drones .wx-gear:not(.wx-gear-g) { display: none; }
+  /* 4.2.3b: once a drone is added the pill menu's 'Edit drones & limits' is the way in, so the tile gears step aside. 4.5.3c: the Cloud Ceiling gear steps aside too (it was the only one that stayed) */
+  body.has-drones .wx-gear { display: none; }
   .wx-gear:active { background: rgba(37,99,235,0.3); }
   .lim-back { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 8px 12px 6px; pointer-events: none; }
   .lim-back button { pointer-events: auto; width: 100%; max-width: 560px; padding: 11px 14px; border: none; border-radius: 12px; background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.35); }
@@ -1215,7 +1215,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5.3b</p>
+      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5.3c</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -5629,7 +5629,7 @@ async function renderWeather(lat, lon, attempt = 1) {
             ${windHTML}
           </div>
           <div class="wx-item">
-            <div class="wx-label"><button type="button" class="wx-gear wx-gear-g" data-lim="ceil" aria-label="Set your minimum ceiling in Settings">⚙</button>${CEIL_IMG} Cloud Ceiling</div>
+            <div class="wx-label"><button type="button" class="wx-gear" data-lim="ceil" aria-label="Set your minimum ceiling in Settings">⚙</button>${CEIL_IMG} Cloud Ceiling</div>
             <div class="wx-value ${ceilClass}">${ceilTxt}</div>
             <div class="wx-sub">${ceilNote}</div>
             ${metarData2 ? `<div class="wx-sub"${metarData2.ageMin != null ? ' data-rec-age="' + (Date.now() - metarData2.ageMin * 60000) + '"' : ''}>${stationId} · ${fmtDist(metarData2.dist)} away${metarData2.ageMin != null ? ' · ' + ageText(metarData2.ageMin * 60000) : ''}</div>` : ''}
