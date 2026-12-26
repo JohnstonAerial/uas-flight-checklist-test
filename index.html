@@ -1635,6 +1635,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-sug .sp-x { flex: none; min-width: 42px; min-height: 46px; padding: 0 6px; font-size: 16px; text-align: center; color: var(--text-muted); }
   .wx-sug .sp-name { gap: 6px; padding: 6px 0; } .wx-sug .sp-name input { flex: 1 1 auto; width: 0; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px; }
   .wx-sug .sp-ok { flex: none; min-height: 42px; padding: 0 14px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; } .wx-sug .sp-name .sp-x { font-size: 13.5px; }
+  .shot-tag .x { margin-left: 7px; font-size: .85em; opacity: .85; }   /* 4.6.0m */
+  @media screen and (max-width: 310px) { .shot-head { flex-wrap: wrap; } .shot-head > b { flex: 1 1 60%; } }
 </style>
 </head>
 <body>
@@ -1644,7 +1646,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0l</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0m</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7404,7 +7406,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
       ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.'],
       ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.'],
-      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Samples</b>, to read and add ready-made ones.']]],
+      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
@@ -7418,7 +7420,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Airspace has its own page', 'The chart, FAA map, TFR and NOTAM links are one tap from the weather.'],
     ['An easier checklist', 'Only the section you are on stays open, and checked items get shorter. Customize and Uncheck all are under the three dots.'],
     ['Simpler Settings', 'Short rows, with a page for each drone\u2019s limits. You can turn Kp off there.'],
-    ['Better Shot Cards', 'Recent cards come first, and you can read a sample before you add it.'],
+    ['Better Shot Cards', 'Recent cards come first, you can pick more than one filter, and you can read a sample before you add it.'],
     ['Help inside the app', 'Help, What\u2019s new, backups and feedback are under the three dots at the top.'],
     ['Fixed', 'Golden hour no longer stops at midnight in the far north, and \u201CSun is down\u201D no longer shows there while the sun is up.']];
   const V = {
@@ -7490,7 +7492,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
 (function () {
   'use strict';
   var KEY = 'uasShotCards', TKEY = 'uasShotTicks';
-  var cards = [], ticks = {}, st = { id: '', q: '', tag: '', edit: null, note: null, pick: null };
+  var cards = [], ticks = {}, st = { id: '', q: '', tags: [], edit: null, note: null, pick: null };
   var host = document.getElementById('shotcards'), tabBtn = document.getElementById('tab-shot');
   if (!host || !tabBtn) return;
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -7786,19 +7788,27 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       bt.appendChild(d); return bt;
     }
     function group(title, arr) { if (title) box.appendChild(el('h3', 'shot-gh', title)); var g = el('div', 'shot-card shot-group'); arr.forEach(function (x) { g.appendChild(row(x)); }); box.appendChild(g); }
-    function paint() {
-      var sl = tg.scrollLeft; tg.textContent = '';
-      if (all.length) ['All'].concat(all).forEach(function (n) {
-        var on = (n === 'All' && !st.tag) || n === st.tag, bt = el('button', 'shot-tag' + (on ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(on));
-        bt.onclick = function () { st.tag = n === 'All' ? '' : n; paint(); }; tg.appendChild(bt);
-      });
-      tg.scrollLeft = sl;
-      box.textContent = ''; var q = st.q.toLowerCase();
-      var hit = cards.slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; }).filter(function (x) { return !(st.tag && x.tags.indexOf(st.tag) < 0) && !(q && text(x).indexOf(q) < 0); });
+    // 4.6.0m: more than one filter. Drones widen the list (either one), everything else narrows it (must have them all)
+    st.tags = st.tags.filter(function (t) { return all.indexOf(t) >= 0; });
+    var sorted = cards.slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; });
+    function match(tags, q) {
+      var dr = tags.filter(function (t) { return rank(t) < 2; }), ot = tags.filter(function (t) { return rank(t) === 2; });
+      return sorted.filter(function (x) { return (!dr.length || dr.some(function (t) { return x.tags.indexOf(t) >= 0; })) && ot.every(function (t) { return x.tags.indexOf(t) >= 0; }) && !(q && text(x).indexOf(q) < 0); });
+    }
+    function paint(front) {
+      var sl = front ? 0 : tg.scrollLeft, q = st.q.toLowerCase(); tg.textContent = '';
+      function chip(n, on, fn) { var bt = el('button', 'shot-tag' + (on ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(on)); bt.onclick = fn; tg.appendChild(bt); return bt; }
+      if (all.length) {
+        chip('All', !st.tags.length, function () { st.tags = []; paint(true); });
+        st.tags.forEach(function (n) { chip(n, true, function () { st.tags = st.tags.filter(function (t) { return t !== n; }); paint(true); }).appendChild(el('span', 'x', '\u2715')).setAttribute('aria-hidden', 'true'); });
+        all.forEach(function (n) { if (st.tags.indexOf(n) < 0 && (!st.tags.length || match(st.tags.concat(n), q).length)) chip(n, false, function () { st.tags.push(n); paint(true); }); });   // a filter that would leave no cards is not offered
+      }
+      tg.scrollLeft = sl; box.textContent = '';
+      var hit = match(st.tags, q);
       if (!hit.length) { box.appendChild(el('div', 'shot-empty', 'No cards match.')); return; }
-      var rc = st.tag || q || cards.length < 6 ? [] : recent().map(function (id) { return cards.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).slice(0, 3);
+      var rc = st.tags.length || q || cards.length < 6 ? [] : recent().map(function (id) { return cards.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).slice(0, 3);
       if (rc.length) group('Used lately', rc);
-      group(rc.length ? 'All cards' : '', hit);
+      group(rc.length ? 'All cards' : st.tags.length || q ? hit.length + ' of ' + cards.length + ' cards' : '', hit);
     }
     s.oninput = function () { st.q = s.value.trim(); paint(); };
     paint();
