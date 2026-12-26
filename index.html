@@ -1249,7 +1249,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-loc-btns { align-items: center; gap: 2px; }
   .wx-loc-btns .wx-refresh { min-width: 44px; min-height: 44px; padding: 0; color: var(--link); }
   .wx-refresh svg { width: 20px; height: 20px; }
-  .wx-loc-btns .wx-loc-btn { min-height: 44px; border: 0; padding: 0 0 0 6px; font-size: 14px; }
+  .wx-loc-btns .wx-loc-btn { min-height: 44px; border: 0; padding: 0 0 0 6px; font-size: 14px; white-space: nowrap; }
+  .wx-loc .wx-loc-label { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; padding-left: 1.75em; text-indent: -1.75em; }   /* 4.6.1b: a long place name takes a second line */
   .wx-loc-near { margin: -8px 0 10px 2px; }
   .wx-loc-map { display: inline-block; padding: 12px 2px 4px; font-size: 13px; color: var(--link); text-decoration: none; }
   .wx-loc-map[hidden] { display: none; }
@@ -1667,7 +1668,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1a</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1b</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1707,7 +1708,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div id="wx-sr" class="sr-only" role="status" aria-live="polite"></div>
   <div class="wx-loc">
     <span class="wx-loc-label"><span id="pin-ico"></span> <span id="wx-loc-name">My location</span></span>
-    <span class="wx-loc-btns"><button type="button" class="wx-refresh" onclick="loadWeather()" aria-label="Refresh the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 2.8v4.6h-4.6"/></svg></button><button type="button" class="wx-loc-btn" onclick="toggleLocPicker()">Change</button></span>
+    <span class="wx-loc-btns"><button type="button" class="wx-refresh" onclick="loadWeather()" aria-label="Refresh the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 2.8v4.6h-4.6"/></svg></button><button type="button" class="wx-loc-btn" onclick="toggleLocPicker()">Change or save</button></span>
   </div>
   <div class="wx-loc-near" id="wx-loc-near" hidden></div>
   <div class="wx-upd" id="wx-upd" hidden></div>
@@ -5834,9 +5835,9 @@ async function loadWeather() {
   navigator.geolocation.getCurrentPosition(
     (pos) => renderWeather(pos.coords.latitude, pos.coords.longitude),
     (err) => {
-      const msg = err && err.code === 1 ? 'Location permission denied — enable it, or tap Change to pick a flight site.'
-        : err && err.code === 3 ? 'Your location is taking too long to find. Tap Refresh to try again, or tap Change to pick a flight site.'
-        : 'Your location isn\'t available right now. Tap Refresh to try again, or tap Change to pick a flight site.';
+      const msg = err && err.code === 1 ? 'Location permission denied — enable it, or tap Change or save to pick a flight site.'
+        : err && err.code === 3 ? 'Your location is taking too long to find. Tap Refresh to try again, or tap Change or save to pick a flight site.'
+        : 'Your location isn\'t available right now. Tap Refresh to try again, or tap Change or save to pick a flight site.';
       body.innerHTML = '<div class="wx-status wx-warn">' + msg + '</div>';
       srSay(msg);
     },
@@ -7434,8 +7435,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
-      ['How do I save a spot?', 'Tap <b>Change</b>, then <b>Save this spot</b>. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
+      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
       ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
@@ -7457,7 +7458,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const NEWS = [
     ['A cleaner look', 'One card at the top tells you if the weather is within your limits, and why not. Tap any reading for the details.'],
     ['Update time at the top', 'See when the weather was last updated, right under the place name.'],
-    ['Saved spots', 'Keep up to 10 places under Change, with your own names. You can save where you are standing, too.'],
+    ['Saved spots', 'Keep up to 10 places under Change or save, with your own names. You can save where you are standing, too.'],
     ['Airspace has its own page', 'The chart, FAA map, TFR and NOTAM links are one tap from the weather.'],
     ['An easier checklist', 'Only the section you are on stays open, and checked items get shorter. Customize and Uncheck all are under the three dots.'],
     ['Simpler Settings', 'Short rows, with a page for each drone\u2019s limits. You can turn Kp off there.'],
