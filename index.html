@@ -1669,7 +1669,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1c</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1d</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -5781,7 +5781,11 @@ async function searchSite(e) {
         const arr = await orq.json();
         list = (Array.isArray(arr) ? arr : []).map(x => {
           const a = x.address || {};
-          return { id: 'osm' + x.osm_id, name: clean(x.name || String(x.display_name || '').split(',')[0]), admin1: clean(a.state || a.region || a.province || a.county || ''), admin2: clean(a.county && a.state ? a.county : ''),
+          // a street address has no name of its own, and a street needs its town: "116 Bay State Road, Boston"
+      const town = a.city || a.town || a.village || a.hamlet || a.municipality || '', num = !x.name && a.house_number && a.road;
+      const base = num ? a.house_number + ' ' + a.road : (x.name || String(x.display_name || '').split(',')[0]);
+      const nm = clean(base + (town && (num || x.category === 'highway') && !base.includes(town) ? ', ' + town : ''));
+          return { id: 'osm' + x.osm_id, name: nm, admin1: clean(a.state || a.region || a.province || a.county || ''), admin2: clean(a.county && a.state ? a.county : ''),
                    country_code: String(a.country_code || '').toUpperCase(), latitude: parseFloat(x.lat), longitude: parseFloat(x.lon) };
         }).filter(r => r.name && isFinite(r.latitude) && isFinite(r.longitude));
       }
