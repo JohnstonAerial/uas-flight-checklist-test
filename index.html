@@ -643,7 +643,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .xfer-incl { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; cursor: pointer; }
   .xfer-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
   .xfer-box { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: var(--text); background: var(--section-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-top: 6px; resize: vertical; }
-  .xfer-msg { min-height: 14px; margin-top: 6px; line-height: 1.4; color: var(--green); }
+  .xfer-msg { scroll-margin: 90px 0 24px; min-height: 14px; margin-top: 6px; line-height: 1.4; color: var(--green); }
   .xfer-msg.bad { color: var(--red, #e0301e); }
   .body-bak .xfer-msg:not(:empty) { margin: 4px 16px 14px; padding: 11px 14px; border: 1px solid var(--green); border-radius: 10px; background: var(--green-light); font-weight: 600; font-size: 14px; line-height: 1.35; }
   .body-bak .xfer-msg.bad:not(:empty) { border-color: #e0301e; background: rgba(224,48,30,.08); }
@@ -1655,7 +1655,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0p</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0q</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -3900,6 +3900,7 @@ function makeXfer() {
     '<div class="bk-h">Back up</div><label class="xfer-incl"><input type="checkbox" class="xfer-prog" checked> Include current progress</label>' +
     '<div class="xfer-hint">Include current progress also saves your checked, N/A and Needs attention marks. They clear after the time you set under Clear saved progress after.<br>' + XFER_SAVE_HINT + '<b>Copy code</b> copies the backup as text to paste into Notes, messages or email.</div>' +
     '<div class="xfer-btns' + (XFER_HAS_SHARE ? ' has-share' : '') + '"><button type="button" class="cust-btn" onclick="xferCopy(this)">Copy code</button>' + (XFER_HAS_SHARE ? '<button type="button" class="cust-btn share-btn" onclick="xferShare(this)" onpointerdown="xferWarm(this)" aria-label="Share a backup">Share…</button>' : '') + '<button type="button" class="cust-btn primary" onclick="xferSave(this)">Save file</button>' + '</div>' +
+    '<div class="xfer-msg" role="status"></div>' +
     '<div class="bk-div"></div><div class="bk-h">Restore</div>' +
     '<div class="xfer-warn">Restore replaces this browser\'s settings, tabs and lists with the backup. You will be asked to confirm first.</div>' +
     '<div class="xfer-hint"><b>From file…</b> loads a backup file you saved. <b>From code…</b> restores from a backup code you copied.</div>' +
@@ -3946,9 +3947,11 @@ async function xferDecode(text) {
   }
   return JSON.parse(new TextDecoder().decode(bytes));
 }
+function xferFlash(b, t) { if (!b.dataset.t) b.dataset.t = b.textContent; b.style.minWidth = b.offsetWidth + 'px'; b.textContent = t; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = b.dataset.t; b.style.minWidth = ''; }, 3000); }
 function xferMsg(el, text, bad) {
-  const m = el.closest('.xfer').querySelector('.xfer-msg');
-  m.textContent = text; m.className = 'xfer-msg' + (bad ? ' bad' : '');
+  // 4.6.0q: the message shows under the buttons you tapped (it was at the very end, off the screen on a phone), and scrolls into view if it has to
+  const x = el.closest('.xfer'), m = (el.closest('.bk-card') || x).querySelector('.xfer-msg') || x.querySelector('.xfer-msg'); xferClearMsg(x);
+  m.textContent = text; m.className = 'xfer-msg' + (bad ? ' bad' : ''); requestAnimationFrame(() => { try { m.scrollIntoView({ block: 'nearest' }); } catch (e) {} });
   if (!bad && text.charAt(0) === '\u2713') bkClear();
 }
 async function xferCopy(btn) {
@@ -3957,14 +3960,14 @@ async function xferCopy(btn) {
   try {
     if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
       await navigator.clipboard.write([new ClipboardItem({ 'text/plain': codeP.then(t => new Blob([t], { type: 'text/plain' })) })]);
-      xferMsg(btn, ok); return;
+      xferFlash(btn, '\u2713 Copied'); xferMsg(btn, ok); return;
     }
   } catch (e) {}
   const code = await codeP;
-  try { await navigator.clipboard.writeText(code); xferMsg(btn, ok); return; } catch (e) {}
+  try { await navigator.clipboard.writeText(code); xferFlash(btn, '\u2713 Copied'); xferMsg(btn, ok); return; } catch (e) {}
   xferShowCode(box, true);
   const ta = box.querySelector('.xfer-box'); ta.value = code; ta.focus(); ta.select();
-  xferMsg(btn, 'Couldn\'t copy automatically. Touch and hold the code in the box, then choose Copy.', true);
+  xferMsg(ta, 'Couldn\'t copy automatically. Touch and hold the code in the box, then choose Copy.', true);
 }
 async function xferShare(btn) {
   // Share the backup CODE as text. Called straight from the tap with no waiting before navigator.share,
@@ -3992,7 +3995,7 @@ async function xferSave(btn) {
     try {
       const h = await window.showSaveFilePicker({ id: 'uas-checklist-backup', startIn: 'documents', suggestedName: name, types: [{ description: 'Checklist backup', accept: { 'application/json': ['.json'] } }] });
       const w = await h.createWritable(); await w.write(file); await w.close();
-      xferMsg(btn, '✓ Backup complete. To use it later, tap From file under Restore.'); return;
+      xferFlash(btn, '\u2713 Saved'); xferMsg(btn, '✓ Backup complete. To use it later, tap From file under Restore.'); return;
     } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   let shareErr = null;
@@ -4000,7 +4003,7 @@ async function xferSave(btn) {
     // Phones and tablets (no Share… button): Save file opens the share sheet. Where Share… is shown (computers), Save file is a plain download.
     if (!XFER_HAS_SHARE && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file] });
-      xferMsg(btn, '✓ Backup complete. To use it later, tap From file under Restore.'); return;
+      xferFlash(btn, '\u2713 Saved'); xferMsg(btn, '✓ Backup complete. To use it later, tap From file under Restore.'); return;
     }
   } catch (e) { if (e && e.name === 'AbortError') return; shareErr = e; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
@@ -4030,9 +4033,11 @@ function xferApply(el, obj) {
   if (shotN) { try { window.shotMerge(JSON.parse(shotRaw)); } catch (e) {} }
   XFER_KEYS.forEach(k => {
     if (k === XFER_PROGRESS && !withProg) return;               // no progress in the backup: keep what is here
+    if (k === 'uasSpots' && !(k in data)) return;               // 4.6.0q: a backup with no saved spots (any made before 4.6) leaves yours alone
     try { if (k in data) localStorage.setItem(k, data[k]); else localStorage.removeItem(k); } catch (e) {}
   });
-  try { sessionStorage.setItem('uasRestored', withProg ? 'progress' : 'settings'); } catch (e) {}
+  const len = (k, f) => { try { const v = JSON.parse(data[k] || 'null'), a = f ? f(v) : v; return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } }, say = (n, w) => n ? n + ' ' + w + (n === 1 ? '' : 's') : '';
+  try { sessionStorage.setItem('uasRestored', ['settings', withProg ? 'progress' : '', say(len('uasDrones', v => v && v.list), 'drone'), say(len('uasSpots'), 'saved spot'), say(shotN, 'shot card')].filter(Boolean).join(', ')); } catch (e) {}
   location.replace(location.pathname + location.search);       // fresh load, starts at the top
 }
 async function xferRestore(btn) {
@@ -4344,10 +4349,10 @@ if (document.body.classList.contains('view-set')) setView('set', true);   // ope
   if (!f) return;
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 150); window.addEventListener('load', () => window.scrollTo(0, 0));
-  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
-  t.textContent = '✓ Restored from your backup' + (f === 'progress' ? ' (settings and progress)' : ' (settings)');
+  const t = document.createElement('div'); t.className = 'toast'; t.style.width = 'max-content'; t.style.maxWidth = 'min(88vw, 380px)'; t.style.boxSizing = 'border-box'; t.setAttribute('role', 'status');
+  t.textContent = '✓ Restored from your backup' + ': ' + f;
   document.body.appendChild(t);
-  setTimeout(() => { t.classList.add('gone'); setTimeout(() => t.remove(), 500); }, 5000);
+  setTimeout(() => { t.classList.add('gone'); setTimeout(() => t.remove(), 500); }, 8000);
 })();
 </script>
 
