@@ -441,7 +441,6 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .pc-jump { display: block; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 7px 12px; min-height: 36px; font-family: inherit; font-size: 14px; color: #fff; background: var(--blue); border: 1px solid var(--blue); border-radius: 18px; cursor: pointer; line-height: 1.35; text-align: center; }
   .pc-jump:active { filter: brightness(.9); }
   .pc-jump.fit-off { display: none !important; }   /* 4.3.1c: the whole checklist already fits on screen */
-  body.cond-fits .tabs-cond { display: none !important; }   /* 4.3.1c: Weather and Airspace are both on screen, nothing to jump between */
   /* 4.3.0c: light mode = blue pill, white lettering; dark mode = white pill, blue lettering */
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pc-jump { color: var(--blue); background: #fff; border-color: #fff; } }
   :root[data-theme="dark"] .pc-jump { color: var(--blue); background: #fff; border-color: #fff; }
@@ -703,43 +702,43 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-czbtn { display: none; width: 100%; padding: 9px; background: #6d28d9; color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; letter-spacing: 0.3px; cursor: pointer; box-sizing: border-box; }
   .wx-ukbtn { display: none; width: 100%; padding: 9px; background: #a02c4b; color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; letter-spacing: 0.3px; cursor: pointer; box-sizing: border-box; }
   .wx-cabtn { display: none; width: 100%; padding: 9px; background: #c4281f; color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; letter-spacing: 0.3px; cursor: pointer; box-sizing: border-box; }
-  .wx-tfr-row.ca .wx-cabtn { display: block; }
+  .wx-tfr-row.ca .wx-cabtn { display: flex; }
   body:not(.intl) .wx-tfr-row.ca .wx-cabtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.uk .wx-ukbtn { display: block; }
+  .wx-tfr-row.uk .wx-ukbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.uk .wx-ukbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.be .wx-bebtn { display: block; }
+  .wx-tfr-row.be .wx-bebtn { display: flex; }
   body:not(.intl) .wx-tfr-row.be .wx-bebtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.nl .wx-nlbtn { display: block; }
+  .wx-tfr-row.nl .wx-nlbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.nl .wx-nlbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.de .wx-debtn { display: block; }
+  .wx-tfr-row.de .wx-debtn { display: flex; }
   body:not(.intl) .wx-tfr-row.de .wx-debtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.ie .wx-iebtn { display: block; }
+  .wx-tfr-row.ie .wx-iebtn { display: flex; }
   body:not(.intl) .wx-tfr-row.ie .wx-iebtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.at .wx-atbtn { display: block; }
+  .wx-tfr-row.at .wx-atbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.at .wx-atbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.ch .wx-chbtn { display: block; }
+  .wx-tfr-row.ch .wx-chbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.ch .wx-chbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.it .wx-itbtn { display: block; }
+  .wx-tfr-row.it .wx-itbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.it .wx-itbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.es .wx-esbtn { display: block; }
+  .wx-tfr-row.es .wx-esbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.es .wx-esbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.dk .wx-dkbtn { display: block; }
+  .wx-tfr-row.dk .wx-dkbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.dk .wx-dkbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.se .wx-sebtn { display: block; }
+  .wx-tfr-row.se .wx-sebtn { display: flex; }
   body:not(.intl) .wx-tfr-row.se .wx-sebtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.no .wx-nobtn { display: block; }
+  .wx-tfr-row.no .wx-nobtn { display: flex; }
   body:not(.intl) .wx-tfr-row.no .wx-nobtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.fi .wx-fibtn { display: block; }
+  .wx-tfr-row.fi .wx-fibtn { display: flex; }
   body:not(.intl) .wx-tfr-row.fi .wx-fibtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.pl .wx-plbtn { display: block; }
+  .wx-tfr-row.pl .wx-plbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.pl .wx-plbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.cz .wx-czbtn { display: block; }
+  .wx-tfr-row.cz .wx-czbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.cz .wx-czbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.fr .wx-frbtn { display: block; }
+  .wx-tfr-row.fr .wx-frbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.fr .wx-frbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.ar .wx-arbtn { display: block; }
+  .wx-tfr-row.ar .wx-arbtn { display: flex; }
   body:not(.intl) .wx-tfr-row.ar .wx-arbtn { grid-column: 1 / -1; order: 9; }
-  .wx-tfr-row.au .wx-aubtn { display: block; }
+  .wx-tfr-row.au .wx-aubtn { display: flex; }
   body:not(.intl) .wx-tfr-row.au .wx-aubtn { grid-column: 1 / -1; order: 9; }
   /* A place in a country that has its own button: the FAA buttons mean nothing there, so they go, and SkyVector and the country button sit side by side */
   .wx-tfr-row.cc .wx-facmap, .wx-tfr-row.cc .wx-tfr, .wx-tfr-row.cc .wx-tfrlist, .wx-tfr-row.cc .wx-notam, .wx-tfr-row.none .wx-facmap, .wx-tfr-row.none .wx-tfr, .wx-tfr-row.none .wx-tfrlist, .wx-tfr-row.none .wx-notam { display: none; }
@@ -748,7 +747,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-wwbtn { display: none; width: 100%; padding: 9px; background: #4d5560; color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; letter-spacing: 0.3px; cursor: pointer; box-sizing: border-box; }
   .wx-ccnote { display: none; grid-column: 1 / -1; font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.35; }
   .wx-ccnote a { color: var(--link); }
-  .wx-tfr-row.none .wx-wwbtn { display: block; }
+  .wx-tfr-row.none .wx-wwbtn { display: flex; }
   .wx-tfr-row.none .wx-ccnote { display: block; }
   .region-card { text-align: center; }
   .region-card .rc-title { font-size: 15px; font-weight: 700; color: var(--text); }
@@ -801,12 +800,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .pc-ico { width: 1.45em; height: 1.45em; vertical-align: -0.35em; }
   .nv .pc-ico { width: 1.2em; height: 1.2em; vertical-align: -0.22em; margin: -0.2em 0; }
   .wx-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); }
-  .wx-units small { display: block; font-size: 9.5px; opacity: 0.85; margin-top: 1px; white-space: nowrap; }
-  .wx-units { flex-direction: column; line-height: 1.15; white-space: nowrap; flex-shrink: 0; }
   .ws-chip { position: relative; display: inline-block; vertical-align: 1px; margin: 0 1px; }
   .ws-chip::after { content: '\25BE'; position: absolute; right: 5px; top: 50%; transform: translateY(-50%); font-size: 9px; color: var(--link); pointer-events: none; }
   .ws-chip .ws-sel { -webkit-appearance: none; appearance: none; font-family: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.3; color: var(--link); background: transparent; border: 1px solid var(--border); border-radius: 9px; padding: 2px 15px 2px 6px; margin: 0; cursor: pointer; }
-  .wx-units { font-size: 11px; color: var(--link); cursor: pointer; background: none; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; padding: 2px 9px; margin-left: auto; margin-right: 6px; }
   .wx-refresh { font-size: 11px; color: var(--link); cursor: pointer; background: none; border: none; font-family: inherit; padding: 2px 6px; }
   .wx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .wx-item { background: var(--section-bg); border-radius: 10px; padding: 9px 11px; }
@@ -1047,7 +1043,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .item:focus-visible, .tab:focus-visible, .section-header:focus-visible { outline: 3px solid var(--blue-mid); outline-offset: -3px; }
   button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue-mid); outline-offset: 2px; }
   .item, .tab, button, .section-header { touch-action: manipulation; }
-  .wx-units, .wx-refresh, .wx-loc-btn { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+  .wx-refresh, .wx-loc-btn { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
   .reset-inline, .sec-all, .cust-btn { min-height: 32px; }
   .keep-row select, .region-sel, .xfer-box { font-size: 16px; }
   .wx-night { font-size: 12px; font-weight: 600; color: var(--amber); text-align: center; margin-top: 6px; }
@@ -1215,6 +1211,122 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-note.bad { border-color: #e0301e; background: rgba(224,48,30,.08); }
   .shot-note button { font: inherit; min-width: 44px; min-height: 44px; background: none; border: 0; color: var(--text-muted); font-size: 16px; cursor: pointer; }
   @media print { #shotcards, .tab-shot { display: none !important; } }
+  /* 4.5.9a: slimmer header, plain-word tabs, Conditions as one list, Airspace on its own page */
+  @media screen {
+    .header { padding: 10px 16px 0; padding-top: max(10px, env(safe-area-inset-top)); }
+    .header-top { align-items: center; margin: 0 auto 8px; max-width: 576px; }
+    .header h1 { font-size: 16px; line-height: 1.25; }
+    .header p { margin-top: 0; }
+    .hdr-actions { align-self: center; align-items: center; }
+    .hdr-help { align-self: center; }
+    .header .mainnav { gap: 4px; padding: 4px; margin: 0 auto 10px; max-width: 576px; box-sizing: border-box; background: rgba(255,255,255,.15); border-radius: 13px; }
+    .header .mainnav button.nv { flex: 1 1 auto; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 10px; background: none; font-size: 13.5px; font-weight: 600; }
+    body.view-wx .header .mainnav button.nv-wx, body.view-ck .header .mainnav button.nv-ck, body.view-set .header .mainnav button.nv-set { background: #fff; color: var(--tab-active); }
+    .mainnav .nv > span:first-child, .mainnav .nv-two small { display: none; }
+    .header .tabs, .header .tabs-cond, .header .tabs-set { height: auto; margin: 0 -16px; padding: 0 max(16px, calc((100vw - 576px) / 2)); gap: 4px; background: var(--bg); border-radius: 0; box-shadow: inset 0 -1px 0 var(--border); overflow-x: auto; overflow-y: hidden; }
+    .header .tabs .tab, .header .tabs-set .ts, .header .tabs-cond .ts { flex: 0 0 auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; height: auto; min-height: 44px; margin-right: 14px; padding: 3px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--text-muted); background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; box-shadow: none; }
+    .header .tabs .tab.active, .header .tabs-set .ts.on, .header .tabs-cond .ts.on, body.view-ck.shots-on .header .tabs .tab-shot { color: var(--text); background: none; border-bottom-color: var(--link); box-shadow: none; }
+    body.view-ck.shots-on .header .tabs .tab.active:not(.tab-shot) { color: var(--text-muted); background: none; border-bottom-color: transparent; }
+    .header .tabs .tab-ico, .header .tabs-set .ts > span:first-child, .header .tabs-cond .ts-i { display: none; }
+    .header .tabs .own-ico .tab-ico { display: block; font-size: 17px; line-height: 1; }
+    .header .tabs .own-ico .tab-ico svg { width: 19px; height: 19px; }
+    .header .progress-bar-wrap { margin-left: -16px; margin-right: -16px; background: var(--border); }
+    body:not(.view-ck) .header .progress-bar-wrap { display: none; }
+    body.view-wx.cond-air #wx-body, body.view-wx.cond-air #dr-row, body.view-wx.cond-air #dr-menu, body.view-wx.cond-air .wx-refresh, body.view-wx:not(.cond-air) .wx-tfr-row { display: none; }
+  }
+  @media screen and (max-width: 600px) {
+    .header p.tg, .header p .tg, .hdr-help:not(.hdr-coffee) .hdr-w { display: none; }
+    .hdr-coffee { display: none; }
+    .hdr-help:not(.hdr-coffee) { display: flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 40px; padding: 0; border: 0; }
+    .hdr-help:not(.hdr-coffee) .hlp-ico { width: 27px; height: 27px; margin: 0; }
+  }
+  @media screen and (max-width: 339px) { .header .mainnav button.nv { padding: 4px 4px; font-size: 13px; } }
+  #wx-panel { padding: 0; margin: 4px auto 0; width: calc(100% - 32px); max-width: 576px; background: none; border-radius: 0; box-shadow: none; }
+  .wx-loc { margin: 0 0 4px; font-size: 14px; min-height: 48px; }
+  .wx-loc-btns { align-items: center; gap: 2px; }
+  .wx-loc-btns .wx-refresh { min-width: 44px; min-height: 44px; padding: 0; color: var(--link); }
+  .wx-refresh svg { width: 20px; height: 20px; }
+  .wx-loc-btns .wx-loc-btn { min-height: 44px; border: 0; padding: 0 0 0 6px; font-size: 14px; }
+  .wx-loc-near { margin: -8px 0 10px 2px; }
+  .wx-loc-map { display: inline-block; padding: 12px 2px 4px; font-size: 13px; color: var(--link); text-decoration: none; }
+  .wx-loc-map[hidden] { display: none; }
+  .dr-row-pill { margin-bottom: 11px; }
+  .wx-picker { background: var(--card); border-radius: 14px; }
+  .wx-status { font-size: 13px; padding: 4px 4px 10px; }
+  .cond-v { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px; }
+  .cond-v.sev1 { border-color: var(--amber); background: var(--amber-light); }
+  .cond-v.sev2 { border: 2px solid var(--del); background: var(--del-light); }
+  .cv-t { display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 700; line-height: 1.25; color: var(--text); }
+  .cv-t svg { flex: none; width: 24px; height: 24px; margin: 0; }
+  .cond-v p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
+  .cond-v.sev1 p, .cond-v.sev2 p { color: var(--text); }
+  .cond-v .cv-old:not([hidden]) { color: var(--text); font-weight: 700; }
+  .cond-v.old.sev0 { border-color: var(--amber); background: var(--amber-light); }
+  .cond-v .wx-window { margin: 9px 0 0; padding: 9px 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; text-align: left; font-size: 13.5px; line-height: 1.4; color: var(--text); }
+  .cond-v .wx-window .wx-window-t { color: var(--text); font-weight: 600; }
+  .cond-v.sev1 .wx-window, .cond-v.sev2 .wx-window { border-top-color: rgba(127,127,127,.45); }
+  .wx-night { margin: 10px 4px 0; font-size: 13px; }
+  .wx-grid { display: block; margin-top: 12px; padding: 0 15px; background: var(--card); border-radius: 16px; }
+  .wx-item { padding: 0; background: none; border-radius: 0; border-top: 1px solid var(--border); }
+  .wx-item:first-child { border-top: 0; }
+  .cr-h { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 8px 0; border: 0; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cr-i { flex: none; line-height: 0; }
+  .cr-i svg { width: 23px; height: 23px; margin: 0; vertical-align: top; }
+  .cr-h .wx-label { flex: 0 1 auto; margin: 0; font-size: 14px; line-height: 1.3; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .cr-v { flex: 1; min-width: 0; text-align: right; }
+  .cr-v .wx-value { display: block; font-size: 14.5px; line-height: 1.3; }
+  .cr-n { display: block; font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+  .cr-c { flex: none; width: 8px; height: 8px; margin: -4px 2px 0 1px; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .cr-h[aria-expanded="true"] .cr-c { transform: rotate(225deg); margin-top: 4px; }
+  .cr-x { padding: 0 0 13px 34px; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+  .cr-x[hidden] { display: none; }
+  .cr-x .wx-sub, .cr-x .wx-cl, .cr-x .wx-hts, .cr-x .cr-lim, .cr-x .cr-note { margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+  .cr-x .wx-sub.wx-alert, .cr-x .wx-sub .wx-alert { color: var(--del); } .cr-x .wx-sub .wx-warn { color: var(--amber); } .cr-x .wx-sub .wx-good { color: var(--green); }
+  .cr-x .wx-dir small { font-size: 13px; }
+  .cr-x .wx-hnote { font-size: 12px; font-style: normal; }
+  .cr-x .cr-note.amb { color: var(--text); font-weight: 600; }
+  .cr-x .cr-lim { min-height: 32px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; color: var(--text); }
+  .cr-x .wx-gear, body.has-drones .cr-x .wx-gear { display: inline-flex; align-items: center; float: none; width: auto; height: auto; min-height: 32px; margin: 0 0 0 auto; padding: 0 0 0 8px; border: 0; border-radius: 0; background: none; color: var(--link); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; }
+  .cr-x .wx-link { margin-top: 0; padding: 9px 0 3px; font-size: 13.5px; font-weight: 600; }
+  .cr-x .ws-chip .ws-sel { font-size: 13px; min-height: 32px; padding: 3px 20px 3px 11px; border-radius: 999px; }
+  .wx-alert, .wx-value.wx-alert, .cr-n .wx-alert { color: var(--del); }
+  .wx-strip { margin: 12px 0 0; padding: 13px 15px 12px; border-radius: 16px; background: var(--card); }
+  .wx-strip .hs-title { font-size: 14px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; row-gap: 8px; margin-bottom: 9px; }
+  .wx-strip .hs-title .hs-chip, .wx-strip .hs-title .hs-unit, .wx-strip .hs-seg button, .wx-strip .hs-loc { font-size: 12px; }
+  .wx-strip .hs-seg button { padding: 5px 10px; }
+  .wx-strip .hs-title .hs-chip { padding: 4px 18px 4px 9px; }
+  .wx-strip .hs-h { font-size: 11.5px; }
+  .wx-strip .hs-c { font-size: 14px; border-radius: 9px; }
+  .wx-strip .hs-c small { font-size: 11px; }
+  .wx-strip .hs-key, .wx-strip .hs-cap { font-size: 12px; }
+  .wx-strip .hc-good { background: var(--green-light); color: var(--text); }
+  .wx-sunbox { margin-top: 14px; }
+  .wx-sun, .wx-golden { font-size: 13px; }
+  .wx-guidenote { margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); text-align: center; }
+  .wx-updated, .wx-disclaimer { font-size: 11.5px; line-height: 1.4; }
+  /* Airspace: one quiet list, same links and same country rules as before */
+  @media screen { .wx-tfr-row { display: flex; flex-direction: column; gap: 0; margin-top: 4px; padding: 0 15px 13px; background: var(--card); border-radius: 16px; } }
+  .wx-tfr-row .wx-airmap, .wx-tfr-row .wx-facmap, .wx-tfr-row .wx-tfr, .wx-tfr-row .wx-notam, .wx-tfr-row .wx-tfrlist, .wx-tfr-row .wx-traffic { display: flex; }
+  .wx-tfr-row > a { align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 9px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; color: var(--text); font-size: 14.5px; font-weight: 500; letter-spacing: 0; line-height: 1.3; text-align: left; }
+  .wx-tfr-row > a::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--text-muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .wx-tfr-row > a .wx-bi { flex: none; width: 25px; height: 25px; margin: 0; }
+  .wx-tfr-row > a .ar-t { flex: 1; min-width: 0; }
+  .wx-tfr-row .ar-t small { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+  .wx-tfr-row > a .gl { display: inline; white-space: normal; margin: 0; font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .wx-tfr-row > a [class~='gl']:not(:empty)::before { content: '\00A0\00B7\00A0'; font-weight: 400; color: var(--text-muted); }
+  .wx-tfr-row > .wx-traffic .gl[class]::before { content: none; }
+  .wx-tfr-row:not(.cc) > a.wx-traffic { border-bottom: 0; }
+  .wx-tfr-row .wx-traffic .gl { font-weight: 400; color: var(--text-muted); }
+  .wx-tfr-row > a .gl.ok { color: var(--green); } .wx-tfr-row > a .gl.zero { color: var(--amber); }
+  .wx-tfr-row .wx-facmap { order: -1; }
+  .wx-tfr-row .wx-codesnote, .wx-tfr-row .wx-gridnote { margin: 11px 0 0; text-align: left; font-size: 12.5px; line-height: 1.45; }
+  .wx-tfr-row .wx-codes { padding: 0 0 9px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .wx-tfr-row .wx-codes button { min-height: 34px; margin: 4px 6px 0 0; border-radius: 999px; padding: 3px 11px; }
+  .wx-tfr-row .wx-codes button.sel { background: #2563EB; border-color: #2563EB; } .wx-tfr-row .wx-codes button.sel small { color: #fff; }
+  .wx-tfr-row .wx-gridnote { order: 20; }
+  .wx-tfr-row .wx-ccnote { padding: 11px 0; margin: 0; text-align: left; font-size: 12.5px; line-height: 1.45; border-bottom: 1px solid var(--border); }
+  .cr-x .cr-kv { display: flex; justify-content: space-between; gap: 8px; } .cr-kv strong { text-align: right; }
+  @media (max-width: 299px) { .header .mainnav button.nv { padding: 4px 2px; font-size: 11px; } .cr-i { display: none; } .cr-x { padding-left: 0; } }
 </style>
 </head>
 <body>
@@ -1224,15 +1336,15 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · Weather, airspace and your checklist in one place · v4.5.8a</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.5.9a</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
-      <a class="hdr-help" href="https://github.com/JohnstonAerial/uas-flight-checklist-test#readme" target="_blank" rel="noopener" aria-label="Help and guides (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#F5B83D"/><path d="M8.6 9.3a3.5 3.5 0 1 1 5.2 3c-1 .6-1.6 1.2-1.6 2.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.2" cy="17.9" r="1.4" fill="#fff"/></svg> Help</a>
+      <a class="hdr-help" href="https://github.com/JohnstonAerial/uas-flight-checklist-test#readme" target="_blank" rel="noopener" aria-label="Help and guides (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#F5B83D"/><path d="M8.6 9.3a3.5 3.5 0 1 1 5.2 3c-1 .6-1.6 1.2-1.6 2.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.2" cy="17.9" r="1.4" fill="#fff"/></svg><span class="hdr-w"> Help</span></a>
     </div>
   </div>
   <div class="mainnav" id="mainnav" role="tablist" aria-label="Sections">
-    <button type="button" class="nv nv-wx" role="tab" data-v="wx" onclick="setView('wx')"><span id="nv-ico">🌤</span> <span class="nv-two">Conditions<small><span class="nv-wide">Weather &amp; airspace</span><span class="nv-short">Wx &amp; airspace</span></small></span></button>
+    <button type="button" class="nv nv-wx" role="tab" data-v="wx" onclick="setView('wx');condGo('wx')"><span id="nv-ico">🌤</span> <span class="nv-two">Conditions<small><span class="nv-wide">Weather &amp; airspace</span><span class="nv-short">Wx &amp; airspace</span></small></span></button>
     <button type="button" class="nv nv-ck" role="tab" data-v="ck" onclick="setView('ck')"><span id="ck-ico">✅</span> <span class="nv-two">Checklist<small>Checks &amp; log</small></span></button>
     <button type="button" class="nv nv-set" role="tab" data-v="set" onclick="setView('set')"><span id="set-ico">⚙</span> <span class="nv-two">Settings<small><span id="nv-bak-ico">💾</span> Back up<span class="nv-more"> &amp; restore</span></small></span></button>
   </div>
@@ -1240,7 +1352,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     <div class="tab active" onclick="showPanel('general',this)">🏞 General</div>
     <div class="tab" onclick="showPanel('mapping',this)">🗺 Mapping</div>
     <div class="tab" onclick="showPanel('zeitview',this)">📋 Commercial</div>
-    <div class="tab tab-shot" id="tab-shot" role="button" tabindex="0" onclick="shotOpen()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();shotOpen();}"><span class="tab-ico shot-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></span> <span class="tab-lbl">Shot Cards</span></div>
+    <div class="tab tab-shot" id="tab-shot" role="button" tabindex="0" onclick="shotOpen();this.scrollIntoView({inline:'center',block:'nearest'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();shotOpen();}"><span class="tab-ico shot-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></span> <span class="tab-lbl">Shot Cards</span></div>
   </div>
   <div class="tabs-set" role="tablist" aria-label="Settings sections"><button type="button" class="ts ts-pref" role="tab" onclick="setSection('tg-set')"><span id="ts-ico-pref">⚙</span><span class="tab-lbl">Preferences</span></button><button type="button" class="ts ts-bak" role="tab" onclick="setSection('tg-bak')"><span id="ts-ico-bak">💾</span><span class="tab-lbl">Back up &amp; restore</span></button></div>
   <div class="tabs-cond" role="tablist" aria-label="Conditions sections"><button type="button" class="ts ts-wx on" role="tab" aria-selected="true" onclick="condGo('wx')"><span class="ts-i" id="tc-ico">🌤</span><span class="tab-lbl">Weather</span></button><button type="button" class="ts ts-air" role="tab" aria-selected="false" onclick="condGo('air')"><span class="ts-i" id="tc-air">🛩</span><span class="tab-lbl">Airspace</span></button></div>
@@ -1262,14 +1374,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
 <!-- WEATHER STATUS PANEL -->
 <div class="wx-panel" id="wx-panel" role="region" aria-label="Preflight conditions">
   <div id="wx-sr" class="sr-only" role="status" aria-live="polite"></div>
-  <div class="wx-header">
-    <span class="wx-title"><span id="pc-ico"></span> Preflight Conditions</span>
-    <button class="wx-units" id="wx-units" onclick="toggleUnits()" aria-label="Switch between imperial and metric units"></button>
-    <button class="wx-refresh" onclick="loadWeather()">↻ Refresh</button>
-  </div>
   <div class="wx-loc">
     <span class="wx-loc-label"><span id="pin-ico"></span> <span id="wx-loc-name">My location</span></span>
-    <span class="wx-loc-btns"><a class="wx-loc-btn" id="wx-loc-map" target="_blank" rel="noopener" hidden>Map</a><button class="wx-loc-btn" onclick="toggleLocPicker()">Change</button></span>
+    <span class="wx-loc-btns"><button type="button" class="wx-refresh" onclick="loadWeather()" aria-label="Refresh the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 2.8v4.6h-4.6"/></svg></button><button type="button" class="wx-loc-btn" onclick="toggleLocPicker()">Change</button></span>
   </div>
   <div class="wx-loc-near" id="wx-loc-near" hidden></div>
   <div class="wx-picker" id="wx-picker" hidden>
@@ -1280,15 +1387,16 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     <div class="wx-q-hint" id="wx-q-hint">Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too), or paste a full Google or Apple Maps link</div>
     <div id="wx-results"></div>
     <div class="wx-chips" id="wx-chips"></div>
+    <a class="wx-loc-map" id="wx-loc-map" target="_blank" rel="noopener" hidden>See this spot on a map ›</a>
   </div>
   <div class="dr-row-pill" id="dr-row" hidden><button type="button" class="dr-pill" id="dr-pill" aria-haspopup="listbox" aria-expanded="false"></button></div>
   <div class="dr-menu" id="dr-menu" role="listbox" hidden></div>
   <div id="wx-body">
     <div class="wx-status wx-loading">Locating...</div>
   </div>
-  <div class="wx-tfr-row" style="margin-top:10px;">
-    <a class="wx-airmap" id="wx-airmap" href="https://skyvector.com/" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="#f5b301" stroke-width="1.7" stroke-dasharray="3.2 2.6" stroke-linecap="round"/><path d="M12 5.2c.7 0 1.1.7 1.1 1.6v3.6l5.6 2.9v1.6l-5.6-1.5v2.9l1.7 1.3v1.2L12 17.6l-2.8.6V17l1.7-1.3v-2.9l-5.6 1.5v-1.6l5.6-2.9V6.8c0-.9.4-1.6 1.1-1.6z" fill="#f1f5f9"/></svg> Airspace chart — SkyVector</a>
-    <a class="wx-facmap" id="wx-gridbtn" href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=3b4034c30d8e4e0d8d4b7967dcde8cce" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="3" fill="#eaf3f6"/><rect x="2" y="3.5" width="10" height="8.5" rx="3" fill="#8fdc9f"/><rect x="12" y="3.5" width="10" height="8.5" rx="3" fill="#ffd966"/><rect x="2" y="12" width="10" height="8.5" rx="3" fill="#ffb347"/><rect x="12" y="12" width="10" height="8.5" rx="3" fill="#ff8a80"/><path d="M12 2.2a5 5 0 0 0-5 5c0 3.6 5 8.8 5 8.8s5-5.2 5-8.8a5 5 0 0 0-5-5z" fill="#1f3a5f" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="7.2" r="1.8" fill="#fff"/></svg> FAA UAS Facility Map<span class="gl" id="wx-gridline"></span></a>
+  <div class="wx-tfr-row">
+    <a class="wx-airmap" id="wx-airmap" href="https://skyvector.com/" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="#f5b301" stroke-width="1.7" stroke-dasharray="3.2 2.6" stroke-linecap="round"/><path d="M12 5.2c.7 0 1.1.7 1.1 1.6v3.6l5.6 2.9v1.6l-5.6-1.5v2.9l1.7 1.3v1.2L12 17.6l-2.8.6V17l1.7-1.3v-2.9l-5.6 1.5v-1.6l5.6-2.9V6.8c0-.9.4-1.6 1.1-1.6z" fill="#f1f5f9"/></svg><span class="ar-t">Airspace chart<small>SkyVector</small></span></a>
+    <a class="wx-facmap" id="wx-gridbtn" href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=3b4034c30d8e4e0d8d4b7967dcde8cce" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="3" fill="#eaf3f6"/><rect x="2" y="3.5" width="10" height="8.5" rx="3" fill="#8fdc9f"/><rect x="12" y="3.5" width="10" height="8.5" rx="3" fill="#ffd966"/><rect x="2" y="12" width="10" height="8.5" rx="3" fill="#ffb347"/><rect x="12" y="12" width="10" height="8.5" rx="3" fill="#ff8a80"/><path d="M12 2.2a5 5 0 0 0-5 5c0 3.6 5 8.8 5 8.8s5-5.2 5-8.8a5 5 0 0 0-5-5z" fill="#1f3a5f" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="7.2" r="1.8" fill="#fff"/></svg><span class="ar-t">FAA Facility Map<small>LAANC altitude limits<span class="gl" id="wx-gridline"></span></small></span></a>
     <a class="wx-aubtn" id="wx-aubtn" href="https://www.casa.gov.au/drones/safety-apps" target="_blank" rel="noopener">🇦🇺 Drone safety apps — CASA</a>
     <a class="wx-arbtn" id="wx-arbtn" href="https://www.argentina.gob.ar/anac/rpa-rpas" target="_blank" rel="noopener">🇦🇷 Drones — ANAC</a>
     <a class="wx-frbtn" id="wx-frbtn" href="https://www.ecologie.gouv.fr/exploitation-drones-en-categorie-ouverte" target="_blank" rel="noopener">🇫🇷 Drones — DGAC</a>
@@ -1310,12 +1418,12 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     <a class="wx-cabtn" id="wx-cabtn" href="https://nrc.canada.ca/en/drone-tool/" target="_blank" rel="noopener">🇨🇦 Drone map — NRC</a>
     <a class="wx-wwbtn" id="wx-wwbtn" href="https://en.wikipedia.org/wiki/Civil_aviation_authority" target="_blank" rel="noopener">🌍 Find your aviation authority</a>
     <div class="wx-ccnote" id="wx-ccnote">No button for your country yet. <a id="wx-ccmail" href="#">Tell us which country</a> and we will look at adding it.</div>
-    <a class="wx-tfr" href="https://tfr.faa.gov/tfr2/list.html" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l10 17.4a1 1 0 0 1-.9 1.5H2.9a1 1 0 0 1-.9-1.5z" fill="#ffc83d" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9v5.2" stroke="#4a2a00" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#4a2a00"/></svg> TFRs — FAA.gov<span class="gl" id="wx-tfrline"></span></a>
-    <a class="wx-notam" href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4" width="15" height="17.5" rx="2.2" fill="#fff"/><rect x="8" y="2" width="8" height="4.4" rx="1.4" fill="#5b2a92" stroke="#fff" stroke-width="1.2"/><path d="M8 10.5h8M8 13.7h8M8 16.9h5" stroke="#9a8bb3" stroke-width="1.6" stroke-linecap="round"/></svg> NOTAMs — AIM<span class="gl" id="wx-notamline"></span></a>
+    <a class="wx-tfr" href="https://tfr.faa.gov/tfr2/list.html" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l10 17.4a1 1 0 0 1-.9 1.5H2.9a1 1 0 0 1-.9-1.5z" fill="#ffc83d" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9v5.2" stroke="#4a2a00" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#4a2a00"/></svg><span class="ar-t">TFRs<small>FAA.gov, official<span class="gl" id="wx-tfrline"></span></small></span></a>
+    <a class="wx-notam" href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4" width="15" height="17.5" rx="2.2" fill="#fff"/><rect x="8" y="2" width="8" height="4.4" rx="1.4" fill="#5b2a92" stroke="#fff" stroke-width="1.2"/><path d="M8 10.5h8M8 13.7h8M8 16.9h5" stroke="#9a8bb3" stroke-width="1.6" stroke-linecap="round"/></svg><span class="ar-t">NOTAMs<small>FAA AIM<span class="gl" id="wx-notamline"></span></small></span></a>
     <div class="wx-codesnote" id="wx-codesnote">NOTAMs copies the airport code to paste in its location box.<span class="cn2"> Tap a code to switch, or All.</span></div>
     <div class="wx-codes" id="wx-codes"></div>
-    <a class="wx-tfrlist" href="https://atisalerts.com/tfrs" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l10 17.4a1 1 0 0 1-.9 1.5H2.9a1 1 0 0 1-.9-1.5z" fill="#ffc83d" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9v5.2" stroke="#4a2a00" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#4a2a00"/></svg> TFR list (unofficial)</a>
-    <a class="wx-traffic" id="wx-traffic" href="https://www.flightradar24.com/" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.8 0 1.3.8 1.3 1.9v4.3l7 3.6v2l-7-1.9v3.6l2.1 1.6V20l-3.4-.8L8.6 20v-1.3l2.1-1.6v-3.6l-7 1.9v-2l7-3.6V4.9C10.7 3.8 11.2 3 12 3z" fill="#f1f5f9"/></svg> Live air traffic nearby<span class="gl">Flightradar24 · does not replace watching the sky</span></a>
+    <a class="wx-tfrlist" href="https://atisalerts.com/tfrs" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l10 17.4a1 1 0 0 1-.9 1.5H2.9a1 1 0 0 1-.9-1.5z" fill="#ffc83d" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9v5.2" stroke="#4a2a00" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#4a2a00"/></svg><span class="ar-t">TFR list<small>Unofficial, quick look</small></span></a>
+    <a class="wx-traffic" id="wx-traffic" href="https://www.flightradar24.com/" target="_blank" rel="noopener"><svg class="wx-bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.8 0 1.3.8 1.3 1.9v4.3l7 3.6v2l-7-1.9v3.6l2.1 1.6V20l-3.4-.8L8.6 20v-1.3l2.1-1.6v-3.6l-7 1.9v-2l7-3.6V4.9C10.7 3.8 11.2 3 12 3z" fill="#f1f5f9"/></svg><span class="ar-t">Live air traffic<small><span class="gl">Flightradar24 · does not replace watching the sky</span></small></span></a>
     <div class="wx-gridnote" id="wx-gridnote">Guide only. Check LAANC and TFRs before you fly. The unofficial TFR list can lag, so confirm on the FAA site.</div>
   </div>
 </div>
@@ -2168,7 +2276,6 @@ function setView(v, noSave) {
   }
   if (!noSave) window.scrollTo(0, 0);
   if (typeof syncSetStrip === 'function') syncSetStrip();
-  if (typeof syncCondStrip === 'function') syncCondStrip();
 }
 (function () {
   let v = 'wx'; try { v = localStorage.getItem(VIEW_KEY) || 'wx'; } catch (e) {}
@@ -2190,37 +2297,12 @@ function syncSetStrip() {
   const cr = document.querySelector('.panel.active .cust-row'); if (cr && name) cr.dataset.tab = ': ' + name;
 }
 
-// 4.2.13q: the header strip on the Conditions view jumps between Weather and Airspace; the underline follows the scroll
-var condLock = 0;
-function condMark(air) { [['.tabs-cond .ts-wx', !air], ['.tabs-cond .ts-air', air]].forEach(function (p) { const b = document.querySelector(p[0]); if (b) { b.classList.toggle('on', p[1]); b.setAttribute('aria-selected', String(p[1])); } }); }
-// the header only stays put when neither <html> nor <body> clips its overflow (it does not today), so the jump leaves room for it only then
-function hdrOffset() { const hdr = document.querySelector('.header'); if (!hdr) return 0; const ok = v => v === 'visible' || v === 'clip'; return (ok(getComputedStyle(document.documentElement).overflowY) && ok(getComputedStyle(document.body).overflowY)) ? hdr.getBoundingClientRect().height : 0; }
+// 4.5.9a: Weather and Airspace are two pages under Conditions (they used to be one long page the strip scrolled through)
 function condGo(w) {
-  condMark(w === 'air'); condLock = Date.now() + 900;
-  const hb = hdrOffset();
-  if (w === 'air') {
-    const el = document.querySelector('.wx-tfr-row');
-    if (el) {
-      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - hb - 10), behavior: 'smooth' });
-      // 4.4.8c: once the scroll settles, measure where the buttons really are and nudge them just below the header (the sticky header and any layout shift made the first landing too high)
-      const fix = function () {
-        const r = document.querySelector('.wx-tfr-row'), h = document.querySelector('.header'); if (!r) return;
-        const hb2 = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0, d = r.getBoundingClientRect().top - hb2 - 10;
-        if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: 'smooth' });
-        condLock = Date.now() + 900;
-      };
-      let done = false; const once = function () { if (done) return; done = true; fix(); };
-      window.addEventListener('scrollend', once, { once: true }); setTimeout(once, 900);
-    }
-  }
-  else window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function syncCondStrip() {
-  if (!document.body.classList.contains('view-wx') || Date.now() < condLock) return;
-  const el = document.querySelector('.wx-tfr-row'), hdr = document.querySelector('.header'); if (!el || !hdr) return;
-  const hb = hdrOffset(), atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-  const air = el.getBoundingClientRect().top <= hb + 160 || (atBottom && window.scrollY > 40);
-  condMark(air);
+  const air = w === 'air';
+  document.body.classList.toggle('cond-air', air);
+  [['.tabs-cond .ts-wx', !air], ['.tabs-cond .ts-air', air]].forEach(function (p) { const b = document.querySelector(p[0]); if (b) { b.classList.toggle('on', p[1]); b.setAttribute('aria-selected', String(p[1])); } });
+  window.scrollTo(0, 0);
 }
 (function () {
   let t = 0;
@@ -2228,18 +2310,10 @@ function syncCondStrip() {
   // 4.3.0l: how far down the page is, whichever element the browser scrolls (window, <html> or <body>), so the Top button also shows on Safari/Mac
   function scrollPos() { return Math.max(window.pageYOffset || 0, document.documentElement ? document.documentElement.scrollTop : 0, document.body ? document.body.scrollTop : 0); }
   function topBtn() { try { const b = document.getElementById('to-top'); if (b) b.classList.toggle('show', scrollPos() > Math.min(window.innerHeight * 0.8, 350)); } catch (e) {} }
-  // 4.3.1c: on a tall window the Weather/Airspace switch and the Log the flight button have nothing to jump to, so they step aside
-  var stripH = 86, pillH = 46;
+  // 4.3.1c: on a tall window the Log the flight button has nothing to jump to, so it steps aside
+  var pillH = 46;
   function syncFit() { try {
-    const vh = window.innerHeight, de = document.documentElement, b = document.body;
-    const strip = document.querySelector('.tabs-cond');
-    if (strip && b.classList.contains('view-wx')) {
-      const shown = !b.classList.contains('cond-fits');
-      if (shown && strip.offsetHeight > 20) stripH = strip.offsetHeight + 10;
-      // the real bottom of the content, not scrollHeight (that is never less than the window height, which made the strip flash on and off)
-      let cb = 0; Array.prototype.forEach.call(b.children, function (e) { if (!e.offsetParent || getComputedStyle(e).position === 'fixed') return; cb = Math.max(cb, e.getBoundingClientRect().bottom + window.scrollY); }); cb += 24;
-      b.classList.toggle('cond-fits', cb + (shown ? 0 : stripH) <= vh + (shown ? 0 : 2));
-    } else b.classList.remove('cond-fits');
+    const vh = window.innerHeight, b = document.body;
     document.querySelectorAll('.panel').forEach(function (pn) {
       const j = pn.querySelector('.pc-jump'), bt = pn.querySelector('.pc-bottom'); if (!j || !bt) return;
       if (!pn.classList.contains('active') || !b.classList.contains('view-ck') || pn.classList.contains('editing')) { j.classList.remove('fit-off'); return; }
@@ -2249,7 +2323,7 @@ function syncCondStrip() {
     });
   } catch (e) {} }
   window.__syncFit = syncFit;
-  function tick() { try { syncCondStrip(); } catch (e) {} topBtn(); syncFit(); }
+  function tick() { topBtn(); syncFit(); }
   const onScroll = function () { if (t) return; t = requestAnimationFrame(function () { t = 0; tick(); }); };
   window.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('scroll', onScroll, { passive: true, capture: true });
@@ -3284,6 +3358,7 @@ document.querySelectorAll('.panel').forEach(panelEl => {
   const row = document.createElement('div');
   row.className = 'keep-row region-row';
   row.innerHTML = '<span>'+GLOBE_IMG+' Where you fly</span><select class="region-sel" aria-label="Where you fly" onchange="applyRegion(this.value, true)"><option value="us">USA</option><option value="intl">Outside USA</option></select><div class="region-hint">Changes the checklist items, weather units and airspace links to match your country.</div>' +
+    '<div class="rbreak"></div><span>'+TEMP_IMG+' Units</span><select class="unit-sel" aria-label="Units" onchange="if (isMetric() !== (this.value === \'m\')) toggleUnits()"><option value="i">Imperial</option><option value="m">Metric</option></select><div class="region-hint">Temperature, distance and altitude. Wind speed has its own choice, in the wind reading.</div>' +
     '<div class="rbreak"></div><span>'+NIGHT_IMG+' I fly at night</span><select class="night-sel" aria-label="I fly at night" onchange="nightSet(this.value === \'1\')"><option value="0">No</option><option value="1">Yes</option></select><div class="region-hint nh">Best window will include night hours. Check your lights and training requirements first.</div>' +
     '<div class="rbreak"></div><span>'+SCREEN_IMG+' Keep screen on</span><select class="wake-sel" aria-label="Keep screen on" onchange="wakeSet(this.value === \'1\')"><option value="0">No</option><option value="1">Yes</option></select><div class="region-hint wh"></div>';
   row.querySelector('select').value = region || 'us';
@@ -3329,6 +3404,7 @@ function refreshTabs() {
     if (ic) { const i = document.createElement('span'); i.className = 'tab-ico'; if (TAB_SVGS[ic]) { i.innerHTML = TAB_SVGS[ic]; const tc = tabColor(t); if (tc) i.style.color = tc; } else i.textContent = ic; t.appendChild(i); t.appendChild(document.createTextNode(' ')); }
     const l = document.createElement('span'); l.className = 'tab-lbl'; l.textContent = tabName(t); t.appendChild(l);
     t.classList.toggle('tab-hidden', tabsCfg.hidden.includes(t.dataset.pid));
+    t.classList.toggle('own-ico', (t.dataset.pid in tabsCfg.icons) && !!ic);   // 4.5.9a: the tabs are plain words; an icon you picked yourself still shows, small
   });
   const visible = tabEls.filter(t => !t.classList.contains('tab-hidden'));
   document.querySelectorAll('.panel').forEach(p => {
@@ -3905,7 +3981,7 @@ setKeepHours(keepHours());
 (function moveVersionDown() {      // live site only: the test copy keeps its version in the header
   const hp = document.querySelector('.header p'), v = appVer();
   if (!hp || !v || /TEST COPY/.test(hp.textContent)) return;
-  hp.textContent = hp.textContent.replace(/\s*·\s*v\d+(?:\.\d+)*[a-z]?\s*$/, '');
+  hp.textContent = hp.textContent.replace(/\s*·\s*v\d+(?:\.\d+)*[a-z]?\s*$/, ''); hp.classList.add('tg');
   document.querySelectorAll('.panel').forEach(pn => {
     const f = pn.querySelector('.foot-links'); if (!f) return;
     const d = document.createElement('div'); d.className = 'ver-line'; d.textContent = v; f.after(d);
@@ -3983,16 +4059,6 @@ function windLimits() {
 // Wind by height (Wind tile, tap "more"): surface, 260 ft and 400 ft (10, 80 and 120 m)
 // Keep a list entry together on one line (a plain space becomes a no-break space) so lists wrap between entries, not inside them
 const NB = (t) => String(t).replace(/ /g, '\u00A0');
-// The open/closed choice is remembered on this device (and goes with Back up and restore)
-let windHtsOpen = false;
-try { windHtsOpen = localStorage.getItem('uasWindHts') === '1'; } catch (e) {}
-function windHtsToggle(btn) {
-  windHtsOpen = !windHtsOpen;
-  try { localStorage.setItem('uasWindHts', windHtsOpen ? '1' : '0'); } catch (e) {}
-  document.querySelectorAll('.wx-hts').forEach(d => { d.hidden = !windHtsOpen; });
-  document.querySelectorAll('.wx-h4').forEach(d => { d.hidden = windHtsOpen; });
-  document.querySelectorAll('.wx-more').forEach(b => { b.textContent = windHtsOpen ? '\u25B4 fewer' : '\u25BE more'; b.setAttribute('aria-expanded', windHtsOpen ? 'true' : 'false'); });
-}
 function windHtsHTML(wx, surf) {
   if (wx.wind120 == null) return '';
   const m = isMetric();
@@ -4003,8 +4069,7 @@ function windHtsHTML(wx, surf) {
   const l = windLimits(), W = l.w || WIND_DEF.w;
   const shear = surf != null && top[1] >= surf * 1.5 && Math.round(top[1]) >= Math.round(W * 2 / 3);
   const lines = rows.map(r => '<div class="wx-hrow"><span>' + r[0] + '</span><b class="' + windColor(Math.round(r[1]), null) + '">' + fmtSpeed(r[1]) + '</b></div>').join('');
-  return '<div class="wx-sub"><span class="wx-h4"' + (windHtsOpen ? ' hidden' : '') + '>' + (m ? '120 m' : '400 ft') + ': ' + fmtSpeed(wx.wind120) + '</span> <button type="button" class="wx-more" aria-expanded="' + windHtsOpen + '" onclick="windHtsToggle(this)">' + (windHtsOpen ? '\u25B4 fewer' : '\u25BE more') + '</button></div>' +
-    '<div class="wx-hts"' + (windHtsOpen ? '' : ' hidden') + '><div class="wx-hnote">Sustained speeds only</div>' + lines + (shear ? '<div class="wx-hshear">Wind builds with height: ' + fmtSpeedNum(surf) + ' \u2192 ' + fmtSpeed(top[1]) + ' at ' + top[0] + '</div>' : '') + '</div>';
+  return '<div class="wx-hts">' + lines + '<div class="wx-hnote">Sustained forecast speeds at height, no gusts</div>' + (shear ? '<div class="wx-hshear">Wind builds with height: ' + fmtSpeedNum(surf) + ' \u2192 ' + fmtSpeed(top[1]) + ' at ' + top[0] + '</div>' : '') + '</div>';
 }
 function windColor(mph, gust) {
   const l = windLimits(), W = l.w || WIND_DEF.w, G = l.g || WIND_DEF.g;
@@ -4373,6 +4438,29 @@ function hourStripHtml(om, hIdx) {
   const seg = '<span class="hs-seg" role="group" aria-label="Forecast range"><button type="button" class="' + (dayMode ? '' : 'on') + '" aria-pressed="' + (!dayMode) + '" onclick="stripSpanSet(\'12h\')">24 hours</button><button type="button" class="' + (dayMode ? 'on' : '') + '" aria-pressed="' + dayMode + '" onclick="stripSpanSet(\'10d\')">10 days</button></span>';
   const opts = views.map(v => '<option value="' + v[0] + '"' + (v[0] === view ? ' selected' : '') + '>' + vIcon[v[0]] + ' ' + v[1] + '</option>').join('');
   return '<div class="wx-strip"><div class="hs-title">Forecast <span class="ws-chip hs-chip"><span class="hs-lab">' + (view === 'wind' ? WIND_IMG : view === 'alt' ? ALOFT_IMG : ({ temp: TEMP_IMG, vis: VIS_IMG, cloud: CEIL_IMG, rain: RAIN_IMG })[view] || vIcon[view]) + '\u00A0' + name + '</span><select class="hs-sel" aria-label="Hourly forecast view" onchange="stripViewSet(this.value)">' + opts + '</select></span> ' + (unitLab ? '<span class="hs-unit">in ' + (view === 'wind' || view === 'alt' ? windChipHtml() : unitLab) + '</span> ' : '') + seg + '<span class="hs-loc">' + String(site ? site.name : 'My location').replace(/[<>&"]/g, '') + '</span></div><div class="hs-cap">' + capTxt + '</div><div class="hs-row" role="group" aria-label="Hour by hour ' + name + ' forecast, scrolls sideways" tabindex="0">' + cells + '</div><div class="hs-key">' + keyTxt + '</div></div>';
+}
+// 4.5.9a: Conditions as one short list. Tap a reading for its details; a reading in amber or red opens by itself, so a warning is never behind a tap.
+// What you opened or closed by hand is kept until that reading changes colour or the app is reopened.
+const crHand = {};
+function crRow(key, ico, label, val, cls, note, more) {
+  const sev = /wx-alert/.test(cls + more) ? 2 : /wx-warn/.test(cls + more) ? 1 : 0, h = crHand[key];
+  const open = h && h.sev === sev ? h.open : sev > 0;
+  return '<div class="wx-item" data-k="' + key + '" data-sev="' + sev + '"><button type="button" class="cr-h" aria-expanded="' + open + '" onclick="crToggle(this)"><span class="cr-i">' + ico + '</span><span class="wx-label">' + label + '</span><span class="cr-v"><span class="wx-value ' + cls + '">' + val + '</span>' + (note ? '<span class="cr-n">' + note + '</span>' : '') + '</span><span class="cr-c" aria-hidden="true"></span></button><div class="cr-x"' + (open ? '' : ' hidden') + '>' + more + '</div></div>';
+}
+function crToggle(b) {
+  const it = b.closest('.wx-item'), x = it.querySelector('.cr-x'), open = x.hidden;
+  x.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  crHand[it.dataset.k] = { open: open, sev: +it.dataset.sev };
+}
+function crLimit(kind, txt, aria) { return '<div class="cr-lim">' + txt + ' <button type="button" class="wx-gear" data-lim="' + kind + '" aria-label="' + aria + '">Change</button></div>'; }
+// The card at the top. It only speaks for the weather: it knows nothing about airspace, so it never says it is fine to fly.
+// why = [{ sev: 2 over a limit | 1 worth a look, t: title, d: sentence }], miss = readings that did not arrive
+function condVerdict(why, miss, tail) {
+  const w = why.slice().sort((a, b) => b.sev - a.sev), sev = w.length ? w[0].sev : miss.length ? 1 : 0;
+  const title = w.length ? w[0].t : miss.length ? 'Some weather is missing' : 'Weather within your limits';
+  const more = w.map((x, i) => '<p>' + (i ? '<b>' + x.t + '.</b> ' : '') + x.d + '</p>').join('');
+  const gone = miss.length ? '<p>No reading for ' + miss.join(', ').replace(/, ([^,]*)$/, ' or $1') + '. Check another source.</p>' : '';
+  return '<div class="cond-v sev' + sev + '" id="cond-verdict"><div class="cv-t">' + (sev === 2 ? STOP_IMG : sev === 1 ? WARN_IMG : OK_IMG) + '<span>' + title + '</span></div>' + more + gone + tail + '<p class="cv-old" id="cv-old" hidden></p></div>';
 }
 function calmHtml(c, H, hIdx, siteTag) {
   if (!c || c.kind === 'ok') return '';
@@ -4893,12 +4981,8 @@ function elevDens(om) {
     return { elFt: Math.round(elFt / 10) * 10, daFt: Math.round(daFt / 100) * 100, diff: daFt - elFt };
   } catch (err) { return null; }
 }
-function updateUnitsButton() {
-  const b = document.getElementById('wx-units');
-  if (!b) return;
-  const m = isMetric();   // the button switches temperature, distance and altitude only; wind has its own setting
-  b.innerHTML = (m ? 'Metric' : 'Imperial') + '<small>' + (m ? '\u00B0C \u00B7 km \u00B7 m' : '\u00B0F \u00B7 mi \u00B7 ft') + '</small>';
-  b.setAttribute('aria-label', 'Units: ' + (m ? 'Metric' : 'Imperial') + '. Switch to ' + (m ? 'Imperial' : 'Metric') + '.');
+function updateUnitsButton() {   // 4.5.9a: the choice is in Settings (it was a button above the weather); wind has its own setting
+  document.querySelectorAll('.unit-sel').forEach(e => { e.value = isMetric() ? 'm' : 'i'; });
 }
 function toggleUnits() {
   units = isMetric() ? 'imperial' : 'metric';
@@ -5515,7 +5599,7 @@ async function renderWeather(lat, lon, attempt = 1) {
           const nb = nl.parentElement;
           if (nb && !nb.dataset.copy) {
             nb.dataset.copy = '1';
-            nb.addEventListener('click', () => {
+            (nl.closest('a') || nb).addEventListener('click', () => {
               const code = nl.dataset.icao;
               if (!code) return;
               try { navigator.clipboard.writeText(code).then(() => { nl.textContent = code.length > 5 ? 'copied' : code + ' · copied'; setTimeout(() => { nl.textContent = nl.dataset.icao; }, 4000); }, () => {}); } catch (e) {}
@@ -5669,40 +5753,70 @@ async function renderWeather(lat, lon, attempt = 1) {
           const wb = document.querySelector('.wx-window'), covered = nightOn() && !!wb && /Night hours included/.test(wb.textContent);   // the window box already carries the night reminder
           el.hidden = !d || covered; el.classList.toggle('wx-night-on', nightOn()); el.innerHTML = d && !covered ? nightTxt() : '';
         };
-        const wind120Txt = wx.wind120 != null ? ` · ${isMetric() ? '120 m' : '400 ft'}: ${fmtSpeed(wx.wind120)}` : '';
         // Wind card: the nearest airport's observed wind leads; the model figure for this spot sits under it. Each number is coloured by its own reading against your limits.
         const ow = metarData2 && metarData2.wind ? metarData2.wind : null;
         const owMph = ow ? Math.round(ow.mph) : null;
         const owGust = ow && ow.gust != null && Math.round(ow.gust) > owMph ? Math.round(ow.gust) : null;
         const owDirTxt = ow && owMph > 0 && ow.variable ? 'Variable' : '';
         const owArrow = ow && owMph > 0 && !ow.variable && ow.deg != null ? ' ' + windDirHtml(ow.deg) : '';
-        const modelTxt = windOk ? fmtSpeedNum(windMph) + (gustMph ? ' / ' + fmtSpeedNum(gustMph) : '') + ' ' + speedUnit() : '';
         const wiList = ow && metarData2.windier ? metarData2.windier : [];
         const windierHtml = wiList.length ? '<div class="wx-sub wx-windier">Windier nearby:' + wiList.map(s => '<div class="wx-li">' + s.station + ' <strong class="' + s.col + '">' + NB(fmtSpeedNum(s.mph) + (s.gust !== null && Math.round(s.gust) > Math.round(s.mph) ? ' / ' + fmtSpeedNum(s.gust) : '') + ' ' + speedUnit()) + '</strong> ' + NB('(' + fmtDist(s.dist) + ')') + '</div>').join('') + '</div>' : '';
         // The terrain/obstruction note turns amber when wind needs attention: the airport reading or the model is at caution or above, or a nearby station is windier
         const windCaution = (ow && windColor(owMph, owGust) !== 'wx-good') || (windOk && windColor(windMph, gustMph) !== 'wx-good') || wiList.length > 0;
-        const windHTML = ow ? `
-            <div class="wx-label"><button type="button" class="wx-gear" data-lim="wind" aria-label="Edit your wind limits in Settings">⚙</button>${WIND_IMG} Wind</div>
-            <div class="wx-value ${windColor(owMph, owGust)}">${fmtSpeedNum(owMph) + (owGust ? ' / ' + fmtSpeedNum(owGust) : '') + ' ' + windChipHtml() + owArrow}</div>
-            <div class="wx-sub">${owGust ? 'Sustained\u00A0/\u00A0Gusts' : 'No gusts reported'}${owDirTxt ? '\u00A0· ' + owDirTxt : ''}</div>
+        const spd = (v, g) => fmtSpeedNum(v) + ' ' + speedUnit() + (g ? ', gusts ' + fmtSpeedNum(g) : '');
+        const WL = windLimits(), limW = WL.w || WIND_DEF.w, limG = WL.g || WIND_DEF.g, met = isMetric();
+        const mCls = windOk ? windColor(windMph, gustMph) : '', wCls = ow ? windColor(owMph, owGust) : mCls;
+        const hi = [[met ? '80 m' : '260 ft', wx.wind80], [met ? '120 m' : '400 ft', wx.wind120]].filter(r => r[1] != null && isFinite(r[1])).map(r => [r[0], r[1], windColor(Math.round(r[1]), null)]);
+        const top4 = hi.length ? hi[hi.length - 1] : null;
+        const windMore = (ow ? `
+            <div class="wx-sub">${owArrow ? owArrow.trim() + ' · ' : ''}${owDirTxt ? owDirTxt + ' · ' : ''}${owGust ? 'sustained and gusts' : 'no gusts reported'}</div>
             <div class="wx-sub" data-rec-age="${Date.now() - ow.ageMin * 60000}">${ow.station} · ${fmtDist(ow.dist)} away · ${ageText(ow.ageMin * 60000)}</div>
-            ${windOk ? `<div class="wx-sub wx-model">Model for your spot: <strong class="${windColor(windMph, gustMph)}">${NB(modelTxt)}</strong></div>` : ''}
-            ${windierHtml}
-            ${windHtsHTML(wx, windOk ? windMph : null)}` : `
-            <div class="wx-label"><button type="button" class="wx-gear" data-lim="wind" aria-label="Edit your wind limits in Settings">⚙</button>${WIND_IMG} Wind</div>
-            <div class="wx-value ${windOk ? windColor(windMph, gustMph) : ''}">${windOk ? fmtSpeedNum(windMph) + (gustMph ? ' / ' + fmtSpeedNum(gustMph) : '') + ' ' + windChipHtml() + (dirOk ? ' ' + windDirHtml(wx.wind.deg) : '') : '—'}</div>
-            <div class="wx-sub">${windOk ? (gustMph ? 'Sustained\u00A0/\u00A0Gusts' : 'No gusts reported') : 'No wind data'}</div>
-            ${windHtsHTML(wx, windOk ? windMph : null)}`;
-        body.innerHTML = `
-        <div class="wx-grid">
-          <div class="wx-note wx-guidenote">Guide only. Check your own weather sources and the sky before you fly.</div>
-          <div class="wx-note wx-windnote${windCaution ? ' wx-warn' : ''}">${windCaution ? WARN_IMG + ' ' : ''}Obstructions/terrain can make it windier where you fly.</div>
-          <div class="wx-item">
-            ${windHTML}
-          </div>
-          <div class="wx-item">
-            <div class="wx-label"><button type="button" class="wx-gear" data-lim="ceil" aria-label="Set your minimum ceiling in Settings">⚙</button>${CEIL_IMG} Cloud Ceiling</div>
-            <div class="wx-value ${ceilClass}">${ceilTxt}</div>
+            ${windOk ? `<div class="wx-sub cr-kv"><span>Model here: </span><strong class="${mCls}">${fmtSpeedNum(windMph) + (gustMph ? ', gusts ' + fmtSpeedNum(gustMph) : '') + ' ' + speedUnit()}</strong></div>` : ''}
+            ${windierHtml}` : `
+            <div class="wx-sub">${windOk ? (dirOk ? windDirHtml(wx.wind.deg) + ' · ' : '') + (gustMph ? 'sustained and gusts' : 'no gusts in the forecast') + ' · forecast model' : 'No wind data'}</div>`) +
+            windHtsHTML(wx, windOk ? windMph : null) +
+            `<div class="cr-note${windCaution ? ' amb' : ''}">Obstructions/terrain can make it windier where you fly.</div>` +
+            crLimit('wind', 'Your limits: ' + fmtSpeedNum(limW) + ', gusts ' + fmtSpeedNum(limG), 'Change your wind limits in Settings') +
+            `<div class="cr-lim">Show wind in ${windChipHtml()}</div>`;
+        const visLowAbroad = region === 'intl' && typeof visM === 'number' && visM < 4828;
+        const visCls = visBelowMin() ? 'wx-alert' : visLowAbroad ? 'wx-warn' : typeof visM === 'number' ? 'wx-good' : '';
+        const ed = elevDens(om), TL = tempLimits(), KL = kpLimits(), mnC = minCeilFt();
+        const cloudNow = (() => { const H = om && om.hourly; if (!H || !H.cloud_cover || hIdx < 0) return ''; const c = H.cloud_cover[hIdx], lo = H.cloud_cover_low ? H.cloud_cover_low[hIdx] : null; if (c == null || !isFinite(c)) return ''; return `<div class="wx-sub">Model here: <strong>${Math.round(c)}%\u00A0cloud${lo != null && isFinite(lo) ? ', ' + Math.round(lo) + '%\u00A0low' : ''}</strong></div>`; })();
+        const cw = calmWindow(om, hIdx, calmNowBad(), obsVisFine());
+
+        // What the card at the top says: every amber or red reading below has its line here
+        const why = [], miss = [], say = (cls, t, d) => { const sev = cls === 'wx-alert' ? 2 : cls === 'wx-warn' ? 1 : 0; if (sev) why.push({ sev: sev, t: t, d: d }); };
+        const src = [];   // each wind figure on its own: the airport, the model for this spot, and at height
+        if (ow) src.push({ w: owMph, g: owGust, at: ' at ' + ow.station, c: wCls });
+        if (windOk) src.push({ w: windMph, g: gustMph, at: ow ? ' in the forecast for your spot' : '', c: mCls });
+        hi.forEach(r => src.push({ w: Math.round(r[1]), g: null, at: ' at ' + r[0], c: r[2], up: 1 }));
+        (wiList || []).forEach(x => src.push({ w: Math.round(x.mph), g: x.gust !== null && Math.round(x.gust) > Math.round(x.mph) ? Math.round(x.gust) : null, at: ' at ' + x.station + ', ' + fmtDist(x.dist) + ' away', c: x.col === 'wx-good' ? 'wx-good' : 'wx-warn' }));
+        const load = (x) => Math.max(x.w / limW, x.g ? x.g / limG : 0);
+        const wTop = (cls) => src.filter(x => x.c === cls).sort((a, b) => (a.up || 0) - (b.up || 0) || load(b) - load(a))[0];   // the wind near the ground leads, then the wind at height
+        const wBad = wTop('wx-alert') || wTop('wx-warn');
+        if (wBad) {
+          const gustLed = wBad.g && wBad.g / limG >= wBad.w / limW, v = gustLed ? wBad.g : wBad.w, L = gustLed ? limG : limW, red = wBad.c === 'wx-alert';
+          say(wBad.c, red ? (v > L ? 'Over your wind limit' : 'At your wind limit') : load(wBad) >= 1 ? 'Windier nearby' : 'Wind is getting close to your limit', (gustLed ? 'Gusts are ' : 'Wind is ') + fmtSpeedNum(v) + ' ' + speedUnit() + wBad.at + '. Your limit is ' + fmtSpeedNum(L) + '.' + (!wBad.up && top4 && top4[2] !== 'wx-good' ? ' At ' + top4[0] + ' the forecast is ' + fmtSpeedNum(top4[1]) + '.' : ''));
+        }
+        if (visBelowMin()) say('wx-alert', 'Visibility is too low', visTxt() + (ov ? ' at ' + ov.station : ' in the forecast') + '. The minimum is 3 SM.');
+        else if (visLowAbroad) say('wx-warn', 'Visibility is low', visTxt() + (ov ? ' at ' + ov.station : ' in the forecast') + '. Check your local rules.');
+        if (metarData2) say(ceilClass, ceilClass === 'wx-alert' ? 'Cloud is too low' : 'Low cloud', ceilFt !== null && ceilingColor(ceilFt) !== 'wx-good' ? 'Ceiling is ' + ceilTxt + ' at ' + stationId + (ceilFt >= 1000 && mnC ? '. Your minimum is ' + fmtAlt(mnC) : '') + '.' : lc ? lc.cover + ' cloud at ' + fmtAlt(lc.base) + ' at ' + lc.station + '.' : 'See the reading below.');
+        say(pb.cls, pb.val === 'None now' ? 'Rain or snow later' : pb.val, pb.val === 'None now' ? precipSub().replace(' (forecast)', '') + '.' : (pb.lines.filter(l => /reports|echoes|Forecast only/.test(l))[0] || pb.lines[0]).replace(/\u00A0?\s*· /g, ', ') + '.');
+        if (tempOk) { const tc = tempColor(wx.main.temp); say(tc, tc === 'wx-alert' ? 'Outside your temperature limits' : 'Close to your temperature limits', 'It is ' + fmtTemp(wx.main.temp) + '. Your limits are ' + fmtTemp(TL.cr) + ' and ' + fmtTemp(TL.hr) + '.'); }
+        if (kp !== null) say(kpColor(kp), kpColor(kp) === 'wx-alert' ? 'High Kp' : 'Kp is elevated', 'Kp is ' + kpVal + '. GPS and compass can be affected.');
+        say(humCls(), obscR && obscR.fog && dewClassNow() !== 'wx-alert' ? cap1(obscR.text) + ' reported' : dewSpreadF !== null && dewSpreadF <= 2 ? 'Fog likely' : 'Fog is possible', obscR && obscR.fog ? 'At ' + obscR.station + ', ' + fmtDist(obscR.dist) + ' away.' : dewOk ? 'Temperature and dew point are close together.' : '');
+        if (ed && ed.diff >= 1500) say('wx-warn', 'High density altitude', 'About ' + fmtAlt(ed.daFt) + '. Expect less lift.');
+        if (!ow && !windOk) miss.push('wind'); if (!metarData2) miss.push('cloud ceiling'); if (visM == null) miss.push('visibility'); if (!tempOk) miss.push('temperature'); if (!precipNext && !(radarData2 && radarData2.covered)) miss.push('rain'); if (kp === null) miss.push('Kp');
+        // The forecast sentence, or the best / possible / no window box when the next hours are not all fine
+        const ssT = wx.sunset ? new Date(wx.sunset).getTime() : 0, nowT = hIdx >= 0 ? new Date(om.hourly.time[hIdx]).getTime() : 0;
+        const fwd = !cw ? '' : cw.kind !== 'ok' ? calmHtml(cw, om.hourly, hIdx, siteTag)
+          : '<p>Ground wind and rain look fine in the forecast ' + (!nightOn() && isSunDown() ? 'for the daylight hours in the next 12' : !nightOn() && ssT > nowT && ssT - nowT < 12 * 3600000 ? 'until sunset, ' + new Date(wx.sunset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + siteTag : 'for the next 12 hours') + '.</p>';
+
+        body.innerHTML = condVerdict(why, miss, fwd) + `
+        <div class="wx-night" id="wx-night" hidden></div>
+        <div class="wx-grid">` +
+          crRow('wind', WIND_IMG, 'Wind', ow ? spd(owMph, owGust) : windOk ? spd(windMph, gustMph) : '—', wCls, top4 ? '<span class="' + (top4[2] === 'wx-good' ? '' : top4[2]) + '">' + fmtSpeed(top4[1]) + ' at ' + top4[0] + '</span>' : '', windMore) +
+          crRow('ceil', CEIL_IMG, 'Cloud ceiling', ceilTxt, metarData2 ? ceilClass : '', metarData2 ? '' : 'No airport report', `
             <div class="wx-sub">${ceilNote}</div>
             ${metarData2 ? `<div class="wx-sub"${metarData2.ageMin != null ? ' data-rec-age="' + (Date.now() - metarData2.ageMin * 60000) + '"' : ''}>${stationId} · ${fmtDist(metarData2.dist)} away${metarData2.ageMin != null ? ' · ' + ageText(metarData2.ageMin * 60000) : ''}</div>` : ''}
             ${metarData2 ? cloudHtml(m, ceilFt, om, hIdx) : ''}
@@ -5710,43 +5824,29 @@ async function renderWeather(lat, lon, attempt = 1) {
             ${alsoTxt() ? `<div class="wx-sub wx-also">${alsoTxt()}</div>` : ''}
             ${lowCloudTxt() ? `<div class="wx-sub">${lowCloudTxt()}</div>` : ''}
             ${maxAltTxt() ? `<div class="wx-sub"><strong>${maxAltTxt()}</strong></div>` : ''}
-            ${(() => { const H = om && om.hourly; if (!H || !H.cloud_cover || hIdx < 0) return ''; const c = H.cloud_cover[hIdx], lo = H.cloud_cover_low ? H.cloud_cover_low[hIdx] : null; if (c == null || !isFinite(c)) return ''; return `<div class="wx-sub wx-model">Model for your spot: <strong>${Math.round(c)}%\u00A0cloud${lo != null && isFinite(lo) ? '<br>' + Math.round(lo) + '%\u00A0low' : ''}</strong></div>`; })()}
-          </div>
-          <div class="wx-item">
-            <div class="wx-label"><button type="button" class="wx-gear" data-lim="temp" aria-label="Edit your temperature limits in Settings">⚙</button>${TEMP_IMG} Temp</div>
-            <div class="wx-value ${tempOk ? tempColor(wx.main.temp) : ''}">${tempOk ? fmtTemp(wx.main.temp) : '—'}</div>
-            ${obsT ? `<div class="wx-sub" data-rec-age="${Date.now() - obsT.ageMin * 60000}">${obsT.station} · ${fmtDist(obsT.dist)} away · ${ageText(obsT.ageMin * 60000)}</div>` : ''}
-            <div class="wx-label wx-vislab">${VIS_IMG} Visibility</div>
-            <div class="wx-value wx-vis-val ${visBelowMin() ? 'wx-alert' : (typeof visM === 'number' && visM >= 4828 ? 'wx-good' : '')}">${visTxt()}<span class="wx-vis-src">${visSrc()}</span></div>
+            ${cloudNow}` + crLimit('ceil', 'Your minimum: ' + (mnC ? fmtAlt(mnC) : 'not set'), 'Set your minimum ceiling in Settings')) +
+          crRow('vis', VIS_IMG, 'Visibility', visTxt(), visCls, '', `
+            <div class="wx-sub">${ov ? ov.station + ' airport report' : wx.visibility != null ? 'Forecast model' : 'No visibility data'}</div>
             ${visBelowMin() ? '<div class="wx-sub wx-alert">' + STOP_IMG + ' Below 3 SM minimum</div>' : ''}
-            ${visNote() ? `<div class="wx-sub">${visNote()}</div>` : ''}
-            ${(() => { const ed = elevDens(om); return ed ? `<div class="wx-sub wx-elev">Elevation ${NB(fmtAlt(ed.elFt))}<br><span class="${ed.diff >= 1500 ? 'wx-warn' : ''}">Density alt ${NB(fmtAlt(ed.daFt))}</span></div>` : ''; })()}
-          </div>
-          <div class="wx-item">
-            <div class="wx-label">${RAIN_IMG} Precipitation</div>
-            <div class="wx-value ${pb.cls}">${pb.val}</div>
+            ${visNote() ? `<div class="wx-sub">${visNote()}</div>` : ''}`) +
+          crRow('rain', RAIN_IMG, 'Rain / snow', pb.val, pb.cls, precipNext ? precipNext.prob + '% next 6 hours' : '', `
             ${pb.lines.map(l => `<div class="wx-sub">${l}</div>`).join('')}
-            <a class="wx-link" href="${region === 'intl' ? 'https://www.rainviewer.com/map.html?loc=' + lat.toFixed(3) + ',' + lon.toFixed(3) + ',8&layer=radar' : nwsRadarUrl(lat, lon)}" target="_blank" rel="noopener">Radar map ›</a>
-          </div>
-          <div class="wx-item">
-            <div class="wx-label"><button type="button" class="wx-gear" data-lim="kp" aria-label="Edit your Kp limits in Settings">⚙</button>${KP_IMG} KP Index</div>
-            <div class="wx-value ${kp !== null ? kpColor(kp) : ''}">${kpVal}</div>
-            <div class="wx-sub">${kpNoteFn()}</div>
-          </div>
-          <div class="wx-item">
-            <div class="wx-label">${HUM_IMG} Humidity</div>
-            <div class="wx-value ${humCls()}">${dewOk ? Math.round(wx.humidity) + '%' : '—'}</div>
+            <a class="wx-link" href="${region === 'intl' ? 'https://www.rainviewer.com/map.html?loc=' + lat.toFixed(3) + ',' + lon.toFixed(3) + ',8&layer=radar' : nwsRadarUrl(lat, lon)}" target="_blank" rel="noopener">Radar map ›</a>`) +
+          crRow('temp', TEMP_IMG, 'Temp', tempOk ? fmtTemp(wx.main.temp) : '—', tempOk ? tempColor(wx.main.temp) : '', '', `
+            ${obsT ? `<div class="wx-sub" data-rec-age="${Date.now() - obsT.ageMin * 60000}">${obsT.station} · ${fmtDist(obsT.dist)} away · ${ageText(obsT.ageMin * 60000)}</div>` : tempOk ? '<div class="wx-sub">Forecast model</div>' : ''}
+            ${ed ? `<div class="wx-sub">Elevation ${NB(fmtAlt(ed.elFt))} · <span class="${ed.diff >= 1500 ? 'wx-warn' : ''}">density altitude ${NB(fmtAlt(ed.daFt))}</span></div>` : ''}` + crLimit('temp', 'Your limits: ' + fmtTemp(TL.cr) + ' to ' + fmtTemp(TL.hr), 'Change your temperature limits in Settings')) +
+          crRow('kp', KP_IMG, 'Kp index', kpVal, kp !== null ? kpColor(kp) : '', kp === null ? 'Unavailable' : kpColor(kp) === 'wx-good' ? 'Normal' : '', `
+            <div class="wx-sub">${kpNoteFn()}</div>` + crLimit('kp', 'Amber at ' + KL.a + ', red at ' + KL.r, 'Change your Kp limits in Settings')) +
+          crRow('hum', HUM_IMG, 'Humidity', dewOk ? Math.round(wx.humidity) + '%' : '—', humCls(), dewOk ? dewNote : '', `
             <div class="wx-sub">${dewSub()}</div>
-            ${obscTxt() ? `<div class="wx-sub">${obscTxt()}</div>` : ''}
-          </div>
+            ${obscTxt() ? `<div class="wx-sub">${obscTxt()}</div>` : ''}`) + `
         </div>
-        ${calmHtml(calmWindow(om, hIdx, calmNowBad(), obsVisFine()), om.hourly, hIdx, siteTag)}
         ${hourStripHtml(om, hIdx)}
+        <div class="wx-sunbox"><div class="wx-sun"><span class="gh-w">${SUNRISE_IMG} Sunrise ${fmtT(wx.sunrise)}</span><span class="gh-sep"> · </span><span class="gh-w">${SUNSET_IMG} Sunset ${fmtT(wx.sunset)}${siteTag}</span></div>
+        ${goldenLine}</div>
+        <div class="wx-guidenote">Guide only. Check your own weather sources and the sky before you fly. Airspace is on its own page above.</div>
         <div class="wx-updated" id="wx-updated">Updated ${now} · ${srcText}<span id="wx-age"></span></div>
         <div class="wx-disclaimer">Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>.</div>
-        <div class="wx-sun">${SUNRISE_IMG} Sunrise ${fmtT(wx.sunrise)} &nbsp;·&nbsp; ${SUNSET_IMG} Sunset ${fmtT(wx.sunset)}${siteTag}</div>
-        ${goldenLine}
-        <div class="wx-night" id="wx-night" hidden></div>
         `;
         refreshAge();
       };
@@ -5754,7 +5854,7 @@ async function renderWeather(lat, lon, attempt = 1) {
       goodDraw = draw; goodKey = site ? site.lat + ',' + site.lon : 'gps'; lastCoords = { lat: lat, lon: lon };
       body.style.opacity = '';
       draw();
-      srSay('Weather updated. Wind ' + (metarData2 && metarData2.wind ? (() => { const w = metarData2.wind, m = Math.round(w.mph), g = w.gust != null && Math.round(w.gust) > m ? Math.round(w.gust) : null; return fmtSpeedNum(m) + (g ? ', gusting ' + fmtSpeedNum(g) : '') + ' ' + speedUnit() + ' at ' + w.station + (windOk ? '; model for your spot ' + fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') : ''); })() : (windOk ? fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') + ' ' + speedUnit() : 'unavailable')) + '. Cloud ceiling ' + (metarData2 ? ceilingText(ceilFt, m) : 'unavailable') + '. Precipitation ' + precipBlock().val + '.');
+      srSay('Weather updated. ' + ((document.querySelector('#cond-verdict .cv-t') || {}).textContent || '').trim() + '. Wind ' + (metarData2 && metarData2.wind ? (() => { const w = metarData2.wind, m = Math.round(w.mph), g = w.gust != null && Math.round(w.gust) > m ? Math.round(w.gust) : null; return fmtSpeedNum(m) + (g ? ', gusting ' + fmtSpeedNum(g) : '') + ' ' + speedUnit() + ' at ' + w.station + (windOk ? '; model for your spot ' + fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') : ''); })() : (windOk ? fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') + ' ' + speedUnit() : 'unavailable')) + '. Cloud ceiling ' + (metarData2 ? ceilingText(ceilFt, m) : 'unavailable') + '. Precipitation ' + precipBlock().val + '.');
   } catch (e) {
     if (my !== wxReq) return;
     // One automatic retry for a flaky connection (not for a rate limit, which a retry would only worsen)
@@ -5789,8 +5889,9 @@ function refreshAge() {
   const span = document.getElementById('wx-age');
   if (!el || !span || !lastWeatherAt) return;
   const ms = Date.now() - lastWeatherAt;
-  span.textContent = '\u00A0· ' + ageText(ms) + (ms >= STALE_MS ? ' — tap Refresh' : '');
+  span.textContent = '\u00A0· ' + ageText(ms) + (ms >= STALE_MS ? ' — refresh before you fly' : '');
   el.classList.toggle('wx-stale', ms >= STALE_MS);
+  const vo = document.getElementById('cv-old'); if (vo) { vo.hidden = ms < STALE_MS; vo.textContent = ms < STALE_MS ? '' : 'These readings are from ' + ageText(ms) + '. Refresh before you fly.'; const cv = vo.parentElement, was = cv.classList.contains('old'); cv.classList.toggle('old', ms >= STALE_MS); if (!was && ms >= STALE_MS && cv.classList.contains('sev0')) cv.querySelector('.cv-t').innerHTML = WARN_IMG + '<span>Refresh the weather</span>'; }
 }
 
 function refreshIfStale() {
@@ -5948,11 +6049,10 @@ function recWeatherLines() {
   body.querySelectorAll('.wx-item').forEach(it => {
     const q = (sel) => { const e = it.querySelector(sel); return e ? recNoEmoji(e.textContent) : ''; };
     const label = q('.wx-label'), val = (() => { const e = it.querySelector('.wx-value'); if (!e) return ''; const c = e.cloneNode(true); c.querySelectorAll('.ws-chip').forEach(x => x.replaceWith(document.createTextNode(speedUnit()))); return recNoEmoji(c.textContent); })().replace(/\s*[\u2190-\u2199]\s*/g, ' ').trim();   // no wind arrow in the record; the "From NE" text says it
-    const subs = [...it.querySelectorAll('.wx-sub, .wx-vis-val')].map(e => {
+    const subs = [...it.querySelectorAll('.wx-sub')].map(e => {
       // Lists of stations ("Windier nearby", "Also reporting", "Lower nearby"): a space after the heading and a comma between entries
       const ce = e.cloneNode(true); ce.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode(', '))); ce.querySelectorAll('.wx-li').forEach((li, i) => li.prepend(document.createTextNode(i ? ', ' : ' ')));
-      let t = recNoEmoji(ce.textContent.replace(/\s*[\u25BE\u25B4]\s*(more|fewer)/, ''));
-      if (e.classList.contains('wx-vis-val')) t = 'Visibility ' + t;
+      let t = recNoEmoji(ce.textContent).replace(/^\s*[\u2190-\u2199]\s*/, '');   // no wind arrow in the record
       const ts = e.getAttribute('data-rec-age');              // record shows a clock time, not "21 min ago"
       if (ts) t = t.replace(/ · (just now|\d+ min ago|\d+ hrs? ago)/, ' · observed ' + new Date(+ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
       // Inside the record's own brackets, any other brackets become square ones so they don't pile up: "(forecast))"
@@ -5960,7 +6060,7 @@ function recWeatherLines() {
     }).filter(Boolean);
     // The altitude rows sit in a part that may be collapsed: the record always lists both heights
     const alts = [...it.querySelectorAll('.wx-hts .wx-hrow')].map(r => { const sp = r.querySelector('span'), b = r.querySelector('b'); return sp && b ? recNoEmoji(sp.textContent) + ': ' + recNoEmoji(b.textContent) : ''; }).filter(Boolean);
-    if (alts.length) { const k = subs.findIndex(t => /^(400 ft|120 m): /.test(t)); if (k > -1) subs.splice(k, 1); subs.push('Forecast aloft, ' + alts.join(', ')); }
+    if (alts.length) { subs.push('Forecast aloft, ' + alts.join(', ')); }
     if (label) out.push(label + ': ' + (val || '—') + (subs.length ? ' (' + subs.join('; ') + ')' : ''));
   });
   const sun = body.querySelector('.wx-sun'); if (sun) out.push(recNoEmoji(sun.textContent).replace(/\s*·\s*/g, ' · '));
