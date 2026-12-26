@@ -1535,6 +1535,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .body-bak .xfer-btns { padding: 2px 15px 14px; } .body-bak .xfer-btns .cust-btn { min-height: 46px; border-radius: 14px; font-weight: 600; }
     .body-bak .shot-count { padding: 0 15px 10px; }
   }
+  @media screen { body.view-set.has-back .content { padding-top: 68px; } .lim-back button { max-width: 576px; border-radius: 14px; font-family: inherit; } .lim-back small { display: none; } }
 </style>
 </head>
 <body>
@@ -1544,7 +1545,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0h</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0i</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -6894,6 +6895,17 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   panels[panels.length - 1].after(foot);
 })();
 
+// 4.6.0i: every blue Back bar sits just under the tabs, and at the top of the screen once the header has scrolled away (it used to hide behind the header at the top of the page)
+(function () {
+  function place() {
+    const b = document.getElementById('lim-back'), h = document.querySelector('.header');
+    document.body.classList.toggle('has-back', !!b);
+    if (b && h) b.style.top = Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px';
+  }
+  ['scroll', 'resize', 'load'].forEach(e => window.addEventListener(e, place, { passive: true }));
+  new MutationObserver(place).observe(document.body, { childList: true });
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
 // 4.1.3a: the gear on the Wind, Temperature and KP tiles opens Settings at Limits; a bar at the top brings you back to Conditions
 (function () {
   let backY = 0;
@@ -7424,7 +7436,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var bar = el('div', 'lim-back'), bb = el('button', null, '\u2190 Back to Shot Cards'); bar.id = 'lim-back'; bb.type = 'button'; bar.appendChild(bb);
     bb.onclick = function () { setView('ck'); window.shotOpen(); setTimeout(function () { window.scrollTo(0, y0); }, 30); };
     document.body.appendChild(bar);
-    setTimeout(function () { var h = document.querySelector('.panel.active .bk-h, .bk-h'); var all = document.querySelectorAll('.bk-h'); for (var i = 0; i < all.length; i++) if (all[i].offsetParent) { h = all[i]; break; } if (h) window.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + window.scrollY - 76)); }, 80);
+    window.scrollTo(0, 0);
   }
   function cardHead(wrap, c, kind) {
     var t = split(c.title), hd = el('div', 'shot-hd'), sub = [kind, t.sub].filter(Boolean).join(' \u00B7 '); hd.appendChild(el('h2', 'shot-h', t.main));
