@@ -1637,6 +1637,15 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-sug .sp-ok { flex: none; min-height: 42px; padding: 0 14px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; } .wx-sug .sp-name .sp-x { font-size: 13.5px; }
   .shot-tag .x { margin-left: 7px; font-size: .85em; opacity: .85; }   /* 4.6.0m */
   @media screen and (max-width: 310px) { .shot-head { flex-wrap: wrap; } .shot-head > b { flex: 1 1 60%; } }
+  /* 4.6.0n: Shot Cards: save bar in reach, tags to tap, tag several cards */
+  .shot-tags.wrap { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+  .shot-tag:disabled { opacity: .4; cursor: default; }
+  .shot-ed.has-bar, .tg-box { padding-bottom: 84px; }
+  .ed-bar { transition: transform .15s; } .ed-bar.kb { padding-bottom: 10px !important; } .ed-bar .shot-row { flex-wrap: nowrap; } .ed-bar .shot-btn { flex: none; min-height: 46px; } .ed-bar .pri { flex: 1; } .ed-bar .pri:disabled { opacity: .45; } .ed-bar .shot-ed-msg { padding: 0 2px 8px; }
+  .tg-new { align-items: flex-end; flex-wrap: nowrap; margin: 0; } .tg-new label.f { flex: 1; min-width: 0; } .tg-new .shot-btn { flex: none; min-height: 44px; }
+  .tg-box .shot-gh { margin-top: 14px; }
+  .tg-row { display: flex; align-items: center; gap: 13px; min-height: 54px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid var(--border); cursor: pointer; } .tg-row:first-child { border-top: 0; }
+  .tg-row input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--blue); } .tg-row span { min-width: 0; } .tg-row b { display: block; font-size: 14.5px; font-weight: 600; } .tg-row small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--text-muted); } .tg-row.done { opacity: .55; cursor: default; }
 </style>
 </head>
 <body>
@@ -1646,7 +1655,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0m</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0n</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7406,7 +7415,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
       ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.'],
       ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.'],
-      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.']]],
+      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.'],
+      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
@@ -7492,7 +7502,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
 (function () {
   'use strict';
   var KEY = 'uasShotCards', TKEY = 'uasShotTicks';
-  var cards = [], ticks = {}, st = { id: '', q: '', tags: [], edit: null, note: null, pick: null };
+  var cards = [], ticks = {}, st = { id: '', q: '', tags: [], edit: null, note: null, pick: null, tagr: null };
   var host = document.getElementById('shotcards'), tabBtn = document.getElementById('tab-shot');
   if (!host || !tabBtn) return;
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -7630,7 +7640,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   }
   function draftOf(c) {
     if (!c) return { id: '', title: '', intro: '', tags: '', ref: false, settings: [['', '']], sections: [{ h: '', items: [{ t: 'step', v: '' }] }], err: '' };
-    return { id: c.id, title: c.title, intro: c.intro, tags: c.tags.join(', '), ref: !!c.ref, err: '',
+    return { id: c.id, title: c.title, intro: c.intro || '', tags: c.tags.join(', '), ref: !!c.ref, err: '',
       settings: c.settings.map(function (p) { return [p[0], p[1]]; }),
       sections: c.sections.map(function (s) { return { h: s.h, items: s.items.map(function (i) { return { t: i.t, v: Array.isArray(i.v) ? i.v.join(', ') : i.v }; }) }; }) };
   }
@@ -7656,7 +7666,15 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var b1 = el('div', 'shot-card shot-ed-box'); ed.appendChild(b1);
     b1.appendChild(field('Title', d.title, false, function (v) { d.title = v; }));
     b1.appendChild(field('Short description (optional)', d.intro, true, function (v) { d.intro = v; }));
-    b1.appendChild(field('Tags, separated by commas (optional)', d.tags, false, function (v) { d.tags = v; }));
+    var tf = field('Tags, separated by commas (optional)', d.tags, false, function (v) { d.tags = v; tagChips(); }), tb = el('div', 'shot-tags wrap'); b1.appendChild(tf); b1.appendChild(tb);
+    function tagChips() {   // 4.6.0n: tap a tag you already use
+      var on = splitTags(d.tags), low = on.map(function (t) { return t.toLowerCase(); }), full = on.length >= 6; tb.textContent = '';
+      allTags().forEach(function (n) {
+        var at = low.indexOf(n.toLowerCase()), bt = el('button', 'shot-tag' + (at >= 0 ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(at >= 0)); bt.disabled = full && at < 0;
+        bt.onclick = function () { var a = splitTags(d.tags); if (at >= 0) a.splice(at, 1); else a.push(n); d.tags = a.join(', '); tf.querySelector('input').value = d.tags; tagChips(); foot(); }; tb.appendChild(bt);
+      });
+      if (full) tb.appendChild(el('span', 'shot-ed-hint', 'A card can have up to 6 tags.'));
+    }
     var rl = el('label', 'shot-ed-ref'), rc = el('input'); rc.type = 'checkbox'; rc.checked = !!d.ref; rc.onchange = function () { d.ref = rc.checked; };
     rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
     var b2 = el('div', 'shot-card shot-ed-box'); ed.appendChild(b2);
@@ -7698,14 +7716,65 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       bx.appendChild(ar);
     });
     if (d.sections.length < 40) { var asx = el('button', 'shot-btn', 'Add a section'); asx.type = 'button'; asx.onclick = function () { d.sections.push({ h: '', items: [{ t: 'step', v: '' }] }); rerender(); }; ed.appendChild(asx); }
-    var msg = el('div', 'shot-ed-msg'); msg.setAttribute('aria-live', 'polite'); msg.textContent = d.err || ''; ed.appendChild(msg);
-    var sr = el('div', 'shot-row'); ed.appendChild(sr);
-    var sv = el('button', 'shot-btn pri', 'Save card'); sv.type = 'button'; sv.onclick = function () { saveDraft(d, msg); };
-    var cn = el('button', 'shot-btn', 'Cancel'); cn.type = 'button'; cn.onclick = bk.onclick; sr.appendChild(sv); sr.appendChild(cn);
+    var bar = el('div', 'shot-pick-bar fix ed-bar'), msg = el('div', 'shot-ed-msg'), sr = el('div', 'shot-row'); msg.setAttribute('aria-live', 'polite'); msg.textContent = d.err || ''; ed.classList.add('has-bar');
+    var cn = el('button', 'shot-btn', 'Cancel'), sv = el('button', 'shot-btn pri', 'Save card'); cn.type = sv.type = 'button'; cn.onclick = bk.onclick; sv.onclick = function () { saveDraft(d, msg); };
+    sr.appendChild(cn); sr.appendChild(sv); bar.appendChild(msg); bar.appendChild(sr); wrap.appendChild(bar);
+    function foot() { sv.disabled = snap(d) === start; }   // gray until something changes
+    ed.addEventListener('input', function () { msg.textContent = ''; foot(); }); ed.addEventListener('change', foot); tagChips(); foot(); barLift();
+  }
+  function splitTags(t) { return String(t).split(',').map(function (x) { return str(x.replace(/\s+/g, ' ').trim(), 24); }).filter(Boolean); }
+  function allTags() { var a = []; cards.forEach(function (x) { x.tags.forEach(function (t) { if (a.indexOf(t) < 0) a.push(t); }); }); return a.sort(function (x, y) { return tagRank(x) - tagRank(y) || (x.toLowerCase() < y.toLowerCase() ? -1 : 1); }); }
+  function tagRank(t) { return /^any drone$/i.test(t) ? 1 : DRONE.test(t) ? 0 : 2; }   // your drones first, then the rest by name
+  function sameTag(t, list) { var k = t.toLowerCase(); for (var i = 0; i < list.length; i++) if (list[i].toLowerCase() === k) return list[i]; return t; }   // "timelapse" becomes the "Timelapse" you already use
+  function barLift() {   // keep the bar above the phone's keyboard
+    var v = window.visualViewport, b = document.querySelector('.shot-pick-bar.fix'); if (!v || !b) return;
+    var up = v.scale > 1.02 ? 0 : Math.max(0, Math.round(window.innerHeight - v.height - v.offsetTop)); b.style.transform = up > 60 ? 'translateY(-' + up + 'px)' : ''; b.classList.toggle('kb', up > 60);
+  }
+  if (window.visualViewport) ['resize', 'scroll'].forEach(function (e) { window.visualViewport.addEventListener(e, barLift); });
+
+  // 4.6.0n: put one tag on several cards, or take it off
+  function openTagger() { st.note = null; st.id = ''; st.edit = null; st.tagr = { tag: '', sel: {} }; render(); window.scrollTo(0, 0); }
+  function hasTag(c, t) { return c.tags.some(function (x) { return x.toLowerCase() === t.toLowerCase(); }); }
+  function tagger(wrap) {
+    var T = st.tagr, bk = el('button', 'shot-back', '\u2039 All cards'); bk.type = 'button'; wrap.appendChild(bk);
+    function diff() { var a = 0, r = 0; if (T.tag) cards.forEach(function (c) { var h = hasTag(c, T.tag), s = !!T.sel[c.id]; if (s && !h) a++; if (h && !s) r++; }); return { a: a, r: r }; }
+    function ok() { var x = diff(); return !(x.a || x.r) || confirm('Leave without saving your changes to "' + T.tag + '"?'); }
+    bk.onclick = function () { if (!ok()) return; st.tagr = null; render(); window.scrollTo(0, 0); };
+    var hd = el('div', 'shot-hd'); hd.appendChild(el('h2', 'shot-h', 'Tag several cards')); hd.appendChild(el('div', 'shot-intro', 'Pick a tag or type a new one, then tick the cards it belongs on.')); wrap.appendChild(hd);
+    var b1 = el('div', 'shot-card shot-ed-box shot-ed'), tb = el('div', 'shot-tags wrap'), inp = field('New tag', '', false, function () {}), ti = inp.querySelector('input'), use = el('button', 'shot-btn', 'Use'), nr = el('form', 'shot-row tg-new');
+    ti.maxLength = 24; ti.placeholder = 'Timelapse'; use.type = 'submit'; nr.appendChild(inp); nr.appendChild(use); b1.appendChild(tb); b1.appendChild(nr); wrap.appendChild(b1);
+    var box = el('div', 'tg-box'), bar = el('div', 'shot-pick-bar fix ed-bar'); wrap.appendChild(box); wrap.appendChild(bar);
+    function set(t) { t = t && sameTag(t, allTags()); if (t === T.tag || !ok()) return; T.tag = t; T.sel = {}; cards.forEach(function (c) { if (hasTag(c, t)) T.sel[c.id] = 1; }); paint(); }
+    nr.onsubmit = function (e) { e.preventDefault(); var t = str(ti.value.replace(/[,\s]+/g, ' ').trim(), 24); if (!t) { ti.focus(); return; } ti.value = ''; ti.blur(); set(t); };
+    function paint() {
+      var tags = allTags(); if (T.tag && tags.indexOf(T.tag) < 0) tags.unshift(T.tag); tb.textContent = '';
+      tags.forEach(function (n) { var on = n === T.tag, bt = el('button', 'shot-tag' + (on ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(on)); bt.onclick = function () { set(n); }; tb.appendChild(bt); });
+      box.textContent = ''; if (!T.tag) { foot(); return; }
+      box.appendChild(el('h3', 'shot-gh', 'Cards with ' + T.tag)); var g = el('div', 'shot-card shot-group'); box.appendChild(g);
+      cards.slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; }).forEach(function (c) {
+        var t = split(c.title), full = c.tags.length >= 6 && !hasTag(c, T.tag), l = el('label', 'tg-row' + (full ? ' done' : '')), cb = el('input'), d = el('span'); cb.type = 'checkbox'; cb.checked = !!T.sel[c.id]; cb.disabled = full;
+        d.appendChild(el('b', null, t.main)); var sub = [t.sub, full ? 'already has 6 tags' : c.tags.join(', ')].filter(Boolean).join(' \u00B7 '); if (sub) d.appendChild(el('small', null, sub));
+        cb.onchange = function () { if (cb.checked) T.sel[c.id] = 1; else delete T.sel[c.id]; foot(); }; l.appendChild(cb); l.appendChild(d); g.appendChild(l);
+      });
+      foot();
+    }
+    function foot() {
+      var x = diff(), r = el('div', 'shot-row'), cn = el('button', 'shot-btn', 'Cancel'), sv = el('button', 'shot-btn pri', 'Save'); cn.type = sv.type = 'button'; cn.onclick = bk.onclick; sv.disabled = !(x.a || x.r); bar.textContent = '';
+      if (x.a || x.r) sv.textContent = 'Save: ' + [x.a ? 'add to ' + x.a : '', x.r ? 'remove from ' + x.r : ''].filter(Boolean).join(', ');
+      sv.onclick = function () {
+        var tag = T.tag, sel = T.sel, before = JSON.stringify(cards), n = x;
+        cards.forEach(function (c) { var h = hasTag(c, tag); if (sel[c.id] && !h && c.tags.length < 6) c.tags.push(tag); else if (h && !sel[c.id]) c.tags = c.tags.filter(function (y) { return y.toLowerCase() !== tag.toLowerCase(); }); });
+        if (!persist()) { cards = JSON.parse(before); bar.insertBefore(el('div', 'shot-ed-msg', 'This browser would not save. Storage may be full or blocked.'), bar.firstChild); return; }
+        sync(); st.tagr = null; st.q = ''; st.tags = cards.some(function (c) { return hasTag(c, tag); }) ? [tag] : [];
+        st.note = { text: tag + ': ' + [n.a ? 'added to ' + n.a + (n.a === 1 ? ' card' : ' cards') : '', n.r ? 'removed from ' + n.r + (n.r === 1 ? ' card' : ' cards') : ''].filter(Boolean).join(', ') + '.' }; render(); window.scrollTo(0, 0);
+      };
+      r.appendChild(cn); r.appendChild(sv); bar.appendChild(r); barLift();
+    }
+    paint();
   }
   function saveDraft(d, msg) {
     var raw = { id: d.id, title: d.title, intro: d.intro,
-      tags: d.tags.split(','), settings: d.settings, ref: !!d.ref,
+      tags: (function () { var ex = []; cards.forEach(function (x) { if (x.id !== d.id) ex = ex.concat(x.tags); }); return splitTags(d.tags).map(function (t) { return sameTag(t, ex); }).filter(function (t, i, a) { return a.indexOf(t) === i; }); })(), settings: d.settings, ref: !!d.ref,
       sections: d.sections.map(function (s) { return { h: s.h, items: s.items.map(function (i) { return i.t === 'chips' ? { t: 'chips', v: i.v.split(',') } : { t: i.t === 'note' ? 'note' : 'step', v: i.v }; }) }; }) };
     if (!str(d.title, 120)) { msg.textContent = 'Give the card a title first.'; return; }
     if (!d.id) { var base = slug(str(d.title, 120)) || 'card', n = 1, id = base; while (cards.some(function (x) { return x.id === id; })) { n++; id = base + '-' + n; } raw.id = id; }
@@ -7728,6 +7797,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Shot cards');
     if (st.edit) { editor(wrap); return; }
     if (st.pick) { picker(wrap); return; }
+    if (st.tagr) { tagger(wrap); return; }
     var c = st.id && cards.filter(function (x) { return x.id === st.id; })[0];
     if (c) detail(wrap, c); else list(wrap);
   }
@@ -7763,7 +7833,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function openCard(id) { jset(RKEY, [id].concat(recent().filter(function (x) { return x !== id; })).slice(0, 8)); st.y = window.scrollY; st.id = id; render(); window.scrollTo(0, 0); }
   function list(wrap) {
     var tr = el('div', 'shot-head'), nb = el('button', 'shot-btn pri', 'New card'); nb.type = 'button'; nb.onclick = newCard;
-    var mn = dots('More for shot cards', [['Look at the sample cards', openPicker], ['Import cards\u2026', function () { fin.click(); }], cards.length ? ['Export cards', doExport] : null, ['Full back up & restore', goBackup]]);
+    var mn = dots('More for shot cards', [['Look at the sample cards', openPicker], cards.length > 1 ? ['Tag several cards', openTagger] : null, ['Import cards\u2026', function () { fin.click(); }], cards.length ? ['Export cards', doExport] : null, ['Full back up & restore', goBackup]]);
     tr.appendChild(el('b', null, 'Shot Cards')); if (cards.length) { var cn = el('span', null, String(cards.length)); cn.setAttribute('aria-label', cards.length + ' cards on this device'); tr.appendChild(cn); }
     tr.appendChild(nb); tr.appendChild(mn.b); wrap.appendChild(tr); wrap.appendChild(mn.m); noteBar(wrap);
     if (!cards.length) {
@@ -7778,9 +7848,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var s = el('input', 'shot-search'); s.type = 'search'; s.placeholder = 'Search cards or settings'; s.value = st.q; s.setAttribute('aria-label', 'Search shot cards');
     wrap.appendChild(s);
     var tg = el('div', 'shot-tags'), box = el('div', 'shot-box'); wrap.appendChild(tg); wrap.appendChild(box);
-    var all = []; cards.forEach(function (x) { x.tags.forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
-    function rank(t) { return /^any drone$/i.test(t) ? 1 : DRONE.test(t) ? 0 : 2; }   // your drones first, then the rest by name
-    all.sort(function (a, b) { return rank(a) - rank(b) || (a.toLowerCase() < b.toLowerCase() ? -1 : 1); });
+    var all = allTags(), rank = tagRank;
     function row(x) {
       var t = split(x.title), bt = el('button', 'shot-item'), d = el('span', 'd'); bt.type = 'button'; bt.onclick = function () { openCard(x.id); };
       d.appendChild(el('span', 't', t.main)); if (t.sub) d.appendChild(el('span', 'p', t.sub));
