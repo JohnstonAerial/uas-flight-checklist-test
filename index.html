@@ -1646,6 +1646,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-sug .sp-go svg { flex: none; width: 20px; height: 20px; margin: 0; }
   .wx-sug .sp-row { display: flex; align-items: center; } .wx-sug .sp-go + .sp-go { border-top: 1px solid var(--border); } .wx-sug .sp-row + .sp-row { border-top: 1px solid var(--border); }
   .wx-sug .sp-x { flex: none; min-width: 42px; min-height: 46px; padding: 0 6px; font-size: 16px; text-align: center; color: var(--text-muted); }
+  .wx-sug .sp-s { flex: none; display: flex; align-items: center; width: 32px; min-height: 46px; padding: 0 0 0 2px; color: var(--link); background: none; cursor: pointer; } .wx-sug .sp-s svg { width: 20px; height: 20px; margin: 0; } .wx-sug .sp-s + .sp-go { padding-left: 0; }   /* 4.6.1c: star on recent places */
   .wx-sug .sp-name { gap: 6px; padding: 6px 0; } .wx-sug .sp-name input { flex: 1 1 auto; width: 0; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px; }
   .wx-sug .sp-ok { flex: none; min-height: 42px; padding: 0 14px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; } .wx-sug .sp-name .sp-x { font-size: 13.5px; }
   .shot-tag .x { margin-left: 7px; font-size: .85em; opacity: .85; }   /* 4.6.0m */
@@ -1668,7 +1669,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1b</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1c</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -5545,7 +5546,17 @@ function renderChips(keep) {
     });
     const rec = recentSites.filter(r => hit(r.name) && spotAt(r.lat, r.lon) < 0);
     if (rec.length) list.append(el('div', 'sp-h', 'Recent places'));
-    rec.forEach(r => list.append(go('', r.name, () => chooseSite(r))));
+    rec.forEach(r => {   // 4.6.1c: a star saves it, the X clears it from the list
+      const w = el('div', 'sp-row'), st = el('button', 'sp-s'), rm = el('button', 'sp-x', '\u2715'); st.innerHTML = STAR(); st.setAttribute('aria-label', 'Save ' + r.name); rm.setAttribute('aria-label', 'Clear ' + r.name + ' from recent places');
+      const here = !!site && Math.abs(site.lat - r.lat) < 0.001 && Math.abs(site.lon - r.lon) < 0.001;
+      st.onclick = () => {
+        if (loadSpots().length >= SPOTS_MAX) { recToast('Ten spots are saved. Remove one to save another.', 3500); return; }
+        if (/^-?\d+(\.\d+)?, -?\d+(\.\d+)?$/.test(String(r.name))) { q.value = ''; spotNew = { lat: r.lat, lon: r.lon, cc: r.cc, site: here ? 1 : 0 }; renderChips(true); return; }   // bare coordinates: ask for a name
+        if (addSpot(r.name, r.lat, r.lon, r.cc)) { recToast('\u2713 Saved: ' + r.name, 2500); draw(); }
+      };
+      rm.onclick = () => { recentSites = recentSites.filter(x => x !== r); store('wxRecent', recentSites); draw(); };
+      w.append(st, go('', r.name, () => chooseSite(r)), rm); list.append(w);
+    });
     list.hidden = !list.children.length;
   };
   q.oninput = () => { if (spotNew || spotEdit >= 0) { spotNew = null; spotEdit = -1; } draw(); };
@@ -7435,8 +7446,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
-      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.'],
+      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
       ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
