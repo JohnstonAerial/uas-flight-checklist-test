@@ -1536,6 +1536,56 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .body-bak .shot-count { padding: 0 15px 10px; }
   }
   @media screen { body.view-set.has-back .content { padding-top: 68px; } .lim-back button { max-width: 576px; border-radius: 14px; font-family: inherit; } .lim-back small { display: none; } }
+  /* 4.6.0j: Settings as short rows with pages of their own */
+  @media screen {
+    .panel:not(.editing) .body-set > :not(.sx) { display: none !important; }
+    .panel.editing .sx { display: none; }
+    .body-set > .sx { background: none; }
+    .sx { text-align: left; }
+    .sx button, .sx select { font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .sx-h { margin: 18px 4px 7px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .sx > .sx-h:first-child { margin-top: 4px; }
+    .sx-t { margin: 0 4px 12px; font-size: 20px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+    .sx-c { background: var(--card); border-radius: 16px; padding: 0 15px; margin: 0 0 8px; }
+    .sx-n { margin: 0 4px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; }
+    .sx-in { color: var(--green); font-weight: 600; }
+    .sx-r { position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 52px; box-sizing: border-box; margin: 0; padding: 7px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+    .sx-c > .sx-r:first-child { border-top: 0; }
+    div.sx-r { cursor: default; }
+    .sx-r > svg, .sx-r > img { flex: none; width: 23px !important; height: 23px !important; margin: 0 !important; object-fit: contain; }
+    .sx .n { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 400; line-height: 1.3; }
+    .sx .n small { display: block; margin-top: 1px; font-size: 12px; color: var(--text-muted); }
+    .sx .v { flex: 0 1 auto; min-width: 0; font-size: 13.5px; color: var(--text-muted); text-align: right; overflow-wrap: anywhere; }
+    .sx .g { flex: none; width: 8px; height: 8px; margin: 0 3px 0 -3px; border: solid var(--text-muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .sx .ud { flex: none; position: relative; width: 10px; height: 16px; margin-left: -4px; }
+    .sx .ud::before, .sx .ud::after { content: ''; position: absolute; left: 2px; width: 5px; height: 5px; border: solid var(--text-muted); border-width: 1.8px 0 0 1.8px; transform: rotate(45deg); top: 2px; }
+    .sx .ud::after { transform: rotate(225deg); top: 8px; }
+    .sx-r > select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+    .sx .sw { flex: none; position: relative; width: 50px; height: 30px; border-radius: 99px; background: #8b8f97; transition: background .18s; }
+    .sx .sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .18s; }
+    .sx [aria-checked="true"] > .sw { background: var(--green); } .sx [aria-checked="true"] > .sw::after { left: 23px; }
+    .sx [disabled] { opacity: .5; cursor: default; }
+    .sx .ck { flex: none; width: 20px; text-align: center; font-size: 17px; font-weight: 700; color: var(--link); }
+    .sx [aria-checked="true"] > .ck::before { content: '\2713'; }
+    .sx-b { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: -4px 0 2px; padding: 0 12px 0 6px; border: 0; background: none; color: var(--link); font-size: 14px; cursor: pointer; }
+    .sx-b .g { border-color: var(--link); border-width: 0 0 2px 2px; margin: 0; }
+    .sx-d { padding: 0; } .sx-u { display: flex; align-items: center; gap: 11px; flex: 1 1 auto; min-width: 0; min-height: 56px; margin: 0; padding: 7px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+    .sx-e { flex: none; min-width: 48px; min-height: 48px; margin: 0 -8px 0 0; padding: 0 8px; border: 0; background: none; color: var(--link); font-size: 14px; text-align: right; cursor: pointer; }
+    .sx-a .n { color: var(--link); font-weight: 600; } .sx-x .n { color: var(--del); }
+    .sx .dot { flex: none; width: 11px; height: 11px; margin: 0 1px; border-radius: 50%; } .sx .am { background: var(--amber); } .sx .rd { background: var(--del); }
+    .sx .st { flex: none; display: flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .sx .st button { flex: none; width: 42px; height: 42px; margin: 0; padding: 0; border: 0; background: none; color: var(--link); font-size: 20px; line-height: 1; cursor: pointer; }
+    .sx .st button:active { background: var(--blue-light); }
+    .sx .st input { width: 3.1em; height: 42px; box-sizing: border-box; margin: 0; padding: 0 2px; border: 0; border-radius: 0; background: none; color: var(--text); font-family: inherit; font-size: 16px; font-weight: 600; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+    .sx .st input::-webkit-inner-spin-button, .sx .st input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .sx .st small { font-size: 12px; color: var(--text-muted); } .sx .st small:empty { display: none; }
+    .sx .sx-i { flex: 1 1 55%; width: 0; min-width: 0; height: 40px; box-sizing: border-box; margin: 0; padding: 0 4px; border: 0; border-radius: 8px; background: none; color: var(--text); font-family: inherit; font-size: 16px; text-align: right; }
+    .sx .sx-i::placeholder { color: var(--text-light); } .sx-r:has(.sx-i) .n { flex: 0 0 auto; }
+    .sx button:focus-visible, .sx-r:focus-within:has(select:focus-visible), .sx input:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+    .sx .fn-ex { margin-bottom: 4px; }
+    body.view-set.has-back .newbar { display: none; }
+  }
+  @media screen and (max-width: 300px) { .sx-r { flex-wrap: wrap; } .sx .st { margin-left: auto; } }
 </style>
 </head>
 <body>
@@ -1545,7 +1595,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0i</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0j</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -3731,7 +3781,7 @@ refreshTabs();
 
 // ── Move to another device: copy a code or save a file with your settings (and, optionally, your progress) ──
 const XFER_PROGRESS = 'uasChecklistProgress';
-const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'uasSecOpen', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
+const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'uasSecOpen', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasKpOff', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
 // Share… shows where the browser can share but Save file does not already open a share sheet
 // (desktop browsers: Chrome/Edge have a folder dialog; Safari on a Mac may claim file sharing but not deliver it; touch devices already share from Save file)
 const XFER_HAS_SHARE = (() => {
@@ -3758,7 +3808,7 @@ function xferWarm(el) {
   xferEncode(snap).then(code => { xferPre = { key, code }; }).catch(() => {});
 }
 // Back-up reminder: shown under the Settings / Back up & restore buttons after anything that a backup carries is changed
-const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
+const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasKpOff', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
 let bkReady = false;
 setTimeout(() => { bkReady = true; }, 2000);
 // ?notrack on the address turns off the back-up reminder (and, on the public site, Cloudflare counting); ?track turns both back on
@@ -4249,6 +4299,9 @@ function kpLimits() {
   if (r < a) r = a;                        // red can never sit below amber
   return { a: a, r: r, ua: ok(o && o.a), ur: ok(o && o.r) };
 }
+// 4.6.0j: Kp can be switched off in Settings > Drones & limits (on unless switched off; the 4 / 5 points are kept)
+function kpOn() { try { return localStorage.getItem('uasKpOff') !== '1'; } catch (e) { return true; } }
+function kpOnSet(on) { try { if (on) localStorage.removeItem('uasKpOff'); else localStorage.setItem('uasKpOff', '1'); } catch (e) {} if (lastDraw) lastDraw(); }
 function kpColor(kp) {
   const l = kpLimits();
   if (kp >= l.r) return 'wx-alert';
@@ -6034,10 +6087,10 @@ async function renderWeather(lat, lon, attempt = 1) {
         if (metarData2) say(ceilClass, ceilClass === 'wx-alert' ? 'Cloud is too low' : 'Low cloud', ceilFt !== null && ceilingColor(ceilFt) !== 'wx-good' ? 'Ceiling is ' + ceilTxt + ' at ' + stationId + (ceilFt >= 1000 && mnC ? '. Your minimum is ' + fmtAlt(mnC) : '') + '.' : lc ? lc.cover + ' cloud at ' + fmtAlt(lc.base) + ' at ' + lc.station + '.' : 'See the reading below.');
         say(pb.cls, pb.val === 'None now' ? 'Rain or snow later' : pb.val, pb.val === 'None now' ? precipSub().replace(' (forecast)', '') + '.' : (pb.lines.filter(l => /reports|echoes|Forecast only/.test(l))[0] || pb.lines[0]).replace(/\u00A0?\s*· /g, ', ') + '.');
         if (tempOk) { const tc = tempColor(wx.main.temp); const cold = wx.main.temp <= TL.ca; say(tc, tc === 'wx-alert' ? (cold ? 'Too cold for your limits' : 'Too hot for your limits') : (cold ? 'Cold' : 'Hot'), 'It is ' + fmtTemp(wx.main.temp) + '. ' + (tc === 'wx-alert' ? '' : 'Your warning starts at ' + fmtTemp(cold ? TL.ca : TL.ha) + '. ') + 'Your limit is ' + fmtTemp(cold ? TL.cr : TL.hr) + '.'); }
-        if (kp !== null) say(kpColor(kp), kpColor(kp) === 'wx-alert' ? 'High Kp' : 'Kp is elevated', 'Kp is ' + kpVal + '. GPS and compass can be affected.');
+        if (kp !== null && kpOn()) say(kpColor(kp), kpColor(kp) === 'wx-alert' ? 'High Kp' : 'Kp is elevated', 'Kp is ' + kpVal + '. GPS and compass can be affected.');
         say(humCls(), obscR && obscR.fog && dewClassNow() !== 'wx-alert' ? cap1(obscR.text) + ' reported' : dewSpreadF !== null && dewSpreadF <= 2 ? 'Fog likely' : 'Fog is possible', obscR && obscR.fog ? 'At ' + obscR.station + ', ' + fmtDist(obscR.dist) + ' away.' : dewOk ? 'Temperature and dew point are close together.' : '');
         if (ed && ed.diff >= 1500) say('wx-warn', 'High density altitude', 'About ' + fmtAlt(ed.daFt) + '. Expect less lift.');
-        if (!ow && !windOk) miss.push('wind'); if (!metarData2) miss.push('cloud ceiling'); if (visM == null) miss.push('visibility'); if (!tempOk) miss.push('temperature'); if (!precipNext && !(radarData2 && radarData2.covered)) miss.push('rain'); if (kp === null) miss.push('Kp');
+        if (!ow && !windOk) miss.push('wind'); if (!metarData2) miss.push('cloud ceiling'); if (visM == null) miss.push('visibility'); if (!tempOk) miss.push('temperature'); if (!precipNext && !(radarData2 && radarData2.covered)) miss.push('rain'); if (kp === null && kpOn()) miss.push('Kp');
         // The forecast sentence, or the best / possible / no window box when the next hours are not all fine
         const ssT = wx.sunset ? new Date(wx.sunset).getTime() : 0, nowT = hIdx >= 0 ? new Date(om.hourly.time[hIdx]).getTime() : 0;
         const fwd = !cw ? '' : cw.kind !== 'ok' ? calmHtml(cw, om.hourly, hIdx, siteTag)
@@ -6066,8 +6119,8 @@ async function renderWeather(lat, lon, attempt = 1) {
           crRow('temp', TEMP_IMG, 'Temp', tempOk ? fmtTemp(wx.main.temp) : '—', tempOk ? tempColor(wx.main.temp) : '', '', `
             ${obsT ? `<div class="wx-sub" data-rec-age="${Date.now() - obsT.ageMin * 60000}">${obsT.station} · ${fmtDist(obsT.dist)} away · ${ageText(obsT.ageMin * 60000)}</div>` : tempOk ? '<div class="wx-sub">Forecast model</div>' : ''}
             ${ed ? `<div class="wx-sub">Elevation ${NB(fmtAlt(ed.elFt))} · <span class="${ed.diff >= 1500 ? 'wx-warn' : ''}">density altitude ${NB(fmtAlt(ed.daFt))}</span></div>` : ''}` + crLimit('temp', 'Your limits: ' + fmtTemp(TL.cr) + ' to ' + fmtTemp(TL.hr), 'Change your temperature limits in Settings')) +
-          crRow('kp', KP_IMG, 'Kp index', kpVal, kp !== null ? kpColor(kp) : '', kp === null ? 'Unavailable' : kpColor(kp) === 'wx-good' ? 'Normal' : '', `
-            <div class="wx-sub">${kpNoteFn()}</div>` + crLimit('kp', 'Amber at ' + KL.a + ', red at ' + KL.r, 'Change your Kp limits in Settings')) +
+          (!kpOn() ? '' : crRow('kp', KP_IMG, 'Kp index', kpVal, kp !== null ? kpColor(kp) : '', kp === null ? 'Unavailable' : kpColor(kp) === 'wx-good' ? 'Normal' : '', `
+            <div class="wx-sub">${kpNoteFn()}</div>` + crLimit('kp', 'Amber at ' + KL.a + ', red at ' + KL.r, 'Change your Kp limits in Settings'))) +
           crRow('hum', HUM_IMG, 'Humidity', dewOk ? Math.round(wx.humidity) + '%' : '—', humCls(), dewOk ? dewNote : '', `
             <div class="wx-sub">${dewSub()}</div>
             ${obscTxt() ? `<div class="wx-sub">${obscTxt()}</div>` : ''}`) + `
@@ -6743,9 +6796,7 @@ function openRecord(btn) {
   $('#rec-pdfnote').innerHTML = 'PDF: ' + (pdfLayout() === 'compact' ? 'Compact' : 'Large print') + ' · ' + (pdfPaper() === 'a4' ? 'A4' : 'Letter') + ' <button type="button" id="rec-pdfgo">(change in Settings)</button>';
   $('#rec-pdfgo').onclick = () => {                    // typed text is already kept as a draft; close the dialog and open Settings at the PDF block
     recOpener = null; closeRecord();
-    const pn = document.querySelector('.panel.active'); if (!pn) return;
-    const wrap = pn.querySelector('.settings'); if (wrap && !wrap.classList.contains('open')) { const tg = pn.querySelector('.tg-set'); if (tg) tg.click(); }
-    setTimeout(() => { const pb = pn.querySelector('.pdfset'); if (pb) { try { pb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { pb.scrollIntoView(); } } }, 60);
+    setView('set', true); setSection('tg-set'); sxGo('pdf');
   };
   $('#rec-site').value = recSiteDefault();
   const draft = recDraftGet();
@@ -6912,7 +6963,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function clearBar() { const b = document.getElementById('lim-back'); if (b) b.remove(); }
   const _sv = setView;
   setView = function (v, noSave) { if (v !== 'set') clearBar(); return _sv.apply(this, arguments); };
-  window.limOpen = function () {
+  window.limOpen = function (kind) {
     backY = window.scrollY;
     clearBar();
     setView('set', true);
@@ -6920,14 +6971,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bar.innerHTML = '<button type="button">\u2190 Back to Conditions<small>Limits</small></button>';
     bar.querySelector('button').onclick = () => { setView('wx', true); setTimeout(() => window.scrollTo(0, backY), 30); };
     document.body.appendChild(bar);
-    setTimeout(() => {
-      const st = document.querySelector('.panel.active .settings');
-      foldSet('limits', true, true);
-      const g = st && st.querySelector('.set-grp[data-gh="limits"]');
-      if (!g) return;
-      window.scrollTo(0, Math.max(0, g.getBoundingClientRect().top + window.scrollY - 64));
-      g.classList.remove('lim-flash'); void g.offsetWidth; g.classList.add('lim-flash');
-    }, 120);
+    sxGo(kind === 'wind' || kind === 'temp' ? 'drone:' + drData().sel : 'drones', kind === 'kp' || kind === 'ceil' ? kind : '');
   };
   // 4.2.2a: "change" after "clears after 12 hours" opens Preferences at Clear saved progress after, with a bar back to the checklist
   document.addEventListener('click', function (e) {
@@ -6939,13 +6983,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bar.innerHTML = '<button type="button">\u2190 Back to Checklist<small>Clear saved progress</small></button>';
     bar.querySelector('button').onclick = () => { setView(prev === 'set' ? 'ck' : prev, true); setTimeout(() => window.scrollTo(0, y0), 30); };
     document.body.appendChild(bar);
-    setTimeout(() => {
-      foldSet('check', true, true);
-      const row = document.querySelector('.panel.active .body-set .keep-row:not(.region-row)');
-      if (!row) return;
-      window.scrollTo(0, Math.max(0, row.getBoundingClientRect().top + window.scrollY - 110));
-      row.classList.remove('lim-flash'); void row.offsetWidth; row.classList.add('lim-flash');
-    }, 120);
+    sxGo('main', 'clear');
   }, true);
   // 4.2.1a: footer link "Back up & restore" opens Settings on the Back up & restore half; from another tab a bar leads back
   window.bakOpen = function () {
@@ -6973,14 +7011,14 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   document.addEventListener('click', function (e) {
     const gb = e.target.closest && e.target.closest('.wx-gear'); if (!gb) return;
     e.preventDefault(); e.stopPropagation();
-    window.limOpen();
+    window.limOpen(gb.dataset.lim);
   }, true);
 })();
 
 // 4.2.0a: drone pill on Conditions, drone list in Settings > Limits
 (function () {
   const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const nm = (d) => d ? (d.name || 'Drone') : 'Default';
+  const nm = (d) => d ? (d.name || 'Drone') : 'Any drone';
   function sums(d) {
     const w = drRaw(d, 'uasWindLimits') || {}, t = drRaw(d, 'uasTempLimits') || {};
     const wv = w.w || WIND_DEF.w, gv = w.g || WIND_DEF.g;
@@ -7071,6 +7109,170 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   updateUnitsButtonHook();
   function updateUnitsButtonHook() { const f = window.updateUnitsButton; if (typeof f === 'function') { window.updateUnitsButton = function () { const r = f.apply(this, arguments); try { drSync(); } catch (e) {} return r; }; } }
   drSync();
+})();
+// 4.6.0j: Settings as short rows, with a page of their own for drones and limits, records and PDF. The older rows stay in the page, out of sight:
+// Customize still uses them, and every choice is saved by the same functions and under the same names as before.
+(function () {
+  const E = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const root = E('div', 'sx'); let page = 'main', ups = [], lastCeil = null;
+  const tU = () => isMetric() ? '°C' : '°F', dName = d => d ? (d.name || 'Drone') : 'Any drone';
+  const byId = id => id === 'default' ? null : drData().list.find(d => d.id === id) || null;
+  const redraw = () => { if (lastDraw) lastDraw(); };
+  const num = v => typeof v === 'number' && isFinite(v) ? v : null;
+  function put(id, key, o) {                                   // save one drone's limits without having to switch to it
+    const has = o && Object.keys(o).some(k => o[k] != null);
+    try {
+      if (id === 'default') { if (has) localStorage.setItem(key, JSON.stringify(o)); else localStorage.removeItem(key); }
+      else { const all = drData(), d = all.list.find(x => x.id === id); if (!d) return; d.u = d.u || {}; if (has) d.u[key] = o; else delete d.u[key]; drSaveData(all); }
+    } catch (e) {}
+    wlSync(); tpSync(); drSync(); redraw(); sync();
+  }
+  const windOf = d => { const o = drRaw(d, 'uasWindLimits') || {}; return { w: num(o.w) || WIND_DEF.w, g: num(o.g) || WIND_DEF.g, u: { w: num(o.w), g: num(o.g) } }; };
+  const tempOf = d => { const o = drRaw(d, 'uasTempLimits') || {}, u = {}, v = {}; TP_K.forEach(k => { u[k] = num(o[k]); v[k] = u[k] != null ? u[k] : TEMP_DEF[k]; }); v.cr = Math.min(v.cr, v.ca); v.hr = Math.max(v.hr, v.ha); v.u = u; return v; };
+  const windTxt = d => { const w = windOf(d); return 'Wind ' + fmtSpeedNum(w.w) + ', gusts ' + fmtSpeedNum(w.g) + ' ' + speedUnit(); };
+  function sync() { ups.forEach(f => f()); }
+
+  // building blocks
+  const card = (...x) => { const c = E('div', 'sx-c'); c.append(...x.filter(Boolean)); return c; };
+  const head = t => E('h3', 'sx-h', t), note = t => { const n = E('p', 'sx-n'); if (typeof t === 'function') { const f = () => { n.textContent = t(); }; ups.push(f); f(); } else n.textContent = t; return n; };
+  function row(ic, name, val, go, key) {                       // opens a page
+    const b = E('button', 'sx-r', (ic || '') + '<span class="n">' + esc(name) + '</span>' + (val ? '<span class="v">' + esc(val) + '</span>' : '') + '<span class="g" aria-hidden="true"></span>');
+    b.type = 'button'; b.onclick = go; if (key) b.dataset.f = key; return b;
+  }
+  function pick(ic, name, opts, cur, set, key) {               // opens the phone's own list
+    const r = E('label', 'sx-r', ic + '<span class="n">' + esc(name) + '</span><span class="v"></span><span class="ud" aria-hidden="true"></span>'), s = E('select');
+    opts.forEach(o => { const p = E('option'); p.value = o[0]; p.textContent = o[1]; s.append(p); });
+    s.setAttribute('aria-label', name); const f = () => { s.value = cur(); r.querySelector('.v').textContent = (opts.find(o => o[0] === s.value) || ['', ''])[1]; };
+    s.onchange = () => { set(s.value); sync(); }; r.dataset.f = key; r.append(s); ups.push(f); f(); return r;
+  }
+  function sw(ic, name, cur, set, key, off) {
+    const b = E('button', 'sx-r', ic + '<span class="n">' + esc(name) + '</span><span class="sw" aria-hidden="true"></span>'); b.type = 'button'; b.setAttribute('role', 'switch');
+    b.dataset.f = key; b.disabled = !!off; const f = () => b.setAttribute('aria-checked', String(!!cur())); b.onclick = () => { set(!cur()); sync(); }; ups.push(f); f(); return b;
+  }
+  function step(dot, name, unit, get, set, o) {                // amber or red number with minus and plus; you can also type it. Empty goes back to the standard number
+    const r = E('div', 'sx-r'), say = name + (dot === 'am' ? ', amber' : ', red');
+    r.innerHTML = '<span class="dot ' + dot + '" aria-hidden="true"></span><span class="n">' + esc(name) + '</span><span class="st"><button type="button" aria-label="' + esc(say) + ' down">\u2212</button><input type="number" inputmode="' + (o.neg ? 'text' : 'decimal') + '" step="any" aria-label="' + esc(say) + '"><small></small><button type="button" aria-label="' + esc(say) + ' up">+</button></span>';
+    const i = r.querySelector('input'), bs = r.querySelectorAll('button'), f = () => { if (document.activeElement !== i) i.value = get(); r.querySelector('small').textContent = unit(); };
+    const go = v => { set(v == null ? null : Math.min(o.max(), Math.max(o.min(), Math.round(v * 10) / 10))); i.value = get(); };
+    bs[0].onclick = () => go(+get() - o.by()); bs[1].onclick = () => go(+get() + o.by());
+    i.onfocus = () => { try { i.select(); } catch (e) {} };
+    i.onchange = () => { const v = parseFloat(i.value); go(isFinite(v) ? v : null); };
+    i.onkeydown = e => { if (e.key === 'Enter') i.blur(); };
+    ups.push(f); f(); return r;
+  }
+  function back(to, label) { const b = E('button', 'sx-b', '<span class="g" aria-hidden="true"></span>' + label); b.type = 'button'; b.onclick = () => go(to); return b; }
+  function choice(name, on, set) { const b = E('button', 'sx-r', '<span class="ck" aria-hidden="true"></span><span class="n">' + name + '</span>'); b.type = 'button'; b.setAttribute('role', 'radio'); const f = () => b.setAttribute('aria-checked', String(!!on())); b.onclick = () => { set(); sync(); }; ups.push(f); f(); return b; }
+  const radios = (label, ...x) => { const c = card(...x); c.setAttribute('role', 'radiogroup'); c.setAttribute('aria-label', label); return c; };
+
+  const P = {
+    main() {
+      const t = document.querySelector('.tab.active .tab-lbl') || document.querySelector('.tab.active');
+      return [
+        head('Flying'), card(
+          row(DRONE_IMG, 'Drones & limits', dName(drActive()), () => go('drones'), 'drones'),
+          pick(GLOBE_IMG, 'Where you fly', [['us', 'USA'], ['intl', 'Outside USA']], () => region || 'us', v => applyRegion(v, true), 'region'),
+          pick(TRAFFIC_IMG, 'Air traffic site', [['fr24', 'Flightradar24'], ['adsbx', 'ADS-B Exchange']], trafficSite, trafficSet, 'traffic'),
+          sw(NIGHT_IMG, 'I fly at night', nightOn, nightSet, 'night')),
+        note('Where you fly changes checklist items, units and airspace links. With night on, the best window can include night hours, so check your lights and training first.'),
+        head('Checklist and records'), card(
+          row(CK_IMG, 'Customize a list', t ? t.textContent.trim() : '', () => { const c = document.querySelector('.panel.active .cust-toggle'); if (c) c.click(); }, 'cust'),
+          pick(RESET_IMG, 'Clear progress after', [['1', '1 hour'], ['4', '4 hours'], ['12', '12 hours'], ['24', '24 hours'], ['72', '3 days']], () => String(keepHours()), setKeepHours, 'clear'),
+          row(PILOT_IMG, 'Pilot and record details', acGet('uasPilot'), () => go('rec'), 'rec'),
+          row(LAYOUT_IMG, 'PDF', (pdfLayout() === 'large' ? 'Large print' : 'Compact') + ', ' + (pdfPaper() === 'a4' ? 'A4' : 'Letter'), () => go('pdf'), 'pdf')),
+        head('Look'), card(
+          pick(APPEAR_IMG, 'Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], themeGet, themeSet, 'look'),
+          pick(TEXT_IMG, 'Text size', [['0', 'Normal'], ['1', 'Large']], () => bigTextOn() ? '1' : '0', v => bigTextSet(v === '1'), 'text'),
+          pick(TEMP_IMG, 'Units', [['i', 'Imperial'], ['m', 'Metric']], () => isMetric() ? 'm' : 'i', v => { if (isMetric() !== (v === 'm')) toggleUnits(); }, 'units'),
+          sw(SCREEN_IMG, 'Keep screen on', () => wakeSupported() && wakeOn(), wakeSet, 'wake', !wakeSupported())),
+        note('Wind speed has its own unit, in the Wind reading on Conditions. ' + (wakeSupported() ? 'Keep screen on uses more battery.' : 'This phone or browser can\u2019t keep the screen on from a web page.'))
+      ];
+    },
+    drones() {
+      const o = drData(), out = [back('main', 'Settings'), E('h2', 'sx-t', 'Drones &amp; limits')], c = card();
+      c.setAttribute('role', 'radiogroup'); c.setAttribute('aria-label', 'Drone in use');
+      [null].concat(o.list).forEach(d => {
+        const id = d ? d.id : 'default', r = E('div', 'sx-r sx-d'), u = E('button', 'sx-u', '<span class="ck" aria-hidden="true"></span><span class="n">' + esc(dName(d)) + '<small>' + esc(windTxt(d)) + '</small></span>'), e = E('button', 'sx-e', 'Edit');
+        u.type = e.type = 'button'; u.setAttribute('role', 'radio'); u.setAttribute('aria-checked', String(id === o.sel)); u.dataset.f = 'use-' + id; e.setAttribute('aria-label', 'Edit limits for ' + dName(d));
+        u.onclick = () => { use(id); draw('use-' + id); }; e.onclick = () => go('drone:' + id); r.append(u, e); c.append(r);
+      });
+      const a = E('button', 'sx-r sx-a', '<span class="ck" aria-hidden="true">+</span><span class="n">Add a drone</span>'); a.type = 'button'; a.onclick = add; c.append(a);
+      out.push(c, note('Tap a drone to use its limits on Conditions. Tap Edit to change them.'), head('Same for every drone'));
+      const k = card(sw(KP_IMG, 'Show Kp on Conditions', kpOn, v => { kpOnSet(v); draw('kp'); }, 'kp'));
+      if (kpOn()) {
+        const kset = (key, v) => { const l = kpLimits(), n = { a: l.ua, r: l.ur }; n[key] = v; if (key === 'r' && v != null) n.r = Math.max(v, l.a); try { if (n.a || n.r) localStorage.setItem('uasKpLimits', JSON.stringify(n)); else localStorage.removeItem('uasKpLimits'); } catch (e) {} kpSync(); redraw(); sync(); }, lim = { min: () => 1, max: () => 9, by: () => 1 };
+        k.append(step('am', 'Warn at', () => '', () => String(kpLimits().a), v => kset('a', v), lim), step('rd', 'Limit', () => '', () => String(kpLimits().r), v => kset('r', v), lim));
+      }
+      out.push(k, note(kpOn() ? 'High Kp can disturb GPS and the compass. Standard is 4 and 5.' : 'Off: you get no Kp warning, even in a solar storm, and flight records leave Kp out. Your numbers are kept.'));
+      const conv = () => isMetric() ? 0.3048 : 1, m = card(sw(CEIL_IMG, 'My own cloud minimum', () => minCeilFt() != null, v => { if (!v) lastCeil = minCeilFt(); ceil(v ? lastCeil || (isMetric() ? 450 / 0.3048 : 1500) : null); draw('ceil'); }, 'ceil'));
+      if (minCeilFt() != null) m.append(step('am', 'Below', () => isMetric() ? 'm' : 'ft', () => String(Math.round(minCeilFt() * conv())), v => { ceil(v == null ? 1500 : v / conv()); }, { min: () => isMetric() ? 31 : 100, max: () => isMetric() ? 6096 : 20000, by: () => isMetric() ? 50 : 100 }));
+      out.push(m, note('You always get amber below ' + fmtAlt(1000) + ' and red at ' + fmtAlt(500) + ' or lower. This adds a higher minimum of your own.'));
+      return out;
+    },
+    drone(id) {
+      const d = byId(id); if (id !== 'default' && !d) { page = 'drones'; return P.drones(); }
+      const D = () => byId(id), out = [back('drones', 'Drones &amp; limits')], h = E('h2', 'sx-t'); h.textContent = dName(d); out.push(h);
+      const inUse = drData().sel === id;
+      if (d) {
+        const r = E('label', 'sx-r', '<span class="n">Name</span>'), i = E('input', 'sx-i'); i.type = 'text'; i.maxLength = 40; i.placeholder = 'Drone name'; i.value = d.name || ''; i.autocomplete = 'off';
+        i.oninput = () => { const o = drData(), x = o.list.find(y => y.id === id); if (!x) return; x.name = i.value.slice(0, 40); drSaveData(o); h.textContent = dName(x); drSync(); };
+        i.onkeydown = e => { if (e.key === 'Enter') i.blur(); }; r.append(i); out.push(card(r));
+      } else out.push(note('Used when no drone is picked. Changing it does not change your other drones.'));
+      if (inUse) out.push(E('p', 'sx-n sx-in', '\u2713 In use on Conditions'));
+      else { const b = E('button', 'sx-r sx-a', '<span class="n">Use ' + (d ? 'this drone' : 'these limits') + ' on Conditions</span>'); b.type = 'button'; b.onclick = () => { use(id); draw(); }; out.push(card(b)); }
+      const f = () => WIND_UNITS[windUnitKey()].f, wset = (k, v) => { const c = windOf(D()).u; c[k] = v == null ? null : Math.round(v / f() * 10) / 10; put(id, 'uasWindLimits', c); }, wo = { min: () => 1, max: () => 200, by: () => windUnitKey() === 'ms' ? 0.5 : 1 };
+      out.push(head('Wind'), card(step('rd', 'Sustained', speedUnit, () => String(fmtSpeedNum(windOf(D()).w)), v => wset('w', v), wo), step('rd', 'Gusts', speedUnit, () => String(fmtSpeedNum(windOf(D()).g)), v => wset('g', v), wo)),
+        note(() => { const w = windOf(D()); return 'Red at your limit. Amber starts at about two thirds: ' + fmtSpeedNum(w.w * 2 / 3) + ' and ' + fmtSpeedNum(w.g * 2 / 3) + ' ' + speedUnit() + '.'; }));
+      const tset = (k, v) => { const x = D(), t = tempOf(x), c = t.u; let n = v == null ? null : Math.round((isMetric() ? v * 9 / 5 + 32 : v) * 10) / 10;
+          if (n != null && k === 'cr') n = Math.min(n, t.ca); if (n != null && k === 'hr') n = Math.max(n, t.ha); c[k] = n; put(id, 'uasTempLimits', c); },
+        T = (k, dot, name) => step(dot, name, tU, () => String(tpShow(tempOf(D())[k])), v => tset(k, v), { min: () => isMetric() ? -60 : -76, max: () => isMetric() ? 70 : 158, by: () => 1, neg: 1 });
+      out.push(head('Cold'), card(T('ca', 'am', 'Warn at'), T('cr', 'rd', 'Limit')), head('Heat'), card(T('ha', 'am', 'Warn at'), T('hr', 'rd', 'Limit')), note('Check your aircraft\u2019s operating range.'));
+      const rs = E('button', 'sx-r sx-a', '<span class="n">Reset to standard limits</span>'); rs.type = 'button'; rs.onclick = () => { if (!confirm('Put the wind, cold and heat limits for "' + dName(D()) + '" back to standard?')) return; put(id, 'uasWindLimits', null); put(id, 'uasTempLimits', null); draw(); };
+      const end = card(rs);
+      if (d) { const x = E('button', 'sx-r sx-x', '<span class="n">Delete this drone</span>'); x.type = 'button'; x.onclick = () => { if (!confirm('Delete "' + dName(D()) + '" and its limits?')) return; const o = drData(); o.list = o.list.filter(y => y.id !== id); if (o.sel === id) o.sel = 'default'; drSaveData(o); after(); go('drones'); }; end.append(x); }
+      out.push(end); return out;
+    },
+    rec() {
+      const f = (ic, name, k, ph, cap, max) => { const r = E('label', 'sx-r sx-f', ic + '<span class="n">' + name + '</span>'), i = E('input', 'sx-i fn-in' + (k ? ' ac-in' : '')); i.type = 'text'; i.maxLength = max; i.placeholder = ph; i.autocomplete = 'off'; i.setAttribute('autocorrect', 'off'); i.setAttribute('autocapitalize', cap); i.spellcheck = false; if (k) i.dataset.k = k; i.oninput = () => (k ? acSave : fnSave)(i); r.append(i); return r; };
+      return [back('main', 'Settings'), E('h2', 'sx-t', 'Pilot and record details'),
+        card(f(PILOT_IMG, 'Pilot', 'uasPilot', 'Your name', 'words', 40), f(DRONE_IMG, 'Drone', 'uasDrone', 'e.g. Mavic 4 Pro', 'words', 40), f(ID_IMG, 'Reg. #', 'uasRegNo', 'FA3\u2026', 'characters', 30)),
+        note('Printed at the top of saved records and the PDF. A checklist tab with its own Pilot, Drone or Reg. # (under Customize) uses those instead.'),
+        head('File name'), card(f(FILE_IMG, 'Starts with', '', 'flight-record', 'off', 40)), E('p', 'sx-n fn-ex'), note('Date, time and customer are added for you.')];
+    },
+    pdf() {
+      return [back('main', 'Settings'), E('h2', 'sx-t', 'PDF'), head('Layout'),
+        radios('PDF layout', choice('Compact', () => pdfLayout() === 'compact', () => pdfPrefSave('compact', pdfPaper())), choice('Large print', () => pdfLayout() === 'large', () => pdfPrefSave('large', pdfPaper()))),
+        note('Compact is two columns and fewer pages. Large print is one column in bigger type. Used for the checklist PDF and flight records. Print is always one column in large type.'),
+        head('Paper'), radios('PDF paper size', choice('Letter', () => pdfPaper() === 'letter', () => pdfPrefSave(pdfLayout(), 'letter')), choice('A4', () => pdfPaper() === 'a4', () => pdfPrefSave(pdfLayout(), 'a4')))];
+    }
+  };
+  function ceil(ft) { try { if (ft == null) localStorage.removeItem('uasMinCeil'); else localStorage.setItem('uasMinCeil', String(Math.round(Math.min(20000, Math.max(100, ft))))); } catch (e) {} mcSync(); redraw(); sync(); }
+  function after() { wlSync(); kpSync(); tpSync(); mcSync(); drSync(); redraw(); }
+  function use(id) { const o = drData(); o.sel = id; drSaveData(o); after(); }
+  function add() {
+    const o = drData(), cur = drActive(), u = {}; ['uasWindLimits', 'uasTempLimits'].forEach(k => { const v = drRaw(cur, k); if (v) u[k] = JSON.parse(JSON.stringify(v)); });
+    const d = { id: 'd' + Date.now().toString(36) + Math.floor(Math.random() * 1000), name: 'Drone ' + (o.list.length + 1), u: u }; o.list.push(d); o.sel = d.id; drSaveData(o); after();
+    go('drone:' + d.id); const i = root.querySelector('.sx-i'); if (i) { i.focus({ preventScroll: true }); try { i.select(); } catch (e) {} }
+  }
+  function draw(focus) {
+    const host = document.querySelector('.panel.active .body-set'); if (!host) return;
+    if (root.parentNode !== host) host.prepend(root);
+    ups = []; const a = page.split(':'), k = P[a[0]](a[1]); root.replaceChildren(...k); fnSync(); acSync();
+    if (focus) { const e = root.querySelector('[data-f="' + focus + '"]'); if (e) e.focus({ preventScroll: true }); }
+  }
+  let from = 0;
+  function go(p, mark) {
+    const sub = p !== 'main' && page === 'main'; if (sub) from = window.scrollY;
+    const home = p === 'main' && page !== 'main' && !mark; page = p; draw();
+    if (!document.body.classList.contains('view-set')) return;
+    window.scrollTo(0, home ? from : 0);
+    if (mark) setTimeout(() => { const e = root.querySelector('[data-f="' + mark + '"]'); if (!e) return; window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.scrollY - 150)); e.classList.remove('lim-flash-row'); void e.offsetWidth; e.classList.add('lim-flash-row'); }, 120);
+  }
+  window.sxGo = go;
+  const _sv = setView; setView = function (v, noSave) { const was = document.body.classList.contains('view-set'), r = _sv.apply(this, arguments); if (v === 'set') { if (!was || !noSave) { page = 'main'; from = 0; } draw(); } return r; };
+  const _ss = setSection; setSection = function (c) { const r = _ss.apply(this, arguments); if (c === 'tg-set') { from = 0; go('main'); } return r; };
+  window.addEventListener('storage', e => { if (document.body.classList.contains('view-set') && !root.contains(document.activeElement)) draw(); });
+  draw();
 })();
 </script>
 
