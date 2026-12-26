@@ -1670,7 +1670,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1e</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1f</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -5486,10 +5486,11 @@ function updateLocLabel() {
   // 4.3.5c: a Map link for a searched or typed spot, so you can see where it is
   const mp = document.getElementById('wx-loc-map');
   if (mp) {
-    if (site && isFinite(site.lat) && isFinite(site.lon)) { const ll = Number(site.lat).toFixed(5) + ',' + Number(site.lon).toFixed(5);
+    const at = site || (goodKey === 'gps' ? lastCoords : null), nm = site ? site.name : 'My location';   // 4.6.1f: My location too, once the phone has given a position
+    if (at && isFinite(at.lat) && isFinite(at.lon)) { const ll = Number(at.lat).toFixed(5) + ',' + Number(at.lon).toFixed(5);
       // iPhone and iPad: Apple Maps opens straight into the Maps app (Google Maps asks first); everything else: Google Maps
       const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      mp.href = apple ? 'https://maps.apple.com/?ll=' + ll + '&q=' + encodeURIComponent(site.name) : 'https://www.google.com/maps/search/?api=1&query=' + ll; mp.setAttribute('aria-label', 'Show ' + site.name + ' on a map (opens in a new tab)'); mp.hidden = false; }
+      mp.href = apple ? 'https://maps.apple.com/?ll=' + ll + '&q=' + encodeURIComponent(nm) : 'https://www.google.com/maps/search/?api=1&query=' + ll; mp.setAttribute('aria-label', 'Show ' + nm + ' on a map (opens in a new tab)'); mp.hidden = false; }
     else { mp.hidden = true; mp.removeAttribute('href'); }
   }
 }
@@ -6283,7 +6284,7 @@ async function renderWeather(lat, lon, attempt = 1) {
         refreshAge();
       };
       lastDraw = draw;
-      goodDraw = draw; goodKey = site ? site.lat + ',' + site.lon : 'gps'; lastCoords = { lat: lat, lon: lon };
+      goodDraw = draw; goodKey = site ? site.lat + ',' + site.lon : 'gps'; lastCoords = { lat: lat, lon: lon }; if (!site) updateLocLabel();
       body.style.opacity = '';
       draw();
       srSay('Weather updated. ' + ((document.querySelector('#cond-verdict .cv-t') || {}).textContent || '').trim() + '. Wind ' + (metarData2 && metarData2.wind ? (() => { const w = metarData2.wind, m = Math.round(w.mph), g = w.gust != null && Math.round(w.gust) > m ? Math.round(w.gust) : null; return fmtSpeedNum(m) + (g ? ', gusting ' + fmtSpeedNum(g) : '') + ' ' + speedUnit() + ' at ' + w.station + (windOk ? '; model for your spot ' + fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') : ''); })() : (windOk ? fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') + ' ' + speedUnit() : 'unavailable')) + '. Cloud ceiling ' + (metarData2 ? ceilingText(ceilFt, m) : 'unavailable') + '. Precipitation ' + precipBlock().val + '.');
