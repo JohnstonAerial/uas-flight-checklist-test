@@ -643,6 +643,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .xfer-incl { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; cursor: pointer; }
   .xfer-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
   .xfer-box { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: var(--text); background: var(--section-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-top: 6px; resize: vertical; }
+  .xfer-two { display: block; margin-top: 4px; font-weight: 400; color: var(--text); } .xfer-two b { font-weight: 600; }
   .xfer-msg { scroll-margin: 90px 0 24px; min-height: 14px; margin-top: 6px; line-height: 1.4; color: var(--green); }
   .xfer-msg.bad { color: var(--red, #e0301e); }
   .body-bak .xfer-msg:not(:empty) { margin: 4px 16px 14px; padding: 11px 14px; border: 1px solid var(--green); border-radius: 10px; background: var(--green-light); font-weight: 600; font-size: 14px; line-height: 1.35; }
@@ -1655,7 +1656,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0q</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0r</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -3956,15 +3957,15 @@ function xferMsg(el, text, bad) {
 }
 async function xferCopy(btn) {
   const box = btn.closest('.xfer'), codeP = xferEncode(xferSnapshot(box.querySelector('.xfer-prog').checked));
-  const ok = '✓ Code copied. Paste it into Back up & restore in another browser or app, or keep it somewhere safe.';
+  const ok = '✓ Code copied to your clipboard.', more = () => btn.closest('.bk-card, .xfer').querySelector('.xfer-msg').insertAdjacentHTML('beforeend', '<span class="xfer-two"><b>To keep it:</b> paste it into Notes or an email.<br><b>To move it:</b> paste it under Restore in your other browser or installed app.</span>');
   try {
     if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
       await navigator.clipboard.write([new ClipboardItem({ 'text/plain': codeP.then(t => new Blob([t], { type: 'text/plain' })) })]);
-      xferFlash(btn, '\u2713 Copied'); xferMsg(btn, ok); return;
+      xferFlash(btn, '\u2713 Copied'); xferMsg(btn, ok); more(); return;
     }
   } catch (e) {}
   const code = await codeP;
-  try { await navigator.clipboard.writeText(code); xferFlash(btn, '\u2713 Copied'); xferMsg(btn, ok); return; } catch (e) {}
+  try { await navigator.clipboard.writeText(code); xferFlash(btn, '\u2713 Copied'); xferMsg(btn, ok); more(); return; } catch (e) {}
   xferShowCode(box, true);
   const ta = box.querySelector('.xfer-box'); ta.value = code; ta.focus(); ta.select();
   xferMsg(ta, 'Couldn\'t copy automatically. Touch and hold the code in the box, then choose Copy.', true);
