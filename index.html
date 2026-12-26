@@ -412,7 +412,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .progress-card { flex-wrap: wrap; padding: 12px 14px; gap: 10px; }
   .progress-info { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 8px; }
   .progress-info .progress-label { margin-top: 0; flex: 1 1 0; min-width: 7.5em; }
-  .newbar { display: flex; align-items: flex-start; gap: 10px; margin: 10px 12px 0; padding: 10px 6px 10px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17a: one-time "New" bar after an update */
+  .newbar { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: calc(100% - 32px); max-width: 576px; margin: 10px auto 0; padding: 6px 6px 6px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17a: one-time "New" bar after an update */
   .newbar .nb-t { flex: 1 1 auto; min-width: 0; }
   .newbar .nb-t a { color: var(--link); font-weight: 600; white-space: nowrap; }
   .newbar .nb-x { flex: 0 0 auto; font: inherit; font-size: 16px; line-height: 1; min-width: 34px; min-height: 34px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
@@ -1546,6 +1546,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .sx button, .sx select { font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .sx-h { margin: 18px 4px 7px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
     .sx > .sx-h:first-child { margin-top: 4px; }
+    .sx-h.sx-wu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin: 12px 4px 5px; }   /* 4.6.1: Wind, with its unit beside it */
+    .sx-wu .sx-us { font-weight: 400; } .sx-wu .ws-chip { margin-left: 4px; }
+    .sx-wu .ws-chip .ws-sel { font-size: 13px; min-height: 32px; padding: 3px 20px 3px 11px; border-radius: 999px; }
     .sx-t { margin: 0 4px 12px; font-size: 20px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
     .sx-c { background: var(--card); border-radius: 16px; padding: 0 15px; margin: 0 0 8px; }
     .sx-n { margin: 0 4px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; }
@@ -1664,7 +1667,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0s</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1a</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7353,7 +7356,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (inUse) out.push(E('p', 'sx-n sx-in', '\u2713 In use on Conditions'));
       else { const b = E('button', 'sx-r sx-a', '<span class="n">Use ' + (d ? 'this drone' : 'these limits') + ' on Conditions</span>'); b.type = 'button'; b.onclick = () => { use(id); draw(); }; out.push(card(b)); }
       const f = () => WIND_UNITS[windUnitKey()].f, wset = (k, v) => { const c = windOf(D()).u; c[k] = v == null ? null : Math.round(v / f() * 10) / 10; put(id, 'uasWindLimits', c); }, wo = { min: () => 1, max: () => 200, by: () => windUnitKey() === 'ms' ? 0.5 : 1 };
-      out.push(head('Wind'), card(step('rd', 'Sustained', speedUnit, () => String(fmtSpeedNum(windOf(D()).w)), v => wset('w', v), wo), step('rd', 'Gusts', speedUnit, () => String(fmtSpeedNum(windOf(D()).g)), v => wset('g', v), wo)),
+      const wh = head('Wind'), wu = E('span', 'sx-us', 'Show wind in ' + windChipHtml()); wh.classList.add("sx-wu"); wh.append(wu);
+      wu.querySelector('select').onchange = e => { windUnitSet(e.target.value); sync(); };   // same choice as on Conditions; only the way the limits are shown changes
+      out.push(wh, card(step('rd', 'Sustained', speedUnit, () => String(fmtSpeedNum(windOf(D()).w)), v => wset('w', v), wo), step('rd', 'Gusts', speedUnit, () => String(fmtSpeedNum(windOf(D()).g)), v => wset('g', v), wo)),
         note(() => { const w = windOf(D()); return 'Red at your limit. Amber starts at about two thirds: ' + fmtSpeedNum(w.w * 2 / 3) + ' and ' + fmtSpeedNum(w.g * 2 / 3) + ' ' + speedUnit() + '.'; }));
       const tset = (k, v) => { const x = D(), t = tempOf(x), c = t.u; let n = v == null ? null : Math.round((isMetric() ? v * 9 / 5 + 32 : v) * 10) / 10;
           if (n != null && k === 'cr') n = Math.min(n, t.ca); if (n != null && k === 'hr') n = Math.max(n, t.ha); c[k] = n; put(id, 'uasTempLimits', c); },
