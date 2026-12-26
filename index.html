@@ -1544,7 +1544,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0g</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0h</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -7418,8 +7418,13 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     paint();
   }
   function goBackup() {
-    window.shotClose(); setView('set'); setSection('tg-bak');
-    setTimeout(function () { var h = document.querySelector('.panel.active .bk-h, .bk-h'); var all = document.querySelectorAll('.bk-h'); for (var i = 0; i < all.length; i++) if (all[i].offsetParent) { h = all[i]; break; } if (h) h.scrollIntoView({ block: 'start' }); }, 80);
+    var y0 = window.scrollY; window.shotClose(); setView('set'); setSection('tg-bak');
+    // 4.6.0h: the same blue bar as the other Back up & restore link, back to the same place in the cards
+    var old = document.getElementById('lim-back'); if (old) old.remove();
+    var bar = el('div', 'lim-back'), bb = el('button', null, '\u2190 Back to Shot Cards'); bar.id = 'lim-back'; bb.type = 'button'; bar.appendChild(bb);
+    bb.onclick = function () { setView('ck'); window.shotOpen(); setTimeout(function () { window.scrollTo(0, y0); }, 30); };
+    document.body.appendChild(bar);
+    setTimeout(function () { var h = document.querySelector('.panel.active .bk-h, .bk-h'); var all = document.querySelectorAll('.bk-h'); for (var i = 0; i < all.length; i++) if (all[i].offsetParent) { h = all[i]; break; } if (h) window.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + window.scrollY - 76)); }, 80);
   }
   function cardHead(wrap, c, kind) {
     var t = split(c.title), hd = el('div', 'shot-hd'), sub = [kind, t.sub].filter(Boolean).join(' \u00B7 '); hd.appendChild(el('h2', 'shot-h', t.main));
