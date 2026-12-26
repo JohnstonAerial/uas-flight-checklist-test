@@ -1468,6 +1468,73 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .pc-btns .pc-join { border-radius: 14px; }
     .pc-btns .pc-join .rec-btn { min-height: 46px; font-size: 14px; }
   }
+  /* 4.6.0g: Shot Cards and Back up & restore in the same look */
+  @media screen {
+    .it-d.nc::first-letter { text-transform: none; }
+    .shot-wrap { padding: 0; gap: 12px; }
+    .shot-card, .shot-det { border: 0; border-radius: 16px; }
+    .shot-head { display: flex; align-items: center; gap: 9px; min-height: 46px; margin: -4px 3px -6px; }
+    .shot-head > b { font-size: 16.5px; } .shot-head > span { color: var(--text-muted); font-size: 13px; }
+    .shot-head .shot-btn { margin-left: auto; padding: 0 13px; min-height: 40px; font-size: 14px; border-radius: 12px; }
+    .shot-head .pc-more { margin-right: -2px; } .shot-head .shot-back + .pc-more { margin-left: auto; }
+    .shot-btn.pri { background: var(--blue); border-color: var(--blue); }
+    .shot-btn:disabled { opacity: .55; cursor: default; }
+    .shot-wide { width: 100%; min-height: 50px; border-radius: 14px; font-size: 15px; }
+    .shot-menu { padding: 0 15px 2px; } .shot-menu button:first-child { border-top: 0; } .shot-menu button.bad { color: var(--del); }
+    .shot-search { min-height: 46px; border-radius: 14px; padding: 8px 14px; background: var(--card); }
+    .shot-tags { flex-wrap: nowrap; gap: 8px; margin: 0 -12px 0 0; padding: 0 12px 2px 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .shot-tags::-webkit-scrollbar { display: none; }
+    .shot-tag { flex: none; min-height: 38px; color: var(--text); background: none; }
+    .shot-tag.on { background: var(--blue); border-color: var(--blue); }
+    .shot-gh { margin: 4px 3px 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .shot-group { padding: 0 15px; } .shot-group + .shot-gh { margin-top: 18px; }
+    .shot-item { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 11px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+    .shot-group > .shot-item:first-child, .shot-group > :first-child { border-top: 0; }
+    .shot-item .d { flex: 1; min-width: 0; }
+    .shot-item .t { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+    .shot-item .p { font-size: 12.5px; line-height: 1.4; }
+    .shot-item .k { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.45; color: var(--text); opacity: .88; } .shot-item .k span { white-space: nowrap; }
+    .shot-item .k span { max-width: 100%; display: inline-block; white-space: normal; vertical-align: top; }
+    .shot-item::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 3px; border: solid var(--text-muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .shot-hd { margin: 0 3px; } .shot-h { font-size: 20px; } .shot-intro { margin-top: 5px; font-size: 13px; line-height: 1.45; }
+    .shot-key { grid-template-columns: 1fr 1fr; gap: 0; background: var(--card); border-radius: 16px; overflow: hidden; }
+    .shot-key div { padding: 9px 15px 10px; background: none; border: 0; border-radius: 0; box-shadow: 1px 0 0 var(--border), 0 1px 0 var(--border); }
+    .shot-key div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .shot-key b { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .shot-key span { font-size: 16px; font-weight: 700; color: var(--text); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+    .shot-prog { gap: 14px; min-height: 50px; padding: 0 15px; } .shot-prog b { font-size: 16px; color: var(--text); font-variant-numeric: tabular-nums; } .shot-prog i, .shot-prog i u { border-radius: 9px; }
+    .shot-det > summary { align-items: center; min-height: 52px; box-sizing: border-box; padding: 8px 15px; font-size: 15.5px; line-height: 1.25; }
+    .shot-det > summary .h { flex: 1; min-width: 0; }
+    .shot-cnt { flex: none; margin: 0; font-size: 13px; font-weight: 500; } .shot-cnt.done { color: var(--green); font-weight: 600; }
+    .shot-det > summary::after, .shot-det[open] > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 3px 0 1px; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .shot-det[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+    .shot-step { padding: 12px 15px; } .shot-chips { padding: 12px 15px; } .shot-ref { padding: 12px 15px; font-size: 13.5px; line-height: 1.45; }
+    .shot-step .shot-tx { flex: 1; min-width: 0; padding-top: 2px; }
+    .shot-step .shot-tx .it-n { font-size: 14px; line-height: 1.4; } .shot-step .it-n.plain { font-weight: 400; }
+    .shot-step .it-d { font-size: 13px; line-height: 1.42; }
+    .shot-step input:checked { background: var(--blue); border-color: var(--blue); }
+    .shot-step input:checked::after { left: 7px; top: 3px; width: 5px; height: 9px; border-width: 0 2px 2px 0; }
+    .shot-step input:checked + span { text-decoration: none; } .shot-step input:checked + span .it-n { font-weight: 500; text-decoration: line-through; } .shot-step input:checked + span .it-d { display: none; }
+    .shot-step.ro { cursor: default; } .shot-step.ro > i { flex: none; width: 7px; height: 7px; margin: 9px 3px 0 2px; border-radius: 50%; background: var(--text-light); }
+    .shot-pick-row { gap: 0; align-items: stretch; padding: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; cursor: default; }
+    .shot-pick-row label { flex: none; display: flex; align-items: flex-start; padding: 12px 13px 12px 0; cursor: pointer; } .shot-pick-row input { margin: 0; accent-color: var(--blue); }
+    .shot-pick-row .shot-item { border: 0; } .shot-pick-row span { margin-top: 0; } .shot-pick-row .shot-item .t { font-size: 14.5px; color: var(--text); }
+    .shot-pick-bar .pri { flex: 1; }
+    .shot-pick-bar.fix { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px max(12px, calc((100vw - 576px) / 2)) calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--border); }
+    body.shots-on:has(.shot-pick-bar.fix) .to-top { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+    .shot-head > * { white-space: nowrap; }
+    .shot-ed label.f { letter-spacing: 0; text-transform: none; font-size: 12.5px; font-weight: 600; }
+    .body-bak { background: none; box-shadow: none; border-radius: 0; margin-top: 4px; }
+    .body-bak .xfer-sub { padding: 2px 4px 0; border: 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+    .body-bak .settings-note { padding: 0 4px 6px; border: 0; }
+    .bk-card { background: var(--card); border-radius: 16px; margin-bottom: 12px; padding-bottom: 2px; }
+    .body-bak .bk-h { display: flex; align-items: center; gap: 8px; padding: 14px 15px 8px; font-size: 15.5px; }
+    .body-bak .xfer-hint, .body-bak .xfer-warn { padding: 0 15px 10px; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+    .body-bak .set-h:not(.hint-on) { display: none; }
+    .body-bak .xfer-incl { font-size: 14px; padding: 2px 15px 10px; } .body-bak .xfer-incl input { width: 20px; height: 20px; accent-color: var(--blue); }
+    .body-bak .xfer-btns { padding: 2px 15px 14px; } .body-bak .xfer-btns .cust-btn { min-height: 46px; border-radius: 14px; font-weight: 600; }
+    .body-bak .shot-count { padding: 0 15px 10px; }
+  }
 </style>
 </head>
 <body>
@@ -1477,7 +1544,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0f</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0g</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -2357,7 +2424,7 @@ function itSplit(te) {
   const t = te.textContent, i = t.indexOf(' \u2014 ');
   const mk = (c, x) => { const e = document.createElement('span'); e.className = c; e.textContent = x; return e; };
   te.textContent = '';
-  if (i > 0 && t.slice(i + 3).trim()) te.append(mk('it-n', t.slice(0, i)), mk('it-s', ' \u2014 '), mk('it-d', t.slice(i + 3)));
+  if (i > 0 && t.slice(i + 3).trim()) te.append(mk('it-n', t.slice(0, i)), mk('it-s', ' \u2014 '), mk('it-d' + (/^[a-z][A-Z]/.test(t.slice(i + 3)) ? ' nc' : ''), t.slice(i + 3)));
   else te.append(mk('it-n', t));
 }
 document.querySelectorAll('.panel').forEach(pn => {
@@ -2583,12 +2650,6 @@ function setInfo(body) {
   });
   // the last block of every group carries the rounded bottom of its card
   const kids = [...body.children]; kids.forEach((k, i) => { if (!k.classList.contains('set-grp') && (!kids[i + 1] || kids[i + 1].classList.contains('set-grp'))) k.classList.add('grp-end'); });
-}
-function hintsHidden() { try { return localStorage.getItem('uasHideHints') === '1'; } catch (e) { return false; } }
-function hintsSet(hide) {   // Settings explanations: shown by default; a choice to hide them is saved and included in backups
-  try { if (hide) localStorage.setItem('uasHideHints', '1'); else localStorage.removeItem('uasHideHints'); } catch (e) {}
-  document.querySelectorAll('.body-bak').forEach(b => b.classList.toggle('hide-hints', hide));
-  document.querySelectorAll('.set-hints').forEach(h => { h.textContent = hide ? 'ⓘ Show setting descriptions' : 'Hide setting descriptions'; h.setAttribute('aria-expanded', String(!hide)); });
 }
 function nightOn() { try { return localStorage.getItem('uasNight') === '1'; } catch (e) { return false; } }
 function nightSet(v) {
@@ -3729,9 +3790,9 @@ function makeXfer() {
     '<div class="xfer-btns' + (XFER_HAS_SHARE ? ' has-share' : '') + '"><button type="button" class="cust-btn" onclick="xferCopy(this)">Copy code</button>' + (XFER_HAS_SHARE ? '<button type="button" class="cust-btn share-btn" onclick="xferShare(this)" onpointerdown="xferWarm(this)" aria-label="Share a backup">Share…</button>' : '') + '<button type="button" class="cust-btn primary" onclick="xferSave(this)">Save file</button>' + '</div>' +
     '<div class="bk-div"></div><div class="bk-h">Restore</div>' +
     '<div class="xfer-warn">Restore replaces this browser\'s settings, tabs and lists with the backup. You will be asked to confirm first.</div>' +
-    '<div class="xfer-hint"><b>Restore from file…</b> loads a backup file you saved. <b>Paste code…</b> restores from a backup code you copied.</div>' +
-    '<div class="xfer-btns rs"><button type="button" class="cust-btn primary" onclick="xferFile(this)">Restore from file\u2026</button>' +
-    '<button type="button" class="cust-btn xfer-paste" aria-expanded="false" onclick="xferPaste(this)">Paste code\u2026</button>' +
+    '<div class="xfer-hint"><b>From file…</b> loads a backup file you saved. <b>From code…</b> restores from a backup code you copied.</div>' +
+    '<div class="xfer-btns rs"><button type="button" class="cust-btn primary" onclick="xferFile(this)">From file\u2026</button>' +
+    '<button type="button" class="cust-btn xfer-paste" aria-expanded="false" onclick="xferPaste(this)">From code\u2026</button>' +
     '<input type="file" class="xfer-file" accept=".json,application/json,text/plain" hidden onchange="xferFileChosen(this)"></div>' +
     '<div class="xfer-code" hidden>' +
     '<textarea class="xfer-box" rows="2" placeholder="Paste a backup code here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>' +
@@ -3819,7 +3880,7 @@ async function xferSave(btn) {
     try {
       const h = await window.showSaveFilePicker({ id: 'uas-checklist-backup', startIn: 'documents', suggestedName: name, types: [{ description: 'Checklist backup', accept: { 'application/json': ['.json'] } }] });
       const w = await h.createWritable(); await w.write(file); await w.close();
-      xferMsg(btn, '✓ Backup complete. Restore it any time with Restore from file…'); return;
+      xferMsg(btn, '✓ Backup complete. To use it later, tap From file under Restore.'); return;
     } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   let shareErr = null;
@@ -3827,14 +3888,14 @@ async function xferSave(btn) {
     // Phones and tablets (no Share… button): Save file opens the share sheet. Where Share… is shown (computers), Save file is a plain download.
     if (!XFER_HAS_SHARE && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file] });
-      xferMsg(btn, '✓ Backup complete. Restore it any time with Restore from file…'); return;
+      xferMsg(btn, '✓ Backup complete. To use it later, tap From file under Restore.'); return;
     }
   } catch (e) { if (e && e.name === 'AbortError') return; shareErr = e; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   xferMsg(btn, shareErr
-    ? 'The share sheet didn\u2019t open (' + (shareErr.name || 'error') + (shareErr.message ? ': ' + String(shareErr.message).slice(0, 80) : '') + '), so the file was downloaded instead. Tap Save file again to choose where to save it. Restore it any time with Restore from file\u2026'
-    : 'Backup started. If your browser asks, choose where to save it. Restore it any time with Restore from file\u2026');
+    ? 'The share sheet didn\u2019t open (' + (shareErr.name || 'error') + (shareErr.message ? ': ' + String(shareErr.message).slice(0, 80) : '') + '), so the file was downloaded instead. Tap Save file again to choose where to save it. To use it later, tap From file under Restore.'
+    : 'Backup started. If your browser asks, choose where to save it. To use it later, tap From file under Restore.');
 }
 function xferApply(el, obj) {
   if (!obj || obj.app !== 'uas-checklist' || !obj.data || typeof obj.data !== 'object') { xferMsg(el, 'That isn\'t a checklist backup.', true); return; }
@@ -4015,13 +4076,8 @@ document.querySelectorAll('.panel').forEach(panelEl => {
     return d;
   };
   [[thb, 'display'], [tsb, 'display'], [trb, 'display'], [reg, 'display'], [cust, 'check'], [keep, 'check'], [wl, 'limits'], [wg, 'limits'], [fnb, 'info'], [acb, 'info'], [pdb, 'pdf']].forEach(a => { a[0].dataset.g = a[1]; });
-  const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'set-hints'; hb.textContent = 'Hide setting descriptions'; hb.setAttribute('aria-expanded', 'true');
-  hb.onclick = () => hintsSet(!bodyBak.classList.contains('hide-hints'));
-  if (hintsHidden()) { hb.textContent = 'ⓘ Show setting descriptions'; hb.setAttribute('aria-expanded', 'false'); }
-  const hb2 = hb.cloneNode(true); hb2.onclick = hb.onclick;
-  if (hintsHidden()) bodyBak.classList.add('hide-hints');
   bodySet.append(grp('Display', true, 'display'), thb, tsb, trb, reg, grp('Checklist', false, 'check'), cust, keep, grp('Limits', false, 'limits'), wl, wg, grp('Flight records', false, 'info'), fnb, acb, grp('PDF', false, 'pdf'), pdb);
-  { const fo = foldGet(); Object.keys(fo).forEach(k => { if (!fo[k]) bodySet.classList.add('c-' + k); const h = bodySet.querySelector('.set-grp[data-gh="' + k + '"]'); if (h) h.setAttribute('aria-expanded', String(!!fo[k])); }); } bodyBak.append(makeXfer()); bodyBak.querySelector('.xfer-sub').after(note, hb2); setInfo(bodySet);
+  { const fo = foldGet(); Object.keys(fo).forEach(k => { if (!fo[k]) bodySet.classList.add('c-' + k); const h = bodySet.querySelector('.set-grp[data-gh="' + k + '"]'); if (h) h.setAttribute('aria-expanded', String(!!fo[k])); }); } bodyBak.append(makeXfer()); bodyBak.querySelector('.xfer-sub').after(note); setInfo(bodySet);
   wrap.append(heads, bkb, bodySet, bodyBak);
   card.before(wrap);
   const reset = card.querySelector('.reset-inline'), all = cust.querySelector('.sec-all');
@@ -7101,7 +7157,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function sampleSteps(c) { return c.sections.reduce(function (n, s) { return n + s.items.filter(function (i) { return i.t === 'step'; }).length; }, 0); }
   function fallbackList() { var c = clean(SAMPLE); return [{ file: 'sunset-timelapse.json', id: c.id, title: c.title, blurb: 'Interval photos of the sun going down, with an exposure plan for the fading light.', tags: c.tags, steps: sampleSteps(c) }]; }
   function openPicker() {
-    st.pick = { list: null, sel: {}, err: '' }; st.id = ''; st.edit = null; render(); window.scrollTo(0, 0);
+    st.note = null; st.pick = { list: null, sel: {}, err: '', look: null, raw: {} }; st.id = ''; st.edit = null; render(); window.scrollTo(0, 0);
     var fin2 = false;
     function done(list, err) { if (fin2) return; fin2 = true; clearTimeout(tm); if (!st.pick) return; st.pick.list = list; st.pick.err = err || ''; reload(); render(); }
     var msg = 'Could not reach the sample list, so only the built-in sample is shown. Check your connection and try again.';
@@ -7111,39 +7167,63 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (!l.length) throw 0; done(l);
     }).catch(function () { done(fallbackList(), msg); });
   }
-  function picker(wrap) {
-    var p = st.pick, bk = el('button', 'shot-back', '‹ Cancel'); bk.type = 'button';
-    bk.onclick = function () { st.pick = null; render(); window.scrollTo(0, 0); }; wrap.appendChild(bk);
-    wrap.appendChild(el('h2', 'shot-h', 'Sample cards'));
-    wrap.appendChild(el('div', 'shot-pick-note', 'Starting points for any drone. Edit them to fit your drone and your local rules. They add to the checklist, not replace it.'));
-    var box = el('div', 'shot-pick'); box.style.marginTop = '12px'; wrap.appendChild(box);
-    if (p.err) { var er = el('div', 'shot-ed-msg', p.err); box.appendChild(er); }
-    if (!p.list) { box.appendChild(el('div', 'shot-pick-note', 'Loading…')); return; }
-    var have = {}; cards.forEach(function (c) { have[c.id] = 1; });
-    var pick = p.list.filter(function (s) { return !have[s.id]; });
-    p.list.forEach(function (s) {
-      var row = el('label', 'shot-pick-row' + (have[s.id] ? ' done' : '')), cb = el('input'); cb.type = 'checkbox';
-      cb.checked = !!p.sel[s.file]; cb.disabled = !!have[s.id];
-      cb.onchange = function () { if (cb.checked) p.sel[s.file] = 1; else delete p.sel[s.file]; render(); };
-      var tx = el('div'); tx.appendChild(el('b', null, s.title));
-      if (s.blurb) tx.appendChild(el('span', null, s.blurb));
-      tx.appendChild(el('span', null, (have[s.id] ? 'Already added · ' : '') + (s.steps ? s.steps + ' steps' : '') + ((s.tags && s.tags.length) ? ' · ' + s.tags.join(', ') : '')));
-      row.appendChild(cb); row.appendChild(tx); box.appendChild(row);
-    });
-    var n = Object.keys(p.sel).length, ar = el('div', 'shot-row'); box.appendChild(ar);
-    var all = el('button', 'shot-btn', n === pick.length && n ? 'Clear' : 'Select all'); all.type = 'button'; all.disabled = !pick.length;
-    all.onclick = function () { if (n === pick.length) p.sel = {}; else pick.forEach(function (s) { p.sel[s.file] = 1; }); render(); };
-    var ad = el('button', 'shot-btn pri', n ? 'Add ' + n + (n === 1 ? ' card' : ' cards') : 'Add selected'); ad.type = 'button'; ad.disabled = !n;
-    ad.onclick = function () { addPicked(p); };
-    ar.appendChild(all); ar.appendChild(ad);
+  function getSample(p, s) {
+    if (p.raw[s.file]) return Promise.resolve(p.raw[s.file]);
+    return fetch('samples/' + s.file, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return s.file === 'sunset-timelapse.json' ? SAMPLE : null; }).then(function (r) { if (r) p.raw[s.file] = r; return r; });
   }
-  function addPicked(p) {
-    var chosen = p.list.filter(function (s) { return p.sel[s.file]; });
+  function picker(wrap) {
+    var p = st.pick, have = {}; cards.forEach(function (c) { have[c.id] = 1; });
+    if (p.look) { look(wrap, p, have); return; }
+    var bk = el('button', 'shot-back', '\u2039 All cards'); bk.type = 'button';
+    bk.onclick = function () { st.pick = null; st.note = null; render(); window.scrollTo(0, 0); }; wrap.appendChild(bk);
+    var hd = el('div', 'shot-hd'); hd.appendChild(el('h2', 'shot-h', 'Sample cards'));
+    hd.appendChild(el('div', 'shot-intro', 'Starting points for any drone. Tap one to read it first, or tick the ones you want and tap Add. They add to the checklist, not replace it.')); wrap.appendChild(hd);
+    noteBar(wrap);
+    if (p.err) wrap.appendChild(el('div', 'shot-ed-msg', p.err));
+    if (!p.list) { wrap.appendChild(el('div', 'shot-pick-note', 'Loading\u2026')); return; }
+    var box = el('div', 'shot-card shot-group'), pick = p.list.filter(function (s) { return !have[s.id]; }); wrap.appendChild(box);
+    pick.concat(p.list.filter(function (s) { return have[s.id]; })).forEach(function (s) {   // the ones you do not have yet come first
+      var row = el('div', 'shot-pick-row' + (have[s.id] ? ' done' : '')), lb = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.setAttribute('aria-label', 'Choose ' + s.title);
+      cb.checked = !!p.sel[s.file] || !!have[s.id]; cb.disabled = !!have[s.id];
+      cb.onchange = function () { if (cb.checked) p.sel[s.file] = 1; else delete p.sel[s.file]; foot(); };
+      lb.appendChild(cb); row.appendChild(lb);
+      var t = split(s.title), bt = el('button', 'shot-item'), d = el('span', 'd'); bt.type = 'button'; d.appendChild(el('span', 't', t.main));
+      if (s.blurb) d.appendChild(el('span', 'p', s.blurb));
+      d.appendChild(el('span', 'p', (have[s.id] ? 'Already in your cards' : s.steps ? s.steps + ' steps' : '')));
+      bt.onclick = function () {
+        getSample(p, s).then(function (raw) {
+          if (st.pick !== p) return; var c = raw && clean(raw);
+          if (!c) { p.err = 'Could not open that sample. Check your connection and try again.'; render(); return; }
+          p.err = ''; p.y = window.scrollY; p.look = { s: s, c: c }; render(); window.scrollTo(0, 0);
+        });
+      };
+      bt.appendChild(d); row.appendChild(bt); box.appendChild(row);
+    });
+    var ar = el('div', 'shot-row shot-pick-bar'); wrap.appendChild(ar);
+    function foot() {
+      var n = Object.keys(p.sel).length; ar.textContent = ''; ar.classList.toggle('fix', n > 0);   // with something ticked, Add stays in reach at the bottom of the screen
+      var all = el('button', 'shot-btn', n === pick.length && n ? 'Clear' : 'Select all'); all.type = 'button'; all.disabled = !pick.length;
+      all.onclick = function () { if (n === pick.length) p.sel = {}; else pick.forEach(function (s) { p.sel[s.file] = 1; }); rerender(); };
+      var ad = el('button', 'shot-btn pri', n ? 'Add ' + n + (n === 1 ? ' card' : ' cards') : 'Add selected'); ad.type = 'button'; ad.disabled = !n;
+      ad.onclick = function () { addPicked(p); };
+      ar.appendChild(all); ar.appendChild(ad);
+    }
+    foot();
+  }
+  // a sample, opened to read: nothing is saved until Add this card
+  function look(wrap, p, have) {
+    var L = p.look, bk = el('button', 'shot-back', '\u2039 Samples'); bk.type = 'button';
+    function back() { var y = p.y || 0; p.look = null; render(); window.scrollTo(0, y); }
+    bk.onclick = back; wrap.appendChild(bk); cardHead(wrap, L.c, 'Sample card');
+    var ad = el('button', 'shot-btn pri shot-wide', have[L.c.id] ? 'Already in your cards' : 'Add this card'); ad.type = 'button'; ad.disabled = !!have[L.c.id];
+    ad.onclick = function () { addPicked(p, L.s); }; wrap.appendChild(ad);
+    cardKey(wrap, L.c); sections(wrap, L.c, null);
+  }
+  function addPicked(p, one) {
+    var chosen = one ? [one] : p.list.filter(function (s) { return p.sel[s.file]; });
     if (!chosen.length) return;
-    Promise.all(chosen.map(function (s) {
-      return fetch('samples/' + s.file, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .catch(function () { return s.file === 'sunset-timelapse.json' ? SAMPLE : null; });
-    })).then(function (raws) {
+    Promise.all(chosen.map(function (s) { return getSample(p, s); })).then(function (raws) {
       reload(); var added = 0, bad = 0;
       raws.forEach(function (raw) {
         var c = raw && clean(raw); if (!c) { bad++; return; }
@@ -7152,10 +7232,12 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
         cards.push(c); added++;
       });
       var ok = persist(); sync();
-      var m = added ? 'Added ' + added + (added === 1 ? ' sample card.' : ' sample cards.') : 'No sample cards were added.';
+      var m = added ? (one ? 'Added ' + split(one.title).main + '.' : 'Added ' + added + (added === 1 ? ' sample card.' : ' sample cards.')) : 'No sample cards were added.';
       if (bad) m += ' ' + bad + (bad === 1 ? ' card' : ' cards') + ' could not be loaded. Check your connection and try again.';
       if (!ok) m += ' This browser would not save them. Storage may be full or blocked.';
-      st.note = { text: m, bad: !added || !ok || !!bad }; st.pick = null; render(); window.scrollTo(0, 0);
+      st.note = { text: m, bad: !added || !ok || !!bad };
+      if (one) { delete p.sel[one.file]; p.look = null; } else st.pick = null;   // after one card, back to the samples with your other ticks kept
+      render(); window.scrollTo(0, 0);
     });
   }
   function draftOf(c) {
@@ -7191,7 +7273,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
     var b2 = el('div', 'shot-card shot-ed-box'); ed.appendChild(b2);
     b2.appendChild(el('b', null, 'Quick settings'));
-    b2.appendChild(el('div', 'shot-ed-hint', 'Big tiles at the top of the card, such as ISO and 100. Up to 8.'));
+    b2.appendChild(el('div', 'shot-ed-hint', 'The box at the top of the card, such as ISO and 100. Up to 8.'));
     d.settings.forEach(function (p, i) {
       var r = el('div', 'shot-ed-pair'), a = el('input'), v = el('input'); a.type = 'text'; v.type = 'text';
       a.placeholder = 'Name'; v.placeholder = 'Value'; a.value = p[0]; v.value = p[1];
@@ -7261,101 +7343,153 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var c = st.id && cards.filter(function (x) { return x.id === st.id; })[0];
     if (c) detail(wrap, c); else list(wrap);
   }
+  // three dots: a short menu that opens in place (same look as on the checklist tabs)
+  function dots(label, items) {
+    var b = el('button', 'pc-more'), m = el('div', 'shot-card pc-menu shot-menu'); b.type = 'button'; b.innerHTML = '<i></i><i></i><i></i>';
+    b.setAttribute('aria-label', label); b.setAttribute('aria-expanded', 'false'); m.hidden = true;
+    function show(on) { m.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
+    items.forEach(function (x) { if (!x) return; var i = el('button', x[2] || null, x[0]); i.type = 'button'; i.onclick = function () { show(false); x[1](i); }; m.appendChild(i); });
+    b.onclick = function () { show(m.hidden); };
+    b.onkeydown = m.onkeydown = function (e) { if (e.key === 'Escape' && !m.hidden) { show(false); b.focus(); } };
+    return { b: b, m: m };
+  }
+  function noteBar(wrap) {
+    if (!st.note) return;
+    var nt = el('div', 'shot-note' + (st.note.bad ? ' bad' : '')); nt.setAttribute('role', 'status'); nt.appendChild(el('span', null, st.note.text));
+    var nx = el('button', null, '\u2715'); nx.type = 'button'; nx.setAttribute('aria-label', 'Dismiss'); nx.onclick = function () { st.note = null; render(); }; nt.appendChild(nx); wrap.appendChild(nt);
+  }
+  // In the list, a setting drops its name when the value says it all: f/2.8, 1/100, every 3s. Anything less obvious keeps it.
+  function brief(p) {
+    var k = p[0].trim(), v = short(p[1]).trim(), l = k.toLowerCase();
+    if (l === 'aperture' && /^f\/?\s?\d/i.test(v)) return v;
+    if (l === 'shutter' && /^(\d+\/\d|[\d.]+(\s?[\u2013-]\s?[\d.]+)?\s?s)/.test(v)) return v;
+    if (l === 'interval' && /^\d/.test(v)) return 'every ' + v;
+    if (l === 'frame rate' && /fps/i.test(v)) return v;
+    if (l === 'format' && /raw|dng|jpe?g/i.test(v)) return v;
+    if (l === 'profile' && /log|normal|hlg/i.test(v)) return v;
+    if (l === 'white balance') return 'WB ' + v;
+    return l === 'iso' || l === 'wb' ? k + ' ' + v : k + ': ' + v;
+  }
+  var RKEY = 'uasShotRecent', DRONE = /\b(mavic|air \d|mini \d|neo|avata|flip|phantom|inspire|matrice|evo|anafi|drone)\b/i;
+  function recent() { var r = jget(RKEY, []); return Array.isArray(r) ? r : []; }
+  function openCard(id) { jset(RKEY, [id].concat(recent().filter(function (x) { return x !== id; })).slice(0, 8)); st.y = window.scrollY; st.id = id; render(); window.scrollTo(0, 0); }
   function list(wrap) {
-    var top = el('div', 'shot-card shot-top'); wrap.appendChild(top);
-    if (st.note) {
-      var nt = el('div', 'shot-note' + (st.note.bad ? ' bad' : '')); nt.setAttribute('role', 'status'); nt.appendChild(el('span', null, st.note.text));
-      var nx = el('button', null, '\u2715'); nx.type = 'button'; nx.setAttribute('aria-label', 'Dismiss'); nx.onclick = function () { st.note = null; render(); }; nt.appendChild(nx); wrap.appendChild(nt);
-    }
-    var tr = el('div', 'shot-row'); top.appendChild(tr);
-    var hd = el('div'); var b = el('b', null, 'Shot Cards'); hd.appendChild(b);
-    hd.appendChild(el('small', null, cards.length + (cards.length === 1 ? ' card' : ' cards') + ' · on this device'));
-    tr.appendChild(hd);
-    var nb = el('button', 'shot-btn pri', 'New card'); nb.type = 'button'; nb.onclick = newCard;
-    var sp = el('button', 'shot-btn', 'Samples'); sp.type = 'button'; sp.onclick = openPicker;
-    var bw = el('div', 'shot-row'); bw.appendChild(sp); bw.appendChild(nb); tr.appendChild(bw);
+    var tr = el('div', 'shot-head'), nb = el('button', 'shot-btn pri', 'New card'); nb.type = 'button'; nb.onclick = newCard;
+    var mn = dots('More for shot cards', [['Look at the sample cards', openPicker], ['Import cards\u2026', function () { fin.click(); }], cards.length ? ['Export cards', doExport] : null, ['Full back up & restore', goBackup]]);
+    tr.appendChild(el('b', null, 'Shot Cards')); if (cards.length) { var cn = el('span', null, String(cards.length)); cn.setAttribute('aria-label', cards.length + ' cards on this device'); tr.appendChild(cn); }
+    tr.appendChild(nb); tr.appendChild(mn.b); wrap.appendChild(tr); wrap.appendChild(mn.m); noteBar(wrap);
     if (!cards.length) {
       var em = el('div', 'shot-card shot-empty'); em.appendChild(el('b', null, 'No shot cards yet'));
       em.appendChild(document.createTextNode('A shot card is a short checklist for one kind of shot, like a sunset timelapse. Make your own, or start from a sample.'));
-      var er = el('div', 'shot-row'); var sb = el('button', 'shot-btn', 'Add sample cards'); sb.type = 'button'; sb.onclick = openPicker; er.appendChild(sb);
-      var ib = el('button', 'shot-btn pri', 'Import card files'); ib.type = 'button'; ib.onclick = function () { fin.click(); }; er.appendChild(ib); em.appendChild(er);
+      var er = el('div', 'shot-row'); var sb = el('button', 'shot-btn pri', 'Look at the samples'); sb.type = 'button'; sb.onclick = openPicker; er.appendChild(sb);
+      var ib = el('button', 'shot-btn', 'Import card files'); ib.type = 'button'; ib.onclick = function () { fin.click(); }; er.appendChild(ib); em.appendChild(er);
       em.appendChild(el('small', null, 'Have a full backup instead? Restore it in Settings.'));
       var bl = el('button', 'shot-link', 'Back up & restore in Settings \u203A'); bl.type = 'button'; bl.onclick = goBackup; em.appendChild(bl);
       wrap.appendChild(em); return;
     }
     var s = el('input', 'shot-search'); s.type = 'search'; s.placeholder = 'Search cards or settings'; s.value = st.q; s.setAttribute('aria-label', 'Search shot cards');
-    top.appendChild(s);
-    var tg = el('div', 'shot-tags'); top.appendChild(tg);
-    var box = el('div'); box.style.cssText = 'display:flex;flex-direction:column;gap:10px'; wrap.appendChild(box);
-    var all = []; cards.forEach(function (x) { x.tags.forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); }); all.sort();
+    wrap.appendChild(s);
+    var tg = el('div', 'shot-tags'), box = el('div', 'shot-box'); wrap.appendChild(tg); wrap.appendChild(box);
+    var all = []; cards.forEach(function (x) { x.tags.forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
+    function rank(t) { return /^any drone$/i.test(t) ? 1 : DRONE.test(t) ? 0 : 2; }   // your drones first, then the rest by name
+    all.sort(function (a, b) { return rank(a) - rank(b) || (a.toLowerCase() < b.toLowerCase() ? -1 : 1); });
+    function row(x) {
+      var t = split(x.title), bt = el('button', 'shot-item'), d = el('span', 'd'); bt.type = 'button'; bt.onclick = function () { openCard(x.id); };
+      d.appendChild(el('span', 't', t.main)); if (t.sub) d.appendChild(el('span', 'p', t.sub));
+      if (x.settings.length) { var k = el('span', 'k'), ps = x.settings.slice(0, 4); ps.forEach(function (p, i) { k.appendChild(el('span', null, brief(p) + (i < ps.length - 1 ? ' \u00B7' : ''))); k.appendChild(document.createTextNode(' ')); }); d.appendChild(k); }
+      bt.appendChild(d); return bt;
+    }
+    function group(title, arr) { if (title) box.appendChild(el('h3', 'shot-gh', title)); var g = el('div', 'shot-card shot-group'); arr.forEach(function (x) { g.appendChild(row(x)); }); box.appendChild(g); }
     function paint() {
-      tg.textContent = '';
+      var sl = tg.scrollLeft; tg.textContent = '';
       if (all.length) ['All'].concat(all).forEach(function (n) {
-        var bt = el('button', 'shot-tag' + (((n === 'All') && !st.tag) || n === st.tag ? ' on' : ''), n); bt.type = 'button';
+        var on = (n === 'All' && !st.tag) || n === st.tag, bt = el('button', 'shot-tag' + (on ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(on));
         bt.onclick = function () { st.tag = n === 'All' ? '' : n; paint(); }; tg.appendChild(bt);
       });
-      box.textContent = ''; var n = 0, q = st.q.toLowerCase();
-      cards.slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; }).forEach(function (x) {
-        if (st.tag && x.tags.indexOf(st.tag) < 0) return;
-        if (q && text(x).indexOf(q) < 0) return;
-        n++;
-        var t = split(x.title), bt = el('button', 'shot-card shot-item'); bt.type = 'button';
-        bt.onclick = function () { st.id = x.id; render(); window.scrollTo(0, 0); };
-        bt.appendChild(el('span', 't', t.main)); if (t.sub) bt.appendChild(el('span', 'p', t.sub));
-        if (x.settings.length) { var k = el('span', 'k'); x.settings.slice(0, 4).forEach(function (p) { k.appendChild(el('span', 'shot-mini', p[0] + ' ' + short(p[1]))); }); bt.appendChild(k); }
-        box.appendChild(bt);
-      });
-      if (!n) box.appendChild(el('div', 'shot-empty', 'No cards match.'));
+      tg.scrollLeft = sl;
+      box.textContent = ''; var q = st.q.toLowerCase();
+      var hit = cards.slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; }).filter(function (x) { return !(st.tag && x.tags.indexOf(st.tag) < 0) && !(q && text(x).indexOf(q) < 0); });
+      if (!hit.length) { box.appendChild(el('div', 'shot-empty', 'No cards match.')); return; }
+      var rc = st.tag || q || cards.length < 6 ? [] : recent().map(function (id) { return cards.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).slice(0, 3);
+      if (rc.length) group('Used lately', rc);
+      group(rc.length ? 'All cards' : '', hit);
     }
     s.oninput = function () { st.q = s.value.trim(); paint(); };
     paint();
-    var ft = el('div', 'shot-card shot-tools'); wrap.appendChild(ft);
-    ft.appendChild(el('b', null, 'Back up or move your cards'));
-    var fr = el('div', 'shot-row');
-    var im2 = el('button', 'shot-btn', 'Import cards\u2026'); im2.type = 'button'; im2.onclick = function () { fin.click(); };
-    var ex2 = el('button', 'shot-btn', 'Export cards'); ex2.type = 'button'; ex2.onclick = doExport;
-    fr.appendChild(im2); fr.appendChild(ex2); ft.appendChild(fr);
-    var bl2 = el('button', 'shot-link', 'Full back up & restore in Settings \u203A'); bl2.type = 'button'; bl2.onclick = goBackup; ft.appendChild(bl2);
   }
   function goBackup() {
     window.shotClose(); setView('set'); setSection('tg-bak');
     setTimeout(function () { var h = document.querySelector('.panel.active .bk-h, .bk-h'); var all = document.querySelectorAll('.bk-h'); for (var i = 0; i < all.length; i++) if (all[i].offsetParent) { h = all[i]; break; } if (h) h.scrollIntoView({ block: 'start' }); }, 80);
   }
-  function detail(wrap, c) {
-    var bk = el('button', 'shot-back', '‹ All cards'); bk.type = 'button';
-    bk.onclick = function () { st.id = ''; render(); window.scrollTo(0, 0); };
-    var br = el('div', 'shot-row'); br.appendChild(bk);
-    var bb2 = el('div', 'shot-row'); var eb = el('button', 'shot-btn', 'Edit'); eb.type = 'button'; eb.onclick = function () { editCard(c); };
-    var rb = el('button', 'shot-btn bad', 'Remove'); rb.type = 'button'; rb.onclick = function () { removeCard(c); };
-    bb2.appendChild(eb); bb2.appendChild(rb); br.appendChild(bb2); wrap.appendChild(br);
-    var t = split(c.title), hd = el('div'); hd.appendChild(el('h2', 'shot-h', t.main)); if (t.sub) hd.appendChild(el('div', 'shot-sub', t.sub)); wrap.appendChild(hd);
-    if (c.intro) wrap.appendChild(el('div', 'shot-intro', c.intro));
-    if (c.settings.length) { var key = el('div', 'shot-key'); c.settings.forEach(function (p) { var d = el('div'); var sv = short(p[1]), sp = el('span', /\s/.test(sv) ? (sv.length > 10 ? 'long' : null) : (sv.length > 8 ? 'tok' : null), sv); d.appendChild(el('b', null, p[0])); d.appendChild(sp); key.appendChild(d); }); wrap.appendChild(key); }
-    var total = 0; c.sections.forEach(function (s) { s.items.forEach(function (i) { if (i.t === 'step') total++; }); });
-    var done = new Set(Array.isArray(ticks[c.id]) ? ticks[c.id] : []);
-    var pr = el('div', 'shot-prog'), bar = el('i'), fill = el('u'), lab = el('span'), un = el('button', 'shot-link', 'Uncheck all'); un.type = 'button';
-    bar.appendChild(fill); pr.appendChild(bar); pr.appendChild(lab); pr.appendChild(un); if (total) wrap.appendChild(pr);
-    var boxes = [];
-    function upd() { fill.style.width = (total ? 100 * done.size / total : 0) + '%'; lab.textContent = done.size + ' of ' + total; }
-    c.sections.forEach(function (s, si) {
-      var d = el('details', 'shot-det'), sm = el('summary'), n = s.items.filter(function (i) { return i.t === 'step' || i.t === 'note'; }).length;
-      var hh = el('span', null, s.h || 'Overview'); if (n) hh.appendChild(el('span', 'shot-cnt', n + (n === 1 ? ' item' : ' items'))); sm.appendChild(hh); d.appendChild(sm);
-      if (!c.ref && (!s.h || /rules|set once|^camera|^start|safety|overview|phases/i.test(s.h))) d.open = true;   // reference cards start collapsed
+  function cardHead(wrap, c, kind) {
+    var t = split(c.title), hd = el('div', 'shot-hd'), sub = [kind, t.sub].filter(Boolean).join(' \u00B7 '); hd.appendChild(el('h2', 'shot-h', t.main));
+    if (sub) hd.appendChild(el('div', 'shot-sub', sub)); if (c.intro) hd.appendChild(el('div', 'shot-intro', c.intro)); wrap.appendChild(hd);
+  }
+  function cardKey(wrap, c) {
+    if (!c.settings.length) return;
+    var key = el('div', 'shot-key'); c.settings.forEach(function (p) { var d = el('div'); d.appendChild(el('b', null, p[0])); d.appendChild(el('span', null, short(p[1]))); key.appendChild(d); }); wrap.appendChild(key);
+  }
+  // The first few words of a step in bold, the rest under it. Only the look changes: the step keeps its exact text.
+  function parts(v) {
+    var m = v.match(/^(.{2,42}?)(: | \u2014 )(.+)$/); if (m) return [m[1], m[2], m[3]];
+    m = v.match(/^(.{4,72}?[.!?])( )(?=[A-Z0-9"\u201C(])(.+)$/);
+    if (m && !/\b(e\.g|i\.e|vs|approx|etc|no|st|mt|ft|min|sec|max|dr|mr)\.$/i.test(m[1])) return [m[1], m[2], m[3]];
+    return [v, '', ''];
+  }
+  function stepText(v) {
+    var x = parts(v), s = el('span', 'shot-tx'); s.appendChild(el('span', 'it-n' + (!x[2] && v.length > 90 ? ' plain' : ''), x[0]));
+    if (x[2]) { s.appendChild(el('span', 'it-s', x[1])); s.appendChild(el('span', 'it-d' + (/^[a-z][A-Z]/.test(x[2]) ? ' nc' : ''), x[2])); }
+    return s;
+  }
+  // run = { done, change } for your own card; null when reading a sample
+  function sections(wrap, c, run) {
+    var secs = c.sections.map(function (s, si) {
+      var d = el('details', 'shot-det'), sm = el('summary'), cn = el('span', 'shot-cnt'), o = { d: d, keys: [], boxes: [] };
+      sm.appendChild(el('span', 'h', s.h || 'Overview')); sm.appendChild(cn); d.appendChild(sm);
+      var notes = 0;
       s.items.forEach(function (it, ii) {
         if (it.t === 'chips') { var ch = el('div', 'shot-chips'); it.v.forEach(function (v) { ch.appendChild(el('span', null, v)); }); d.appendChild(ch); return; }
-        if (it.t === 'note') { d.appendChild(el('div', 'shot-ref', it.v)); return; }
-        var key = si + '-' + ii, lb = el('label', 'shot-step'), cb = el('input'); cb.type = 'checkbox'; cb.checked = done.has(key); boxes.push(cb);
-        cb.onchange = function () { if (cb.checked) done.add(key); else done.delete(key); ticks[c.id] = Array.from(done); jset(TKEY, ticks); upd(); };
-        lb.appendChild(cb); lb.appendChild(el('span', null, it.v)); d.appendChild(lb);
+        if (it.t === 'note') { notes++; d.appendChild(el('div', 'shot-ref', it.v)); return; }
+        var key = si + '-' + ii; o.keys.push(key);
+        if (!run) { var ro = el('div', 'shot-step ro'); ro.appendChild(el('i')); ro.appendChild(stepText(it.v)); d.appendChild(ro); return; }
+        var lb = el('label', 'shot-step'), cb = el('input'); cb.type = 'checkbox'; cb.checked = run.done.has(key); o.boxes.push(cb);
+        cb.onchange = function () { if (cb.checked) run.done.add(key); else run.done.delete(key); run.change(); if (cb.checked && o.full()) next(o); };
+        lb.appendChild(cb); lb.appendChild(stepText(it.v)); d.appendChild(lb);
       });
-      wrap.appendChild(d);
+      o.full = function () { return !!run && o.keys.length > 0 && o.keys.every(function (k) { return run.done.has(k); }); };
+      o.paint = function () {
+        var n = o.keys.length, k = run ? o.keys.filter(function (x) { return run.done.has(x); }).length : 0, f = o.full();
+        cn.className = 'shot-cnt' + (f ? ' done' : ''); cn.textContent = f ? '\u2713 Done' : !n ? (notes ? notes + (notes === 1 ? ' note' : ' notes') : '') : run && !c.ref ? k + ' of ' + n : (n + notes) + (n + notes === 1 ? ' item' : ' items');
+      };
+      wrap.appendChild(d); return o;
     });
-    if (c.ref && c.sections.length > 1) {   // reference cards: one tap opens or closes every section
-      var ex = el('div', 'shot-row'), eb2 = el('button', 'shot-link', 'Expand all'); eb2.type = 'button';
-      eb2.onclick = function () { var ds = wrap.querySelectorAll('details.shot-det'), open = !ds[0].open; for (var i = 0; i < ds.length; i++) ds[i].open = open; eb2.textContent = open ? 'Collapse all' : 'Expand all'; };
-      ex.appendChild(eb2); wrap.insertBefore(ex, wrap.querySelector('details.shot-det'));
+    function cur() { return secs.filter(function (o) { return o.keys.length && !o.full(); })[0]; }
+    function start() { var u = cur(); secs.forEach(function (o, i) { o.d.open = !c.ref && !o.full() && (o === u || i === 0); }); }
+    function next(o) {
+      setTimeout(function () {
+        if (!o.full() || !o.d.isConnected) return; o.d.open = false;
+        var i = secs.indexOf(o), n = secs.slice(i + 1).filter(function (x) { return x.keys.length && !x.full(); })[0] || cur(); if (!n) return;
+        n.d.open = true; var r = n.d.getBoundingClientRect(); if (r.top < 60 || r.top > window.innerHeight * 0.6) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 80), behavior: 'smooth' });
+      }, 500);
     }
-    un.onclick = function () { done.clear(); delete ticks[c.id]; jset(TKEY, ticks); boxes.forEach(function (b) { b.checked = false; }); upd(); };
+    secs.forEach(function (o) { o.paint(); }); start();
+    return { all: function (on) { secs.forEach(function (o) { o.d.open = on; }); }, paint: function () { secs.forEach(function (o) { o.paint(); }); }, start: start, boxes: function (f) { secs.forEach(function (o) { o.boxes.forEach(f); }); } };
+  }
+  function detail(wrap, c) {
+    var bk = el('button', 'shot-back', '\u2039 All cards'); bk.type = 'button';
+    bk.onclick = function () { st.id = ''; render(); window.scrollTo(0, st.y || 0); };
+    var total = 0; c.sections.forEach(function (s) { s.items.forEach(function (i) { if (i.t === 'step') total++; }); });
+    var done = new Set(Array.isArray(ticks[c.id]) ? ticks[c.id] : []), S = null;
+    var mn = dots('More for this card', [['Edit this card', function () { editCard(c); }],
+      total ? ['Uncheck all', function () { done.clear(); delete ticks[c.id]; jset(TKEY, ticks); S.boxes(function (b) { b.checked = false; }); upd(); S.start(); }] : null,
+      c.sections.length > 1 ? ['Expand all', function () { S.all(true); }] : null, c.sections.length > 1 ? ['Collapse all', function () { S.all(false); }] : null,
+      ['Remove this card', function () { removeCard(c); }, 'bad']]);
+    var br = el('div', 'shot-head'); br.appendChild(bk); br.appendChild(mn.b); wrap.appendChild(br); wrap.appendChild(mn.m);
+    cardHead(wrap, c); cardKey(wrap, c);
+    var pr = el('div', 'shot-card shot-prog'), lab = el('b'), bar = el('i'), fill = el('u');
+    bar.appendChild(fill); pr.appendChild(lab); pr.appendChild(bar); if (total && !(c.ref && !done.size)) wrap.appendChild(pr);
+    function upd() { fill.style.width = (total ? 100 * done.size / total : 0) + '%'; lab.textContent = done.size + ' of ' + total; if (S) S.paint(); if (c.ref && done.size && !pr.isConnected) wrap.insertBefore(pr, wrap.querySelector('details')); }
+    S = sections(wrap, c, { done: done, change: function () { ticks[c.id] = Array.from(done); jset(TKEY, ticks); upd(); } });
     upd();
   }
   function reload() {   // always trust what is saved, so this page never shows an old list
@@ -7440,7 +7574,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     cards = []; ticks = {}; persist(); st.id = ''; st.edit = null; st.pick = null; st.note = null; window.shotClose(); sync(); say('All shot cards removed.', false);
   }
   document.querySelectorAll('.body-bak').forEach(function (bb) {
-    bb.appendChild(el('div', 'bk-div')); bb.appendChild(el('div', 'bk-h', 'Shot cards'));
+    var X = bb; bb = el('div'); X.appendChild(bb); bb.appendChild(el('div', 'bk-h', 'Shot cards'));
     var cnt = el('div', 'shot-count'); bb.appendChild(cnt);
     var row = el('div', 'xfer-btns');
     var imp = el('button', 'cust-btn shot-bak-im', 'Import cards…'); imp.type = 'button'; imp.onclick = function () { fin.click(); };
@@ -7449,6 +7583,15 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var msg = el('div', 'shot-msg shot-bak-msg'); msg.setAttribute('aria-live', 'polite'); bb.appendChild(msg);
     var row2 = el('div', 'xfer-btns rc'); var rm = el('button', 'cust-btn shot-bak-rm', 'Remove all shot cards'); rm.type = 'button'; rm.onclick = removeAll; row2.appendChild(rm); bb.appendChild(row2);
     bb.appendChild(el('div', 'xfer-hint', 'Pick one or more card files (.json). A card with the same id is updated. Cards you make or import stay on this device. They are included when you Save file, Copy code or Share a backup, so keep backup files to yourself. Export cards saves just the cards.'));
+    // 4.6.0g: Back up, Restore and Shot cards are three cards; the i on each heading opens its explanation
+    var x = X.querySelector('.xfer'), list = Array.prototype.slice.call(x.children), card = null;
+    list.forEach(function (n) { if (n.classList.contains('bk-div')) { n.remove(); return; } if (n.classList.contains('bk-h')) { card = el('div', 'bk-card'); x.appendChild(card); } if (card) card.appendChild(n); });
+    bb.className = 'bk-card';
+    X.querySelectorAll('.bk-card').forEach(function (cd) {
+      var h = cd.querySelector('.bk-h'), t = cd.querySelector('.xfer-hint'); if (!h || !t) return;
+      var b = el('button', 'set-i', 'i'); b.type = 'button'; b.setAttribute('aria-label', 'About ' + h.textContent.trim()); b.setAttribute('aria-expanded', 'false');
+      b.onclick = function () { b.setAttribute('aria-expanded', String(t.classList.toggle('hint-on'))); }; h.appendChild(b); h.after(t); t.classList.add('set-h');
+    });
   });
   sync();
 })();
