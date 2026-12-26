@@ -77,7 +77,6 @@
    "title": "Moving Hyperlapse (any drone)",
    "blurb": "Interval photos while the drone travels: path, interval math and smooth movement.",
    "tags": [
-    "Hyperlapse",
     "Timelapse"
    ],
    "steps": 31
