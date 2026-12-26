@@ -235,7 +235,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   }
   .progress-ring { flex-shrink: 0; }
   .progress-info { flex: 1; }
-  .progress-pct { font-size: 26px; font-weight: 700; color: var(--blue); line-height: 1; }
+  .progress-pct { font-size: 26px; font-weight: 700; color: var(--link); line-height: 1; }
   .progress-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   .progress-track { background: var(--border); border-radius: 4px; height: 6px; margin-top: 8px; overflow: hidden; }
   .progress-track-fill { height: 6px; background: var(--blue); border-radius: 4px; transition: width 0.4s ease; }
@@ -331,7 +331,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .pk-chip b { font-size: 14px; font-weight: 600; }
   .pk-chip i { font-style: normal; font-size: 10.5px; color: var(--text-muted); }
   .pk-chip.low { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
-  .pk-chip.low i { color: var(--blue); font-weight: 600; }
+  .pk-chip.low i { color: var(--link); font-weight: 600; }
   .pk-big { font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 12px; border: 0; background: var(--blue); color: #fff; cursor: pointer; }
   .pk-more, .pk-undo { font-family: inherit; font-size: 12px; background: none; border: 0; color: var(--link); padding: 6px 4px; cursor: pointer; }
   .pk-done { font-size: 13px; color: var(--text-muted); }
@@ -384,7 +384,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .add-row button { order: 3; margin-left: auto; padding: 9px 18px; font-size: 14px; }
   .add-row input.bad, .add-row input.add-url.bad { border-color: var(--red, #e0301e); }
   .item.has-link { flex-wrap: wrap; }
-  .item-link { flex: 0 0 calc(100% - 36px); box-sizing: border-box; margin: -6px 0 0 36px; font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none; word-break: break-all; -webkit-user-select: none; user-select: none; }
+  .item-link { flex: 0 0 calc(100% - 36px); box-sizing: border-box; margin: -6px 0 0 36px; font-size: 13px; font-weight: 600; color: var(--link); text-decoration: none; word-break: break-all; -webkit-user-select: none; user-select: none; }
   .item-link:active { opacity: .6; }
   .item.na .item-link { opacity: .6; }
   .panel.editing .add-row { display: flex; }
@@ -412,7 +412,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .progress-card { flex-wrap: wrap; padding: 12px 14px; gap: 10px; }
   .progress-info { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 8px; }
   .progress-info .progress-label { margin-top: 0; flex: 1 1 0; min-width: 7.5em; }
-  .newbar { display: flex; align-items: flex-start; gap: 10px; margin: 10px 12px 0; padding: 10px 6px 10px 12px; background: var(--card); border: 1px solid var(--blue); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17a: one-time "New" bar after an update */
+  .newbar { display: flex; align-items: flex-start; gap: 10px; margin: 10px 12px 0; padding: 10px 6px 10px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17a: one-time "New" bar after an update */
   .newbar .nb-t { flex: 1 1 auto; min-width: 0; }
   .newbar .nb-t a { color: var(--link); font-weight: 600; white-space: nowrap; }
   .newbar .nb-x { flex: 0 0 auto; font: inherit; font-size: 16px; line-height: 1; min-width: 34px; min-height: 34px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
@@ -436,7 +436,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   /* 4.1.1: Customize beside the progress count; Print, PDF and Save flight record after the last section */
   .pc-top { display: flex; align-items: center; gap: 10px; flex: 1 1 100%; }
   .pc-top .progress-info { flex: 1 1 0; min-width: 0; }
-  .pc-cust { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--blue); background: transparent; border: 1px solid var(--blue); border-radius: 20px; padding: 6px 12px; min-height: 34px; white-space: nowrap; cursor: pointer; flex: 0 0 auto; }
+  .pc-cust { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--link); background: transparent; border: 1px solid var(--link); border-radius: 20px; padding: 6px 12px; min-height: 34px; white-space: nowrap; cursor: pointer; flex: 0 0 auto; }
   .pc-cust:active { background: var(--blue-light); }
   .pc-bottom { background: var(--card); border-radius: 14px; padding: 12px 14px; margin: 14px 0 6px; box-shadow: var(--shadow); display: flex; }
   .pc-bottom .pc-btns { flex: 1 1 100%; margin-bottom: 0; }
@@ -451,9 +451,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .panel.editing .pc-bottom, .panel.editing .pc-jump { display: none; }
   @media print { .pc-bottom, .pc-jump, .pc-cust { display: none !important; } }
   .pc-cap { font-size: 10px; letter-spacing: .5px; color: var(--text-muted); text-align: center; margin: 0 0 3px; font-weight: 600; }
-  .pc-join { display: flex; border: 1px solid var(--blue); border-radius: 20px; overflow: hidden; }
+  .pc-join { display: flex; border: 1px solid var(--link); border-radius: 20px; overflow: hidden; }
   .pc-btns .pc-join .rec-btn { flex: 1 1 0; width: auto; border: 0; border-radius: 0; flex-direction: row; gap: 6px; min-height: 40px; padding: 6px 4px; }
-  .pc-btns .pc-join .rec-btn + .rec-btn { border-left: 1px solid var(--blue); }
+  .pc-btns .pc-join .rec-btn + .rec-btn { border-left: 1px solid var(--link); }
   .pc-btns .rec-btn.rec-record small { font-size: 10px; font-weight: 400; opacity: .85; text-wrap: balance; }
   .pc-btns .reset-inline, .pc-btns .sec-all { width: 100%; text-align: center; border-radius: 20px; padding: 6px 12px; font-size: 12px; margin: 0; color: var(--text-muted); background: transparent; border: 1px solid var(--border); font-family: inherit; cursor: pointer; }
   .saved-note .saved-chg { color: var(--link); text-decoration: underline; white-space: nowrap; }
@@ -486,7 +486,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   :root[data-theme="dark"] .bk-banner b { color: #ff3b30; } :root[data-theme="dark"] .bk-banner { border-color: #ff3b30; background: rgba(255,59,48,.10); } :root[data-theme="dark"] .bk-warn b.k { color: #ff3b30; } :root[data-theme="dark"] .bk-warn { border-color: #ff3b30; background: rgba(255,59,48,.10); }
 
   /* ── Preflight record ── */
-  .pc-btns .rec-btn { width: 100%; text-align: center; border-radius: 20px; padding: 6px 12px; font-size: 12px; margin: 0; color: var(--blue); background: transparent; border: 1px solid var(--blue); font-family: inherit; cursor: pointer; min-height: 32px; font-weight: 600; }
+  .pc-btns .rec-btn { width: 100%; text-align: center; border-radius: 20px; padding: 6px 12px; font-size: 12px; margin: 0; color: var(--link); background: transparent; border: 1px solid var(--link); font-family: inherit; cursor: pointer; min-height: 32px; font-weight: 600; }
   .pc-btns .rec-btn:active { background: var(--blue-light); }
   .pc-btns .print-btn { white-space: nowrap; }
   .pc-btns .rec-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.2; padding: 8px 2px; min-height: 52px; border-radius: 20px; font-weight: 600; }
@@ -500,11 +500,11 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-box { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); }
   .rec-box h2 { font-size: 17px; margin: 0 0 12px; }
   .rec-pdfnote { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; margin: 14px 0 -4px; text-align: center; }
-  .rec-pdfnote button { font: inherit; color: var(--blue); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+  .rec-pdfnote button { font: inherit; color: var(--link); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
   .pdfset { padding: 8px 16px 12px; border-top: 1px solid var(--border); text-align: left; }
   .pdfset .pd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text); margin: 6px 0; }
-  .pdfset .pd-seg { display: flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--blue); border-radius: 16px; overflow: hidden; flex-shrink: 0; }
-  .pdfset .pd-seg button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 34px; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
+  .pdfset .pd-seg { display: flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--link); border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+  .pdfset .pd-seg button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 34px; border: 0; background: transparent; color: var(--link); cursor: pointer; }
   .pdfset .pd-seg button[aria-checked="true"] { background: var(--blue); color: #fff; }
   .pdfset .pd-hint { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-top: 4px; }
   .rec-box label.rec-lbl { display: block; font-size: 12px; color: var(--text-muted); margin: 10px 0 4px; }
@@ -514,9 +514,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-box .rec-check input { width: 20px; height: 20px; flex-shrink: 0; }
   .rec-box .rec-hint { font-size: 12px; color: var(--text-muted); line-height: 1.35; margin: 4px 0 0 30px; }
   .rec-box .rec-check.rec-off { opacity: 0.5; }
-  .rec-box .rec-copy { display: block; background: none; border: 0; padding: 0; margin: 16px auto 0; color: var(--blue); font-family: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+  .rec-box .rec-copy { display: block; background: none; border: 0; padding: 0; margin: 16px auto 0; color: var(--link); font-family: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
   .rec-more { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 0 12px; }
-  .rec-more summary { cursor: pointer; font-size: 14px; color: var(--blue); padding: 10px 0; min-height: 24px; font-weight: 600; }
+  .rec-more summary { cursor: pointer; font-size: 14px; color: var(--link); padding: 10px 0; min-height: 24px; font-weight: 600; }
   .rec-more[open] summary { border-bottom: 1px solid var(--border); margin-bottom: 2px; }
   .rec-more label.rec-lbl:first-of-type { margin-top: 6px; }
   .rec-more > :last-child { margin-bottom: 12px; }
@@ -528,7 +528,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-actions-2 .rec-primary { order: 1; }
   .rec-actions-2 .rec-alt { order: 2; }
   .rec-actions-2 .rec-cancel { order: 3; }
-  .rec-actions .rec-dl, .rec-actions .rec-alt, .rec-actions .rec-view { color: var(--blue); border-color: var(--blue); }
+  .rec-actions .rec-dl, .rec-actions .rec-alt, .rec-actions .rec-view { color: var(--link); border-color: var(--blue); }
   .rec-actions .rec-primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
   .xfer { max-width: 600px; margin: 14px auto 6px; padding: 12px 16px 4px; border-top: 1px solid var(--border); text-align: center; font-size: 11px; color: var(--text-light); }
   .body-bak { padding: 0; }
@@ -664,8 +664,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .edit-note { display: none; margin: 2px 0 12px; padding: 12px 14px; background: var(--section-bg, var(--card)); border: 1px solid var(--border); border-radius: 12px; font-size: 14px; line-height: 1.45; color: var(--text); }
   .panel.editing .edit-note { display: block; }
   .edit-note .en-line { margin-bottom: 4px; }
-  .edit-note .en-got { display: block; margin: 10px 0 0 auto; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--blue); background: transparent; border: 1px solid var(--border); border-radius: 18px; padding: 8px 16px; cursor: pointer; }
-  .edit-note .en-mini { display: none; width: 100%; text-align: left; font-family: inherit; font-size: 14px; color: var(--blue); background: transparent; border: 0; padding: 4px 0; cursor: pointer; }
+  .edit-note .en-got { display: block; margin: 10px 0 0 auto; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--link); background: transparent; border: 1px solid var(--border); border-radius: 18px; padding: 8px 16px; cursor: pointer; }
+  .edit-note .en-mini { display: none; width: 100%; text-align: left; font-family: inherit; font-size: 14px; color: var(--link); background: transparent; border: 0; padding: 4px 0; cursor: pointer; }
   .edit-note.collapsed { padding: 6px 14px; }
   .edit-note.collapsed .en-full { display: none; }
   .edit-note.collapsed .en-mini { display: block; }
@@ -1411,6 +1411,63 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   }
   @media screen and (max-width: 430px) { .body-set .pdfset .pd-seg button { padding: 6px 6px; } .body-set .pd-row > span { gap: 6px; } }
   @media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pdfset .pd-seg button:not([aria-checked="true"]) { color: var(--link); } }
+  /* 4.6.0f: Checklist: slim top line, section cards, bold checks with quieter details */
+  @media screen {
+    .flag-hint[hidden] { display: none; }
+    .view-ck .content { padding-top: 14px; }
+    .progress-card { display: block; margin-bottom: 12px; padding: 0 15px; border-radius: 16px; box-shadow: none; }
+    .pc-top { display: flex; align-items: center; gap: 4px; min-height: 52px; margin: 0; padding: 0; }
+    .pc-top:has(.pl-x) { padding: 9px 0; }
+    .header .progress-bar-wrap { display: none; }
+    .pc-top .progress-info { display: flex; flex-flow: row wrap; align-items: center; gap: 0 14px; flex: 1 1 0; }
+    .progress-info .progress-pct { display: none; }
+    .progress-info .progress-label { flex: 0 0 auto; min-width: 0; margin: 0; font-size: 12.5px; color: var(--text-muted); display: contents; }
+    .progress-label b { order: 1; font-size: 16px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .progress-info .progress-track { order: 2; flex: 1 1 60px; height: 8px; margin: 0; border-radius: 9px; }
+    .progress-track-fill { height: 8px; background: var(--green); border-radius: 9px; }
+    .progress-label .pl-x { order: 3; flex: 0 0 100%; margin: 3px 0 0; font-size: 12.5px; }
+    .pc-more { display: flex; align-items: center; justify-content: flex-end; gap: 5px; width: 46px; min-height: 48px; margin-right: -4px; padding: 0 4px 0 0; background: none; border: 0; cursor: pointer; }
+    .pc-more i { width: 6px; height: 6px; border-radius: 50%; background: var(--link); }
+    .pc-menu { padding-bottom: 10px; }
+    .pc-menu[hidden] { display: none; }
+    .pc-menu .pc-mini, .pc-menu .sec-all { display: contents; }
+    .pc-menu button, .pc-menu .pc-mini .reset-inline, .pc-menu .pc-mini .sec-split button { display: block; width: 100%; min-height: 46px; margin: 0; padding: 6px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; color: var(--text); font-family: inherit; font-size: 14.5px; font-weight: 500; text-align: left; white-space: normal; cursor: pointer; }
+    .pc-menu .pc-mini .reset-inline::before { content: none; }
+    .pc-menu .pc-mini .sec-split button:disabled { opacity: 1; color: var(--text-light); }
+    :root .pc-menu .pc-jump, :root[data-theme] .pc-menu .pc-jump { background: none; color: var(--text); border-color: var(--border); }
+    .pc-menu .pc-tip, .pc-menu .saved-note { padding: 9px 0 0; font-size: 12.5px; line-height: 1.45; text-align: left; color: var(--text-muted); }
+    .pc-menu .pc-tip { border-top: 1px solid var(--border); }
+    .pc-menu .saved-note { padding: 4px 0 2px; }
+    .flag-hint { font-size: 12.5px; padding: 0 8px 12px; }
+    .section { margin-bottom: 12px; }
+    .section-header { min-height: 52px; box-sizing: border-box; padding: 8px 15px; border-radius: 16px; background: var(--card); font-size: 15.5px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--text); }
+    .section:not(.collapsed) .section-header, .panel.editing .section-header { border-radius: 16px 16px 0 0; }
+    .section-card { border-radius: 0 0 16px 16px; box-shadow: none; }
+    .section-card .item:first-child { border-top: 1px solid var(--border); }
+    .sec-meta { gap: 10px; flex: none; }
+    .sec-count { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .sec-count.done, .sec-count.attn { font-weight: 600; }
+    .sec-arrow { width: 8px; height: 8px; margin: 4px 3px 0 0; font-size: 0; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(225deg); }
+    .section.collapsed .sec-arrow { transform: rotate(45deg); margin-top: -4px; }
+    .panel .item { padding-left: 15px; padding-right: 15px; border-bottom-width: 1px; }
+    .item.checked, .item.na { background: var(--card); }
+    .check-circle { border-color: var(--text-light); }
+    .it-n { font-weight: 600; }
+    .it-s { display: none; }
+    .it-d { display: block; margin-top: 1px; font-size: 13px; line-height: 1.42; color: var(--text-muted); }
+    .it-d::first-letter { text-transform: uppercase; }
+    .panel:not(.editing) .item.checked .it-d, .panel:not(.editing) .item.na .it-d { display: none; }
+    .panel:not(.editing) .item.checked .it-n, .panel:not(.editing) .item.na .it-n { font-weight: 500; }
+    .item.checked .item-text { text-decoration: none; }
+    .panel:not(.editing) .item.checked .it-n { text-decoration: line-through; }
+    .panel.editing .item.is-hidden .it-d { text-decoration: line-through; }
+    .pc-bottom { border-radius: 16px; padding: 13px 15px 15px; box-shadow: none; }
+    .pc-pair .pc-cap { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; letter-spacing: 0; text-transform: none; text-align: left; color: var(--text); }
+    .pc-pair { width: 100%; }
+    .pc-btns .rec-btn.rec-record { flex-direction: row; gap: 8px; width: 100%; min-height: 48px; margin-bottom: 9px; background: var(--blue); border-color: var(--blue); color: #fff; font-size: 15px; border-radius: 14px; }
+    .pc-btns .pc-join { border-radius: 14px; }
+    .pc-btns .pc-join .rec-btn { min-height: 46px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -1420,7 +1477,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0e</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0f</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -2272,6 +2329,7 @@ function itemMenuOutside(e) {
 function itemMenuKey(e) { if (e.key === 'Escape') closeItemMenu(); }
 function openItemMenu(el) {
   closeItemMenu();
+  try { localStorage.setItem('uasHoldUsed', '1'); } catch (e) {} setTimeout(tipSync, 0);
   const isFlag = el.classList.contains('flagged'), isNA = el.classList.contains('na');
   const m = document.createElement('div'); m.className = 'item-menu'; m.setAttribute('role', 'menu');
   const mk = (label, cls, fn) => {
@@ -2292,6 +2350,20 @@ function openItemMenu(el) {
   document.addEventListener('keydown', itemMenuKey, true);
 }
 
+// 4.6.0f: the part before the first dash is the check, the rest is its details. The text content stays letter for letter the same: saved ticks, pick lists, records and backups all find an item by it.
+function itSplit(te) {
+  if (te.querySelector('.it-n')) return;
+  if (te.children.length) return;
+  const t = te.textContent, i = t.indexOf(' \u2014 ');
+  const mk = (c, x) => { const e = document.createElement('span'); e.className = c; e.textContent = x; return e; };
+  te.textContent = '';
+  if (i > 0 && t.slice(i + 3).trim()) te.append(mk('it-n', t.slice(0, i)), mk('it-s', ' \u2014 '), mk('it-d', t.slice(i + 3)));
+  else te.append(mk('it-n', t));
+}
+document.querySelectorAll('.panel').forEach(pn => {
+  const go = () => pn.querySelectorAll('.item-text').forEach(itSplit); go();
+  new MutationObserver(ms => { if (ms.some(m => (m.target.classList && m.target.classList.contains('item-text')) || [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('.item, .item-text, .section') || n.querySelector('.item-text'))))) go(); }).observe(pn, { childList: true, subtree: true });
+});
 function updateProgress(panel) {
   const p = document.getElementById('panel-' + panel);
   if (typeof pkSyncPanel === 'function') pkSyncPanel(p);
@@ -2302,9 +2374,9 @@ function updateProgress(panel) {
   const total = items.length - na;                       // N/A items don't count for or against you
   const pct = total ? Math.round(checked / total * 100) : 0;
   document.getElementById('pct-' + panel).textContent = pct + '%';
-  document.getElementById('lbl-' + panel).innerHTML = checked + ' of ' + total + ' complete' +
-    (na ? ' · <span class="na-count">' + na + ' N/A</span>' : '') +
-    (flagged ? ' · <span class="attn-count">⚠ ' + flagged + ' need' + (flagged === 1 ? 's' : '') + ' attention</span>' : '');
+  document.getElementById('lbl-' + panel).innerHTML = '<b>' + checked + ' of ' + total + '</b><span class="sr-only"> complete</span>' + (na || flagged ? '<span class="pl-x">' : '') +
+    (na ? '<span class="na-count">' + na + ' N/A</span>' : '') +
+    (na && flagged ? ' · ' : '') + (flagged ? '<span class="attn-count">⚠ ' + flagged + ' need' + (flagged === 1 ? 's' : '') + ' attention</span>' : '') + (na || flagged ? '</span>' : '');
   document.getElementById('bar-' + panel).style.width = pct + '%';
   document.getElementById('header-bar').style.width = pct + '%';
   // Two stages: ready to fly once every section before "During flight" is checked; flight complete at 100%
@@ -2398,13 +2470,6 @@ function condGo(w) {
   var pillH = 46;
   function syncFit() { try {
     const vh = window.innerHeight, b = document.body;
-    document.querySelectorAll('.panel').forEach(function (pn) {
-      const j = pn.querySelector('.pc-jump'), bt = pn.querySelector('.pc-bottom'); if (!j || !bt) return;
-      if (!pn.classList.contains('active') || !b.classList.contains('view-ck') || pn.classList.contains('editing')) { j.classList.remove('fit-off'); return; }
-      const off = j.classList.contains('fit-off'); if (!off && j.offsetHeight > 10) pillH = j.offsetHeight + 10;
-      const r = bt.getBoundingClientRect(), bottomEdge = r.bottom + window.scrollY - (off ? 0 : pillH);
-      j.classList.toggle('fit-off', bottomEdge <= vh - 8);
-    });
   } catch (e) {} }
   window.__syncFit = syncFit;
   function tick() { topBtn(); syncFit(); }
@@ -2444,17 +2509,22 @@ function showPanel(panel, tab) {
   window.scrollTo(0, 0);
 }
 
+function tipSync() {
+  let used = false; try { used = localStorage.getItem('uasHoldUsed') === '1'; } catch (e) {}
+  document.querySelectorAll('.flag-hint').forEach(h => { h.hidden = used && !/^Progress restored/.test(h.textContent); });
+}
 function resetCurrent() {
   const p = document.getElementById('panel-' + current);
   const n = p.querySelectorAll('.item.checked, .item.flagged, .item.na').length;
   if (!n) return;
   if (!confirm('Uncheck all on this tab? This clears the ticks, flags and N/A marks on ' + n + ' item' + (n === 1 ? '' : 's') + '. Items you hid or added stay as they are.')) return;
   p.querySelectorAll('.item').forEach(i => i.classList.remove('checked', 'flagged', 'na'));
-  unfoldAuto(p);
+  startFold(p);
   updateProgress(current);
   saveProgress();
   const h = p.querySelector('.flag-hint');
   if (h) h.textContent = 'Tip: press and hold an item for Needs attention or N/A';
+  tipSync();
 }
 
 document.querySelectorAll('.panel .progress-card').forEach(c => {
@@ -3333,7 +3403,7 @@ function updateSectionMeta(panelEl) {
     const fl = sec.querySelectorAll('.item.flagged:not(.is-hidden):not(.region-hidden)').length;
     const complete = all > 0 && done === total;
     cnt.className = 'sec-count' + (fl ? ' attn' : complete ? ' done' : '');
-    cnt.textContent = (fl ? '⚠ ' : complete ? '✓ ' : '') + (total === 0 && na ? 'N/A' : done + '/' + total);
+    cnt.textContent = total === 0 && na ? 'N/A' : complete && !fl ? '✓ Done' : (fl ? '⚠ ' : '') + done + ' of ' + total;
   });
 }
 function syncAllButton(panelEl) {
@@ -3403,27 +3473,22 @@ function autoAdvance(el) {
     syncAllButton(panelEl);
   }, 500);
 }
-function unfoldAuto(panelEl) {
-  panelEl.querySelectorAll('.section.auto-folded').forEach(s => openTemp(s));
-  panelEl.querySelectorAll('.section').forEach(s => { if ((collapsed[panelEl.id] || []).includes(secTitle(s))) { s.classList.add('collapsed'); s.querySelector('.section-header').setAttribute('aria-expanded', 'false'); } });
+// 4.6.0f: the section you are on is open and the others are folded, at the start, after a reload and after Uncheck all.
+// Expand all is remembered (every unfinished section then starts open) until you tap Collapse all.
+const OPEN_KEY = 'uasSecOpen';
+function secAllOpen() { try { return localStorage.getItem(OPEN_KEY) === '1'; } catch (e) { return false; } }
+function startFold(panelEl) {
+  const secs = [...panelEl.querySelectorAll('.section:not(.all-hidden)')], cur = secs.find(s => !secComplete(s)), all = secAllOpen();
+  secs.forEach(s => { if (s === cur || (all && !secComplete(s))) openTemp(s); else tempFold(s, true); });
   syncAllButton(panelEl);
 }
-// On reload with restored progress: fold finished sections, open the first unfinished one
-function foldFinishedOnLoad() {
-  document.querySelectorAll('.panel').forEach(panelEl => {
-    if (!panelEl.querySelector('.item.checked, .item.na')) return;
-    const secs = [...panelEl.querySelectorAll('.section:not(.all-hidden)')];
-    secs.forEach(s => { if (secComplete(s)) tempFold(s, true); });
-    const nxt = secs.find(s => !secComplete(s));
-    if (nxt) openTemp(nxt);
-    syncAllButton(panelEl);
-  });
-}
+function foldFinishedOnLoad() { document.querySelectorAll('.panel').forEach(startFold); }
 
 function setAllSections(btn, fold) {          // Expand (fold = false) or Collapse (fold = true) every section on this tab
   const panelEl = btn.closest('.panel');
   panelEl.querySelectorAll('.section').forEach(s => setCollapsed(s, fold, false));
   collapseSave(); syncAllButton(panelEl);
+  try { if (fold) localStorage.removeItem(OPEN_KEY); else localStorage.setItem(OPEN_KEY, '1'); } catch (e) {}
 }
 
 document.querySelectorAll('.panel').forEach(panelEl => {
@@ -3446,8 +3511,8 @@ document.querySelectorAll('.panel').forEach(panelEl => {
   if (!row) { row = document.createElement('div'); row.className = 'cust-row'; panelEl.querySelector('.keep-row').after(row); }
   const all = document.createElement('button');
   all.className = 'sec-all sec-split'; all.setAttribute('role', 'group'); all.setAttribute('aria-label', 'Sections');
-  all.innerHTML = '<button type="button" class="sa-ex" aria-label="Expand all sections" onclick="setAllSections(this, false)">\u25BE Expand</button>' +
-                  '<button type="button" class="sa-co" aria-label="Collapse all sections" onclick="setAllSections(this, true)">\u25B4 Collapse</button>';
+  all.innerHTML = '<button type="button" class="sa-ex" aria-label="Expand all sections" onclick="setAllSections(this, false)">Expand all</button>' +
+                  '<button type="button" class="sa-co" aria-label="Collapse all sections" onclick="setAllSections(this, true)">Collapse all</button>';
   const first = row.querySelector('.cust-btn');
   if (first) first.after(all); else row.appendChild(all);
   updateSectionMeta(panelEl); syncAllButton(panelEl);
@@ -3604,7 +3669,7 @@ refreshTabs();
 
 // ── Move to another device: copy a code or save a file with your settings (and, optionally, your progress) ──
 const XFER_PROGRESS = 'uasChecklistProgress';
-const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
+const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'uasSecOpen', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
 // Share… shows where the browser can share but Save file does not already open a share sheet
 // (desktop browsers: Chrome/Edge have a folder dialog; Safari on a Mac may claim file sharing but not deliver it; touch devices already share from Save file)
 const XFER_HAS_SHARE = (() => {
@@ -4093,9 +4158,10 @@ restoreProgress();
 pkInitAll();
 if (restoredAt) {
   document.querySelectorAll('.flag-hint').forEach(h => {
-    h.textContent = 'Progress restored (saved ' + ageText(Date.now() - restoredAt) + ') · tap Uncheck all to start fresh';
+    h.textContent = 'Progress restored (saved ' + ageText(Date.now() - restoredAt) + ') · to start fresh, tap \u2022\u2022\u2022 then Uncheck all';
   });
 }
+tipSync();
 
 ['zeitview','mapping','general'].forEach(updateProgress);
 foldFinishedOnLoad();
@@ -6719,15 +6785,15 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   };
   b.after(fb);
   const pw = document.createElement('div'); pw.className = 'pc-pair';
-  pw.innerHTML = '<div class="pc-cap">CHECKLIST</div><div class="pc-join"></div>';
+  pw.innerHTML = '<div class="pc-cap">When you are done</div><div class="pc-join"></div>';
   pw.querySelector('.pc-join').append(pb, fb);
-  col.append(pw, b);
+  pw.querySelector('.pc-cap').after(b); col.append(pw);
   if (!printTipOff()) {
     const tip = document.createElement('div'); tip.className = 'print-tip'; tip.setAttribute('role', 'note');
     tip.innerHTML = '<span aria-hidden="true">\uD83D\uDCA1</span> <strong>Tip:</strong> Print uses your browser\u2019s page settings. For the compact layout or a different paper size, tap <strong>PDF</strong>.' +
       '<button type="button" class="pt-x" aria-label="Dismiss this tip">\u00D7</button>';
     tip.querySelector('.pt-x').onclick = () => { try { localStorage.setItem('uasPrintTipOff', '1'); } catch (e) {} document.querySelectorAll('.print-tip').forEach(t => t.remove()); };
-    b.after(tip);   // below the buttons, so they sit the same whether or not the tip is showing
+    pw.append(tip);   // below the buttons, so they sit the same whether or not the tip is showing
   }
 });
 // 4.1.1: Customize sits beside the progress count; Print, PDF and Save flight record sit after the last section, with a pointer for pilots who looked at the top
@@ -6741,13 +6807,25 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     const top = document.createElement('div'); top.className = 'pc-top';
     info.replaceWith(top);
     const cust = document.createElement('button'); cust.type = 'button'; cust.className = 'pc-cust';
-    cust.textContent = '\u270E Customize'; cust.setAttribute('aria-label', 'Customize this checklist');
+    cust.textContent = 'Customize this list'; cust.setAttribute('aria-label', 'Customize this checklist');
     cust.onclick = () => toggleEdit(cust);
-    top.append(info, cust);
+    top.append(info);
     const goBottom = () => { try { bottom.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { bottom.scrollIntoView(); } };
     const jump = document.createElement('button'); jump.type = 'button'; jump.className = 'pc-jump';
-    jump.innerHTML = '<b>\u2193 Log the flight</b> <small>\u00B7 Print, PDF, Save</small>'; jump.setAttribute('aria-label', 'Jump down to Print, PDF and Save flight record'); jump.onclick = goBottom;
-    card.before(jump);   // 4.2.14c: the jump link sits above the progress card, so it shows right under the three buttons
+    jump.innerHTML = 'Print, PDF or save a flight record'; jump.setAttribute('aria-label', 'Jump down to Print, PDF and Save flight record'); jump.onclick = goBottom;
+    // 4.6.0f: one slim line (count, bar, three dots); everything else lives behind the dots
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'pc-more'; more.innerHTML = '<i></i><i></i><i></i>';
+    more.setAttribute('aria-label', 'More for this checklist'); more.setAttribute('aria-expanded', 'false');
+    const menu = document.createElement('div'); menu.className = 'pc-menu'; menu.hidden = true;
+    const mini = card.querySelector('.pc-mini'), note = panelEl.querySelector(':scope > .saved-note');
+    const tip = document.createElement('div'); tip.className = 'pc-tip'; tip.textContent = 'Press and hold an item for Needs attention or N/A.';
+    menu.append(cust); if (mini) menu.append(mini); menu.append(jump, tip); if (note) menu.append(note);
+    top.append(more); card.append(menu);
+    const show = (on) => { menu.hidden = !on; more.setAttribute('aria-expanded', String(on)); };
+    more.onclick = () => show(menu.hidden);
+    menu.addEventListener('click', e => { if (e.target.closest('button, a')) show(false); });
+    document.addEventListener('pointerdown', e => { if (!menu.hidden && !card.contains(e.target)) show(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { show(false); more.focus(); } });
   });
 })();
 // 4.1.1b: one footer for every tab (Buy me a coffee, Help & guides, Send feedback, and on the live site the version line)
