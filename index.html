@@ -1371,7 +1371,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0c</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0d</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -4500,15 +4500,15 @@ function condVerdict(why, miss, tail) {
 function calmHtml(c, H, hIdx, siteTag) {
   if (!c || c.kind === 'ok') return '';
   const hr = (i) => new Date(H.time[i]).toLocaleTimeString([], { hour: 'numeric' });
-  const altTxt = (cc) => cc.alt ? 'Longer: ' + hr(hIdx + cc.alt.a) + ' – ' + hr(Math.min(hIdx + cc.alt.b + 1, H.time.length - 1)) + ' · ' : '';
+  const altTxt = (cc) => cc.alt ? 'Longer: ' + rangeTxt(hr(hIdx + cc.alt.a), hr(Math.min(hIdx + cc.alt.b + 1, H.time.length - 1)), (cc.alt.b + 1 - cc.alt.a) * 60) + ' · ' : '';
   if (c.kind === 'window') {
     const from = c.a === 0 ? 'Now' : hr(hIdx + c.a), to = hr(Math.min(hIdx + c.b + 1, H.time.length - 1));
-    return '<div class="wx-window good"><div class="wx-window-t">' + DRONE_IMG + ' Best window <b>' + from + ' – ' + to + '</b>' + siteTag + '</div><div class="wx-window-s">' +
+    return '<div class="wx-window good"><div class="wx-window-t">' + DRONE_IMG + ' Best window <b>' + rangeTxt(from, to, (c.b + 1 - c.a) * 60) + '</b>' + siteTag + '</div><div class="wx-window-s">' +
       altTxt(c) + (c.wasWet ? 'Rain clears by ' + from + ' · ' : '') + (c.night ? 'Night hours included \u2014 anti-collision lights required · ' : '') + (c.lowNow ? 'Low cloud or visibility reported now \u2014 the forecast can\u2019t see it, so check the airport report before you go · ' : '') + 'Wind up to ' + fmtSpeed(c.maxW) + ', gusts up to ' + fmtSpeed(c.maxG) + '</div></div>';
   }
   if (c.kind === 'caution') {
     const from = c.a === 0 ? 'Now' : hr(hIdx + c.a), to = hr(Math.min(hIdx + c.b + 1, H.time.length - 1));
-    return '<div class="wx-window caution"><div class="wx-window-t">' + DRONE_IMG + ' Possible window <b>' + from + ' – ' + to + '</b>' + siteTag + '</div><div class="wx-window-s">' +
+    return '<div class="wx-window caution"><div class="wx-window-t">' + DRONE_IMG + ' Possible window <b>' + rangeTxt(from, to, (c.b + 1 - c.a) * 60) + '</b>' + siteTag + '</div><div class="wx-window-s">' +
       'Fly with caution — wind is above your orange point (' + fmtSpeedNum(c.aw) + ' / ' + fmtSpeedNum(c.ag) + ' ' + speedUnit() + ') · ' + altTxt(c) +
       (c.wasWet ? 'Rain clears by ' + from + ' · ' : '') + (c.night ? 'Night hours included — anti-collision lights required · ' : '') + (c.lowNow ? 'Low cloud or visibility reported now — the forecast can’t see it, so check the airport report before you go · ' : '') + 'Wind up to ' + fmtSpeed(c.maxW) + ', gusts up to ' + fmtSpeed(c.maxG) + '</div></div>';
   }
@@ -4957,6 +4957,11 @@ function windChipHtml() {
   const k = windUnitKey();
   return '<span class="ws-chip"><select class="ws-sel" aria-label="Wind speed unit" onchange="windUnitSet(this.value)">' + Object.keys(WIND_UNITS).map(x => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + WIND_UNITS[x].l + '</option>').join('') + '</select></span>';
 }
+// "7:07 – 8:04 AM": AM or PM once when both ends share it, twice when they differ (10:39 PM – 5:12 AM) or are 12 hours or more apart. 24-hour clocks have neither, so nothing changes.
+function rangeTxt(a, b, mins) {
+  const A = String(a).match(/^(.*?)[\s\u00A0\u202F]*([AP]\.?M\.?)$/i), B = String(b).match(/([AP]\.?M\.?)$/i);
+  return (A && B && A[2].toUpperCase() === B[1].toUpperCase() && !(mins >= 720) ? A[1] : a) + ' – ' + b;
+}
 // Golden hour: sun between 4 degrees below and 6 degrees above the horizon (computed from date + place, no network)
 function sunElev(tMs, lat, lon) {
   const d = tMs / 86400000 + 2440587.5 - 2451545.0, r = Math.PI / 180;
@@ -4975,8 +4980,12 @@ function goldenHours(dayISO, lat, lon, offSec) {
     if (inG && start === null) start = i;
     if (!inG && start !== null) { spans.push([start, i]); start = null; }
   }
-  if (start !== null) spans.push([start, 1440]);
-  return spans.filter(a => a[1] - a[0] >= 10);
+  if (start !== null) {   // 4.6.0d: still golden at midnight (Alaska in June): follow it into the next morning, so it reads as one stretch
+    let e = 1440; while (e < start + 1440) { const el = sunElev(t0 + e * 60000, lat, lon); if (el < -4 || el > 6) break; e++; }
+    if (spans.length && spans[0][0] === 0) spans.shift();   // the piece after 12 AM is the end of last night's stretch, and tonight's covers it
+    spans.push([start, e]);
+  }
+  return spans.filter(x => x[1] - x[0] >= 10);
 }
 const fmtTemp = (f) => isMetric() ? Math.round((f - 32) * 5 / 9) + '°C' : Math.round(f) + '°F';
 const fmtVis = (m) => m == null ? '—' : isMetric() ? (m / 1000).toFixed(1) + ' km' : (m / 1609.34).toFixed(1) + ' SM';
@@ -5529,7 +5538,7 @@ async function renderWeather(lat, lon, attempt = 1) {
                 if (len >= 2 && len > bestLen) { bestLen = len; found = { from: hIdx + k, to: hIdx + e + 1 }; }
                 k = e + 1;
               }
-              out.rain = found ? 'Best window ~' + hrLabel(found.from) + ' – ' + hrLabel(Math.min(found.to, H.time.length - 1))
+              out.rain = found ? 'Best window ~' + rangeTxt(hrLabel(found.from), hrLabel(Math.min(found.to, H.time.length - 1)), (found.to - found.from) * 60)
                                : 'No clear window next 12 hrs';
             } else {
               const first = hrs.find(wet);
@@ -5569,12 +5578,9 @@ async function renderWeather(lat, lon, attempt = 1) {
       // Forecast times and sunrise/sunset are in the site's own time; say so when that differs from this device's clock
       const siteOff = om.utc_offset_seconds;
       const siteTag = typeof siteOff === 'number' && siteOff !== -new Date().getTimezoneOffset() * 60 ? ' (site time)' : '';
-      // Night notice: judged from this device's clock at the site (not from the moment the weather loaded), so it stays right on an old card
-      const siteHHMM = () => typeof siteOff === 'number' ? new Date(Date.now() + siteOff * 1000).toISOString().slice(11, 16) : String(cur.time || '').slice(11, 16);
-      const isSunDown = () => {
-        const sr = wx.sunrise && String(wx.sunrise).slice(11, 16), ss = wx.sunset && String(wx.sunset).slice(11, 16), n = siteHHMM();
-        return !!(sr && ss && n && (n < sr || n > ss));
-      };
+      const isSunDown = () => sunElev(Date.now(), lat, lon) < -0.833;   // 4.6.0d: from the sun's real height, so it is right in the far north, where the sun sets after midnight or not at all
+      // Where the sun never sets (or never rises) the forecast sends midnight for both; say that instead of a time
+      const polar = (() => { const a = String(wx.sunrise || ''), z = String(wx.sunset || ''); return a && z && /T00:00/.test(a) && /T00:00/.test(z) ? (sunElev(new Date(a.slice(0, 10) + 'T12:00:00Z').getTime() - lon * 240000, lat, lon) > -0.833 ? 'Up all day' : 'Does not rise') : ''; })();
       const nightTxt = () => nightOn()   // "I fly at night" on: a calm reminder instead of a warning
         ? (region === 'intl' ? MOON_IMG + ' Night flying on — check your local rules for night flying' : MOON_IMG + ' Night flying on — <span style="white-space:nowrap">anti-collision</span> light visible 3 SM')
         : region === 'intl'
@@ -5660,7 +5666,7 @@ async function renderWeather(lat, lon, attempt = 1) {
       try {
         const gs = wx.sunrise ? goldenHours(String(wx.sunrise).slice(0, 10), lat, lon, siteOff || 0) : [];
         const hm = (mins) => fmtT(String(wx.sunrise).slice(0, 10) + 'T' + String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0'));
-        if (gs.length) goldenLine = '<div class="wx-golden sn-r"><span class="sn-l">' + GOLDEN_IMG + ' Golden hour</span> <span class="sn-g">' + gs.map(a => '<span class="gh-w">' + hm(a[0]) + ' – ' + hm(a[1]) + '</span>').join('<span class="gh-sep"> · </span>') + '</span></div><a class="wx-ag-btn" href="' + agUrl + '" target="_blank" rel="noopener" data-reuse="afterglow_tab">' + AG_ICON + '<span><b>Afterglow sky forecast and planner</b><small>Will the sky color up ' + agWhere + '? ›</small></span></a>';
+        if (gs.length) goldenLine = '<div class="wx-golden sn-r"><span class="sn-l">' + GOLDEN_IMG + ' Golden hour</span> <span class="sn-g">' + gs.map(a => '<span class="gh-w">' + (a[1] - a[0] >= 1440 ? 'All day' : rangeTxt(hm(a[0]), hm(a[1]), a[1] - a[0])) + '</span>').join('<span class="gh-sep"> · </span>') + '</span></div><a class="wx-ag-btn" href="' + agUrl + '" target="_blank" rel="noopener" data-reuse="afterglow_tab">' + AG_ICON + '<span><b>Afterglow sky forecast and planner</b><small>Will the sky color up ' + agWhere + '? ›</small></span></a>';
       } catch (e) {}
 
       // Ceiling from METAR (kept in feet; converted for display)
@@ -5846,7 +5852,7 @@ async function renderWeather(lat, lon, attempt = 1) {
         // The forecast sentence, or the best / possible / no window box when the next hours are not all fine
         const ssT = wx.sunset ? new Date(wx.sunset).getTime() : 0, nowT = hIdx >= 0 ? new Date(om.hourly.time[hIdx]).getTime() : 0;
         const fwd = !cw ? '' : cw.kind !== 'ok' ? calmHtml(cw, om.hourly, hIdx, siteTag)
-          : '<p>Ground wind and rain look fine in the forecast ' + (!nightOn() && isSunDown() ? 'for the daylight hours in the next 12' : !nightOn() && ssT > nowT && ssT - nowT < 12 * 3600000 ? 'until sunset, ' + new Date(wx.sunset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + siteTag : 'for the next 12 hours') + '.</p>';
+          : '<p>Ground wind and rain look fine in the forecast ' + (!nightOn() && isSunDown() ? 'for the daylight hours in the next 12' : !nightOn() && !polar && ssT > nowT && ssT - nowT < 12 * 3600000 ? 'until sunset, ' + new Date(wx.sunset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + siteTag : 'for the next 12 hours') + '.</p>';
 
         body.innerHTML = condVerdict(why, miss, fwd) + `
         <div class="wx-night" id="wx-night" hidden></div>
@@ -5878,7 +5884,7 @@ async function renderWeather(lat, lon, attempt = 1) {
             ${obscTxt() ? `<div class="wx-sub">${obscTxt()}</div>` : ''}`) + `
         </div>
         ${hourStripHtml(om, hIdx)}
-        <div class="wx-sunbox"><div class="wx-sun"><span class="sn-r"><span class="sn-l">${SUNRISE_IMG} Sunrise</span> <b>${fmtT(wx.sunrise)}</b></span><span class="gh-sep"> · </span><span class="sn-r"><span class="sn-l">${SUNSET_IMG} Sunset</span> <b>${fmtT(wx.sunset)}${siteTag}</b></span></div>
+        <div class="wx-sunbox"><div class="wx-sun"><span class="sn-r"><span class="sn-l">${SUNRISE_IMG} Sunrise</span> <b>${polar || fmtT(wx.sunrise)}</b></span><span class="gh-sep"> · </span><span class="sn-r"><span class="sn-l">${SUNSET_IMG} Sunset</span> <b>${polar === 'Up all day' ? 'Does not set' : polar ? '—' : fmtT(wx.sunset) + siteTag}</b></span></div>
         ${goldenLine}</div>
         <div class="wx-guidenote"><b>Guide only.</b> Check your own weather sources and the sky before you fly.</div>
         <div class="wx-updated" id="wx-updated">Updated ${now}<span id="wx-age"></span><span class="gh-sep"> · </span><span class="wu-src">${srcText}</span></div>
