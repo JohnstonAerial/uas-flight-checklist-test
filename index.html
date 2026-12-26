@@ -1586,6 +1586,43 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     body.view-set.has-back .newbar { display: none; }
   }
   @media screen and (max-width: 300px) { .sx-r { flex-wrap: wrap; } .sx .st { margin-left: auto; } }
+  /* 4.6.0k: three dots in the header, update time under the place, Help / What's new / About as pages */
+  .hdr-actions { position: relative; flex: none; align-self: center; }
+  .hdr-dots { display: flex; align-items: center; justify-content: center; gap: 4px; width: 42px; height: 42px; margin: -4px -6px -4px 0; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.17); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hdr-dots i { width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+  .hdr-dots:active, .hdr-dots[aria-expanded="true"] { background: rgba(255,255,255,.32); }
+  .hdr-dots:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hdr-menu { position: absolute; right: -6px; top: calc(100% + 8px); z-index: 5; width: max-content; min-width: min(236px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100vh - 90px); overflow-y: auto; box-sizing: border-box; padding: 3px 15px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.38); }
+  .hdr-menu[hidden] { display: none; }
+  .hdr-menu > * { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; box-sizing: border-box; margin: 0; padding: 6px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font-family: inherit; font-size: 14.5px; text-align: left; text-decoration: none; cursor: pointer; }
+  .hdr-menu > :first-child { border-top: 0; }
+  .hdr-menu svg { flex: none; width: 23px !important; height: 23px !important; margin: 0 !important; }
+  .wx-upd { margin: -6px 0 10px 2px; font-size: 12.5px; color: var(--text-muted); }
+  .wx-upd[hidden], body.view-wx.cond-air .wx-upd { display: none; }
+  .wx-upd.old { color: var(--amber); font-weight: 600; }
+  #info-pg[hidden] { display: none; }
+  @media screen {
+    .wx-updated .wu-t { display: none; } .wx-updated.wx-stale { color: var(--text-light); font-weight: 400; }
+    #site-foot .foot-links { display: none; } #site-foot .coffee-note { padding-top: 0; }
+    body.info-on > :not(.header):not(#info-pg):not(.to-top):not(.toast):not(.rec-overlay):not(script):not(style), body.info-on .header .tabs, body.info-on .header .tabs-set, body.info-on .header .tabs-cond { display: none !important; }
+    body.info-on .header { padding-bottom: 12px; }
+    #info-pg { max-width: 576px; margin: 0 auto; padding: 14px 12px 96px; color: var(--text); text-align: left; }
+    #info-pg h2 { margin: 0 4px 12px; font-size: 20px; } #info-pg h3 { margin: 18px 4px 7px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .in-b { background: none; font-family: inherit; } .in-b .g { flex: none; width: 8px; height: 8px; border: solid var(--link); border-width: 0 0 2px 2px; transform: rotate(45deg); }
+    .in-c { margin: 0 0 14px; padding: 0 15px; background: var(--card); border-radius: 16px; }
+    .in-c details, .in-n, .in-l a, .in-s a { border-top: 1px solid var(--border); } .in-c > :first-child { border-top: 0; }
+    .in-c summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; box-sizing: border-box; font-size: 14px; line-height: 1.3; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+    .in-c summary::-webkit-details-marker { display: none; }
+    .in-c summary::after, .in-l a::after, .in-s a::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 3px 0 auto; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .in-l a::after, .in-s a::after { margin-top: 0; transform: rotate(-45deg); }
+    .in-c details[open] summary { font-weight: 700; } .in-c details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+    .in-c p { margin: 0; padding: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-c p b { color: var(--text); font-weight: 600; }
+    .in-n { padding: 12px 0 0; font-size: 14px; } .in-n p { padding: 4px 0 13px; }
+    .in-go { display: block; min-height: 44px; margin: -8px 0 6px; padding: 0; border: 0; background: none; color: var(--link); font-family: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+    .in-l a, .in-s a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; box-sizing: border-box; color: var(--text); font-size: 14px; text-decoration: none; }
+    .in-s small { display: block; font-size: 12px; color: var(--text-muted); }
+  }
+  @media print { .hdr-actions, #info-pg { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1595,11 +1632,11 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0j</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0k</p>
     </div>
     <div class="hdr-actions">
-      <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
-      <a class="hdr-help" href="https://github.com/JohnstonAerial/uas-flight-checklist-test#readme" target="_blank" rel="noopener" aria-label="Help and guides (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#F5B83D"/><path d="M8.6 9.3a3.5 3.5 0 1 1 5.2 3c-1 .6-1.6 1.2-1.6 2.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.2" cy="17.9" r="1.4" fill="#fff"/></svg><span class="hdr-w"> Help</span></a>
+      <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
+      <div class="hdr-menu" id="hdr-menu" hidden></div>
     </div>
   </div>
   <div class="mainnav" id="mainnav" role="tablist" aria-label="Sections">
@@ -1638,6 +1675,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     <span class="wx-loc-btns"><button type="button" class="wx-refresh" onclick="loadWeather()" aria-label="Refresh the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 2.8v4.6h-4.6"/></svg></button><button type="button" class="wx-loc-btn" onclick="toggleLocPicker()">Change</button></span>
   </div>
   <div class="wx-loc-near" id="wx-loc-near" hidden></div>
+  <div class="wx-upd" id="wx-upd" hidden></div>
   <div class="wx-picker" id="wx-picker" hidden>
     <form class="wx-search" onsubmit="searchSite(event)">
       <input id="wx-q" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search">
@@ -4219,8 +4257,9 @@ function bigTextApply() {
 function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else localStorage.removeItem(BT_KEY); } catch (e) {} bigTextApply(); }
 bigTextApply();
 // 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
-var NEW_ID = '4.4.18', NEW_KEY = 'uasNewSeen';
-function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="github.com"]'); const h = a ? (a.getAttribute('href') || '') : ''; return h.replace(/#.*$/, '') + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
+var GUIDE_URL = 'https://github.com/JohnstonAerial/uas-flight-checklist-test';   // the full guide; the public copy points to the public repo
+var NEW_ID = '4.6.0', NEW_KEY = 'uasNewSeen';
+function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
   try { seen = localStorage.getItem(NEW_KEY); } catch (e) { return; }
@@ -4233,10 +4272,10 @@ function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="gith
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New:</b> Settings groups now fold open and shut. Tap Limits, Flight records or PDF to open them. <a href="#" target="_blank" rel="noopener">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New:</b> a cleaner look. Help and backups are under the three dots. <a href="#">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
-  const a = bar.querySelector('a'); a.onclick = () => { a.href = newHelpUrl(); setTimeout(done, 0); };
+  const a = bar.querySelector('a'); a.onclick = e => { e.preventDefault(); done(); infoOpen('new'); };
   hdr.after(bar);
 })();
 function trafficSet(s) { try { if (s === 'adsbx') localStorage.setItem('uasTraffic', 'adsbx'); else localStorage.removeItem('uasTraffic'); } catch (e) {} trafficApply(); }
@@ -6129,7 +6168,7 @@ async function renderWeather(lat, lon, attempt = 1) {
         <div class="wx-sunbox"><div class="wx-sun"><span class="sn-r"><span class="sn-l">${SUNRISE_IMG} Sunrise</span> <b>${polar || fmtT(wx.sunrise)}</b></span><span class="gh-sep"> · </span><span class="sn-r"><span class="sn-l">${SUNSET_IMG} Sunset</span> <b>${polar === 'Up all day' ? 'Does not set' : polar ? '—' : fmtT(wx.sunset) + siteTag}</b></span></div>
         ${goldenLine}</div>
         <div class="wx-guidenote"><b>Guide only.</b> Check your own weather sources and the sky before you fly.</div>
-        <div class="wx-updated" id="wx-updated">Updated ${now}<span id="wx-age"></span><span class="gh-sep"> · </span><span class="wu-src">${srcText}</span></div>
+        <div class="wx-updated" id="wx-updated"><span class="wu-t">Updated ${now}<span id="wx-age"></span><span class="gh-sep"> · </span></span><span class="wu-src">${srcText}</span></div>
         `;
         refreshAge();
       };
@@ -6166,7 +6205,16 @@ async function renderWeather(lat, lon, attempt = 1) {
 const STALE_MS = 30 * 60 * 1000;      // amber after 30 minutes
 const RETURN_REFRESH_MS = 10 * 60 * 1000;
 
+// 4.6.0k: the update time sits under the place name (it was only at the bottom of the readings); amber after 30 minutes, like the card
+function updTop() {
+  const e = document.getElementById('wx-upd'); if (!e) return;
+  const ok = !!lastWeatherAt && !!document.getElementById('wx-updated'); e.hidden = !ok; if (!ok) return;
+  const ms = Date.now() - lastWeatherAt; e.classList.toggle('old', ms >= STALE_MS);
+  const t = 'Updated ' + tnb(new Date(lastWeatherAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) + ' \u00B7 ' + ageText(ms); if (e.textContent !== t) e.textContent = t;
+}
+(function () { const b = document.getElementById('wx-body'); if (b) new MutationObserver(updTop).observe(b, { childList: true }); })();
 function refreshAge() {
+  updTop();
   if (nightUpdate) nightUpdate();
   const el = document.getElementById('wx-updated');
   const span = document.getElementById('wx-age');
@@ -7273,6 +7321,81 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const _ss = setSection; setSection = function (c) { const r = _ss.apply(this, arguments); if (c === 'tg-set') { from = 0; go('main'); } return r; };
   window.addEventListener('storage', e => { if (document.body.classList.contains('view-set') && !root.contains(document.activeElement)) draw(); });
   draw();
+})();
+// 4.6.0k: the three dots at the top right, and Help, What's new and About as pages inside the app (they used to open a page on GitHub)
+(function () {
+  const btn = document.getElementById('hdr-dots'), menu = document.getElementById('hdr-menu'), pg = document.createElement('div');
+  pg.id = 'info-pg'; pg.hidden = true; document.querySelector('.header').after(pg);
+  const ext = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>';
+  let y0 = 0, at = '';
+  function shut() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  function fill() {
+    const fb = document.querySelector('.fb-link'), it = [
+      [HELP_IMG, 'Help', () => infoOpen('help')], [NEW_IMG, 'What\u2019s new', () => infoOpen('new')], [BAK_IMG, 'Back up &amp; restore', () => window.bakOpen()],
+      [MAIL_IMG, 'Send feedback', fb ? fb.href : 'mailto:info@JohnstonAerial.com'], [COFFEE_IMG, 'Buy me a coffee', 'https://buymeacoffee.com/JohnstonAerial', 1], [PC_IMG, 'About this app', () => infoOpen('about')]];
+    menu.replaceChildren(...it.map(x => { const link = typeof x[2] === 'string', e = document.createElement(link ? 'a' : 'button'); e.innerHTML = x[0] + '<span>' + x[1] + '</span>';
+      if (link) { e.href = x[2]; if (x[3]) { e.target = '_blank'; e.rel = 'noopener'; } e.onclick = () => setTimeout(shut, 0); } else { e.type = 'button'; e.onclick = () => { shut(); x[2](); }; } return e; }));
+  }
+  btn.onclick = () => { if (!menu.hidden) return shut(); fill(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) shut(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { shut(); btn.focus(); } });
+
+  // Help: question, answer, and where it helps a button that goes to the setting
+  const Q = [
+    ['Weather and limits', [
+      ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
+      ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
+      ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
+      ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
+      ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
+      ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.']]],
+    ['Checklist and records', [
+      ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.'],
+      ['How do I flag an item or skip it?', 'Press and hold the item. Choose <b>Needs attention</b> to mark it amber, or <b>N/A</b> to leave it out of this flight.'],
+      ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
+      ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.'],
+      ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.'],
+      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Samples</b>, to read and add ready-made ones.']]],
+    ['Your phone and backups', [
+      ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
+      ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
+      ['How do I move to a new phone?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. Back up after changes too. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
+      ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
+      ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
+  const NEWS = [
+    ['A cleaner look', 'One card at the top tells you if the weather is within your limits, and why not. Tap any reading for the details.'],
+    ['Update time at the top', 'See when the weather was last updated, right under the place name.'],
+    ['Airspace has its own page', 'The chart, FAA map, TFR and NOTAM links are one tap from the weather.'],
+    ['An easier checklist', 'Only the section you are on stays open, and checked items get shorter. Customize and Uncheck all are under the three dots.'],
+    ['Simpler Settings', 'Short rows, with a page for each drone\u2019s limits. You can turn Kp off there.'],
+    ['Better Shot Cards', 'Recent cards come first, and you can read a sample before you add it.'],
+    ['Help inside the app', 'Help, What\u2019s new, backups and feedback are under the three dots at the top.'],
+    ['Fixed', 'Golden hour no longer stops at midnight in the far north, and \u201CSun is down\u201D no longer shows there while the sun is up.']];
+  const V = {
+    help: () => '<h2>Help</h2>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
+      '<div class="in-c in-l">' + ext(GUIDE_URL + '/blob/main/HOW-TO.md', 'Full guide on GitHub') + '</div>',
+    new: () => '<h2>What\u2019s new in 4.6</h2><div class="in-c">' + NEWS.map(n => '<div class="in-n"><b>' + n[0] + '</b><p>' + n[1] + '</p></div>').join('') + '</div><div class="in-c in-l">' + ext(GUIDE_URL + '#readme', 'Earlier versions on GitHub') + '</div>',
+    about: () => '<h2>About this app</h2><div class="in-c"><div class="in-n"><b>Drone Preflight Checklist ' + appVer() + '</b><p>Made by Johnston Aerial. Built by a Part 107 pilot, for pilots. Free to use, no account, and open source.</p></div>' +
+      '<div class="in-n"><b>Guide only</b><p>Check your own weather sources, the airspace, the rules where you fly and the sky before you fly. The decision to fly is yours.</p></div></div>' +
+      '<h3>Where the information comes from</h3><div class="in-c in-s">' + [['https://open-meteo.com', 'Open-Meteo', 'Forecast and place search'], ['https://aviationweather.gov', 'Aviation Weather Center', 'Airport reports'], ['https://www.rainviewer.com', 'RainViewer', 'Rain radar'], ['https://www.swpc.noaa.gov', 'NOAA Space Weather', 'Kp index'], ['https://www.openstreetmap.org/copyright', 'OpenStreetMap', 'Parks and landmarks']].map(x => ext(x[0], '<span>' + x[1] + '<small>' + x[2] + '</small></span>')).join('') + '</div>' +
+      '<h3>More</h3><div class="in-c in-l">' + ext('https://johnstonaerial.github.io/afterglow-test/', 'Afterglow sky forecast and planner') + ext(GUIDE_URL, 'Source code on GitHub') + '</div>'
+  };
+  function close() { if (!at) return; at = ''; pg.hidden = true; document.body.classList.remove('info-on'); }
+  function show(k) {
+    at = k; pg.innerHTML = '<button type="button" class="sx-b in-b"><span class="g" aria-hidden="true"></span>Back</button>' + V[k](); pg.hidden = false; document.body.classList.add('info-on');
+    pg.querySelector('.in-b').onclick = () => { close(); window.scrollTo(0, y0); };
+  }
+  window.infoOpen = function (k) { if (!at) y0 = window.scrollY; show(k); window.scrollTo(0, 0); };
+  pg.addEventListener('click', e => {
+    const b = e.target.closest('.in-go'); if (!b) return;
+    const q = b.closest('details').dataset.q, y = window.scrollY, view = (document.body.className.match(/view-(wx|ck|set)/) || [0, 'wx'])[1], keep = y0, old = document.getElementById('lim-back'); if (old) old.remove();
+    setView('set', true); if (b.dataset.to === 'bak') { setSection('tg-bak'); window.scrollTo(0, 0); } else { setSection('tg-set'); sxGo(b.dataset.to, b.dataset.mark); }
+    const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back'; bar.innerHTML = '<button type="button">\u2190 Back to Help</button>';
+    bar.querySelector('button').onclick = () => { bar.remove(); setView(view, true); y0 = keep; show('help'); const d = pg.querySelector('[data-q="' + q + '"]'); if (d) d.open = true; window.scrollTo(0, y); };
+    document.body.appendChild(bar);
+  });
+  const _sv = setView; setView = function () { close(); return _sv.apply(this, arguments); };
 })();
 </script>
 
