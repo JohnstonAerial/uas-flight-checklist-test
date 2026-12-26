@@ -1624,6 +1624,14 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .in-s small { display: block; font-size: 12px; color: var(--text-muted); }
   }
   @media print { .hdr-actions, #info-pg { display: none !important; } }
+  /* 4.6.0s: Expand all / Collapse all, one link */
+  .x-all { flex: none; margin: 0; padding: 11px 4px; border: 0; background: none; color: var(--link); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pc-top .x-all { margin-left: 6px; }
+  .cr-bar { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 0 4px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .panel:not(.editing) .pc-menu .sec-all { display: none !important; } .panel.editing .pc-top .x-all { display: none; }
+  .shot-head .x-all { margin-left: auto; } .shot-head .x-all + .pc-more { margin-left: 0; }
+  @media screen and (max-width: 330px) { .pc-top .progress-track { display: none; } }
+  @media print { .x-all, .cr-bar { display: none !important; } }
   /* 4.6.0l: saved spots under Change */
   .wx-sug { flex: 1 1 100%; min-width: 0; max-height: none; overflow: visible; border: 0; border-radius: 0; background: none; }
   .wx-sug[hidden] { display: none; }
@@ -1656,7 +1664,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0r</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0s</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -3580,10 +3588,12 @@ function updateSectionMeta(panelEl) {
     cnt.textContent = total === 0 && na ? 'N/A' : complete && !fl ? '✓ Done' : (fl ? '⚠ ' : '') + done + ' of ' + total;
   });
 }
+function xName(b, open) { const t = open ? 'Collapse all' : 'Expand all'; if (b && b.textContent !== t) b.textContent = t; }
 function syncAllButton(panelEl) {
   const b = panelEl.querySelector('.sec-all');
   if (!b) return;
   const vis = [...panelEl.querySelectorAll('.section:not(.all-hidden)')];
+  xName(panelEl.querySelector('.pc-top .x-all'), vis.length && !vis.some(s => s.classList.contains('collapsed')));
   const ex = b.querySelector('.sa-ex'), co = b.querySelector('.sa-co');
   if (ex) ex.disabled = !vis.some(s => s.classList.contains('collapsed'));     // nothing closed: Expand has nothing to do
   if (co) co.disabled = !vis.some(s => !s.classList.contains('collapsed'));    // everything closed: Collapse has nothing to do
@@ -4792,10 +4802,17 @@ function crRow(key, ico, label, val, cls, note, more) {
   const open = h && h.sev === sev ? h.open : sev > 0;
   return '<div class="wx-item" data-k="' + key + '" data-sev="' + sev + '"><button type="button" class="cr-h" aria-expanded="' + open + '" onclick="crToggle(this)"><span class="cr-i">' + ico + '</span><span class="wx-label">' + label + '</span><span class="cr-v"><span class="wx-value ' + cls + '">' + val + '</span>' + (note ? '<span class="cr-n">' + note + '</span>' : '') + '</span><span class="cr-c" aria-hidden="true"></span></button><div class="cr-x"' + (open ? '' : ' hidden') + '>' + more + '</div></div>';
 }
+// 4.6.0s: one link opens or closes every reading; it says Collapse all only when they are all open
+function crAllSync() { const a = [...document.querySelectorAll('#wx-body .cr-x')]; xName(document.getElementById('cr-all'), a.length && a.every(x => !x.hidden)); }
+function crAll() {
+  const a = [...document.querySelectorAll('#wx-body .wx-item')].filter(i => i.querySelector('.cr-x')), on = !a.every(i => !i.querySelector('.cr-x').hidden);
+  a.forEach(i => { if (i.querySelector('.cr-x').hidden === on) crToggle(i.querySelector('.cr-h')); }); crAllSync();
+}
+(function () { const b = document.getElementById('wx-body'); if (b) new MutationObserver(crAllSync).observe(b, { childList: true }); })();
 function crToggle(b) {
   const it = b.closest('.wx-item'), x = it.querySelector('.cr-x'), open = x.hidden;
   x.hidden = !open; b.setAttribute('aria-expanded', String(open));
-  crHand[it.dataset.k] = { open: open, sev: +it.dataset.sev };
+  crHand[it.dataset.k] = { open: open, sev: +it.dataset.sev }; crAllSync();
 }
 function crLimit(kind, txt, aria) { return '<div class="cr-lim">' + txt + ' <button type="button" class="wx-gear" data-lim="' + kind + '" aria-label="' + aria + '">Change</button></div>'; }
 // The card at the top. It only speaks for the weather: it knows nothing about airspace, so it never says it is fine to fly.
@@ -6200,6 +6217,7 @@ async function renderWeather(lat, lon, attempt = 1) {
 
         body.innerHTML = condVerdict(why, miss, fwd) + `
         <div class="wx-night" id="wx-night" hidden></div>
+        <div class="cr-bar"><span>Readings</span><button type="button" class="x-all" id="cr-all" onclick="crAll()">Expand all</button></div>
         <div class="wx-grid">` +
           crRow('wind', WIND_IMG, 'Wind', ow ? spd(owMph, owGust) : windOk ? spd(windMph, gustMph) : '—', wCls, top4 ? '<span class="' + (top4[2] === 'wx-good' ? '' : top4[2]) + '">' + fmtSpeed(top4[1]) + ' at ' + top4[0] + '</span>' : '', windMore) +
           crRow('ceil', CEIL_IMG, 'Cloud ceiling', ceilTxt, metarData2 ? ceilClass : '', metarData2 ? '' : 'No airport report', `
@@ -7040,7 +7058,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     const mini = card.querySelector('.pc-mini'), note = panelEl.querySelector(':scope > .saved-note');
     const tip = document.createElement('div'); tip.className = 'pc-tip'; tip.textContent = 'Press and hold an item for Needs attention or N/A.';
     menu.append(cust); if (mini) menu.append(mini); menu.append(jump, tip); if (note) menu.append(note);
-    top.append(more); card.append(menu);
+    const xa = document.createElement('button'); xa.type = 'button'; xa.className = 'x-all'; xa.textContent = 'Expand all';   // 4.6.0s: in sight again (it was behind the dots)
+    xa.onclick = () => setAllSections(xa, ![...panelEl.querySelectorAll('.section:not(.all-hidden)')].some(s => s.classList.contains('collapsed')));
+    top.append(xa, more); card.append(menu); syncAllButton(panelEl);
     const show = (on) => { menu.hidden = !on; more.setAttribute('aria-expanded', String(on)); };
     more.onclick = () => show(menu.hidden);
     menu.addEventListener('click', e => { if (e.target.closest('button, a')) show(false); });
@@ -7408,7 +7428,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const Q = [
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
-      ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
+      ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
       ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
       ['How do I save a spot?', 'Tap <b>Change</b>, then <b>Save this spot</b>. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
@@ -7957,9 +7977,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var done = new Set(Array.isArray(ticks[c.id]) ? ticks[c.id] : []), S = null;
     var mn = dots('More for this card', [['Edit this card', function () { editCard(c); }],
       total ? ['Uncheck all', function () { done.clear(); delete ticks[c.id]; jset(TKEY, ticks); S.boxes(function (b) { b.checked = false; }); upd(); S.start(); }] : null,
-      c.sections.length > 1 ? ['Expand all', function () { S.all(true); }] : null, c.sections.length > 1 ? ['Collapse all', function () { S.all(false); }] : null,
       ['Remove this card', function () { removeCard(c); }, 'bad']]);
-    var br = el('div', 'shot-head'); br.appendChild(bk); br.appendChild(mn.b); wrap.appendChild(br); wrap.appendChild(mn.m);
+    var br = el('div', 'shot-head'); br.appendChild(bk);
+    var xa = el('button', 'x-all', 'Expand all'), det = function () { return Array.prototype.slice.call(wrap.querySelectorAll('details')); }, allOn = function () { var a = det(); return !!a.length && a.every(function (d) { return d.open; }); }; xa.type = 'button';   // 4.6.0s
+    xa.onclick = function () { S.all(!allOn()); xName(xa, allOn()); }; if (c.sections.length > 1) br.appendChild(xa); wrap.addEventListener('toggle', function () { xName(xa, allOn()); }, true);
+    br.appendChild(mn.b); wrap.appendChild(br); wrap.appendChild(mn.m);
     cardHead(wrap, c); cardKey(wrap, c);
     var pr = el('div', 'shot-card shot-prog'), lab = el('b'), bar = el('i'), fill = el('u');
     bar.appendChild(fill); pr.appendChild(lab); pr.appendChild(bar); if (total && !(c.ref && !done.size)) wrap.appendChild(pr);
