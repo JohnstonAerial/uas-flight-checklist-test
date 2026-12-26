@@ -1623,6 +1623,18 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .in-s small { display: block; font-size: 12px; color: var(--text-muted); }
   }
   @media print { .hdr-actions, #info-pg { display: none !important; } }
+  /* 4.6.0l: saved spots under Change */
+  .wx-sug { flex: 1 1 100%; min-width: 0; max-height: none; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .wx-sug[hidden] { display: none; }
+  .wx-sug .sp-h { margin: 0; padding: 12px 2px 4px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); border-top: 1px solid var(--border); }
+  .wx-sug .sp-h:first-child { border-top: 0; } .wx-sug .sp-note { padding: 12px 2px; font-size: 12.5px; color: var(--text-muted); }
+  .wx-sug button { width: auto; border: 0; -webkit-tap-highlight-color: transparent; }
+  .wx-sug .sp-go { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; width: 100%; min-width: 0; min-height: 46px; padding: 6px 2px; font-size: 14px; } .wx-sug .sp-go span { min-width: 0; overflow-wrap: anywhere; }
+  .wx-sug .sp-go svg { flex: none; width: 20px; height: 20px; margin: 0; }
+  .wx-sug .sp-row { display: flex; align-items: center; } .wx-sug .sp-go + .sp-go { border-top: 1px solid var(--border); } .wx-sug .sp-row + .sp-row { border-top: 1px solid var(--border); }
+  .wx-sug .sp-x { flex: none; min-width: 42px; min-height: 46px; padding: 0 6px; font-size: 16px; text-align: center; color: var(--text-muted); }
+  .wx-sug .sp-name { gap: 6px; padding: 6px 0; } .wx-sug .sp-name input { flex: 1 1 auto; width: 0; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px; }
+  .wx-sug .sp-ok { flex: none; min-height: 42px; padding: 0 14px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; } .wx-sug .sp-name .sp-x { font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -1632,7 +1644,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0k</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.0l</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -3819,7 +3831,7 @@ refreshTabs();
 
 // ── Move to another device: copy a code or save a file with your settings (and, optionally, your progress) ──
 const XFER_PROGRESS = 'uasChecklistProgress';
-const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'uasSecOpen', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasKpOff', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
+const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'uasSecOpen', 'wxSite', 'wxRecent', 'uasSpots', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasKpOff', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
 // Share… shows where the browser can share but Save file does not already open a share sheet
 // (desktop browsers: Chrome/Edge have a folder dialog; Safari on a Mac may claim file sharing but not deliver it; touch devices already share from Save file)
 const XFER_HAS_SHARE = (() => {
@@ -3846,7 +3858,7 @@ function xferWarm(el) {
   xferEncode(snap).then(code => { xferPre = { key, code }; }).catch(() => {});
 }
 // Back-up reminder: shown under the Settings / Back up & restore buttons after anything that a backup carries is changed
-const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasKpOff', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
+const BK_WATCH = ['uasSpots', 'uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasKpOff', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
 let bkReady = false;
 setTimeout(() => { bkReady = true; }, 2000);
 // ?notrack on the address turns off the back-up reminder (and, on the public site, Cloudflare counting); ?track turns both back on
@@ -5445,37 +5457,71 @@ function updateLocLabel() {
 function toggleLocPicker() {
   const picker = document.getElementById('wx-picker');
   picker.hidden = !picker.hidden;
-  if (!picker.hidden) { renderChips(); document.getElementById('wx-q').focus(); }
+  if (!picker.hidden) { renderChips(); if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches && (recentSites.length || loadSpots().length))) document.getElementById('wx-q').focus(); }   // on a phone the keyboard would hide the saved spots
 }
 
-function renderChips() {
-  // Saved places drop down under the search box when you tap it; typing filters them
+// 4.6.0l: saved spots, like Afterglow's: up to 10, kept on this device and in Back up and restore. Named places save at once; where you are standing (or bare coordinates) asks for a name first.
+const SPOTS_KEY = 'uasSpots', SPOTS_MAX = 10;
+const spotName = t => String(t == null ? '' : t).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+function loadSpots() { const a = recall(SPOTS_KEY, []); return Array.isArray(a) ? a.filter(x => x && x.name && typeof x.lat === 'number' && typeof x.lon === 'number' && isFinite(x.lat) && isFinite(x.lon)).slice(0, SPOTS_MAX) : []; }
+function spotAt(lat, lon) { return loadSpots().findIndex(x => Math.abs(x.lat - lat) < 0.001 && Math.abs(x.lon - lon) < 0.001); }   // about 100 m
+function writeSpots(a) { store(SPOTS_KEY, a.slice(0, SPOTS_MAX)); }
+function addSpot(name, lat, lon, cc) { const a = loadSpots(), n = spotName(name); if (!n || a.length >= SPOTS_MAX) return false; const o = { name: n, lat: lat, lon: lon }; if (cc) o.cc = cc; a.push(o); writeSpots(a); return true; }
+let spotEdit = -1, spotNew = null;   // the spot being renamed; the unnamed place waiting for a name
+function renderChips(keep) {
+  // Under the search box: use my location, save this spot, saved spots, recent places. Typing filters the names
   const box = document.getElementById('wx-chips'), q = document.getElementById('wx-q');
+  if (!keep) { spotEdit = -1; spotNew = null; }
   box.innerHTML = '';
-  const acts = [];
-  if (site) acts.push(['📍 Use my location', () => chooseSite(null)]);
-  recentSites.forEach(r => acts.push([r.name, () => chooseSite(r)]));
-  if (!acts.length) return;
-  const list = document.createElement('div');
-  list.className = 'wx-sug'; list.setAttribute('role', 'listbox'); list.hidden = true;
-  box.appendChild(list);
+  const list = document.createElement('div'); list.className = 'wx-sug'; box.appendChild(list);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; };
+  const STAR = on => '<svg class="sp-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" fill="' + (on ? '#F5B83D' : 'none') + '" stroke="' + (on ? '#F5B83D' : 'currentColor') + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const go = (html, name, fn, cls) => { const b = el('button', 'sp-go' + (cls || '')); b.innerHTML = html; b.appendChild(el('span', '', name)); b.onclick = fn; return b; };
+  function nameRow(val, ph, save) {
+    const f = el('form', 'sp-row sp-name'), i = el('input'), ok = el('button', 'sp-ok', 'Save'), no = el('button', 'sp-x', 'Cancel'); ok.type = 'submit';
+    i.type = 'text'; i.maxLength = 40; i.value = val; i.placeholder = ph; i.autocomplete = 'off'; i.setAttribute('aria-label', 'Name for this spot'); i.setAttribute('enterkeyhint', 'done');
+    f.onsubmit = e => { e.preventDefault(); const n = spotName(i.value); if (!n) { i.focus(); return; } save(n); };
+    i.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); renderChips(); } };
+    no.onclick = () => renderChips(); f.append(i, ok, no); setTimeout(() => { try { i.focus(); i.select(); } catch (e) {} }, 0); return f;
+  }
   const draw = () => {
-    const t = q.value.trim().toLowerCase();
-    list.innerHTML = '';
-    const shown = acts.filter(x => !t || x[0].toLowerCase().includes(t));
-    shown.forEach(x => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'option');
-      if (x[0].indexOf('📍 ') === 0) { b.innerHTML = PIN_IMG + ' '; b.appendChild(document.createTextNode(x[0].slice(3))); } else b.textContent = x[0];
-      b.onmousedown = ev => ev.preventDefault();
-      b.onclick = () => x[1]();
-      list.appendChild(b);
+    const t = q.value.trim().toLowerCase(), hit = n => !t || n.toLowerCase().includes(t), spots = loadSpots(); list.innerHTML = '';
+    const bare = site && /^-?\d+(\.\d+)?, -?\d+(\.\d+)?$/.test(String(site.name));
+    if (site && hit('use my location')) list.append(go(PIN_IMG, 'Use my location', () => chooseSite(null)));
+    if (spotNew) {
+      list.append(nameRow('', 'Name this spot', n => { const w = spotNew; if (!addSpot(n, w.lat, w.lon, w.cc)) return; if (site && w.site) spotLabel(n); recToast('\u2713 Saved: ' + n + (w.acc > 200 ? '. Your phone gave a rough position, off by up to ' + (isMetric() ? (w.acc / 1000).toFixed(1) + ' km' : (w.acc / 1609.34).toFixed(1) + ' mi') : ''), w.acc > 200 ? 7000 : 2500); renderChips(); }));
+    } else if (!t && !(site && spotAt(site.lat, site.lon) >= 0)) {
+      if (spots.length >= SPOTS_MAX) list.append(el('div', 'sp-note', 'Ten spots are saved. Remove one to save another.'));
+      else if (site) list.append(go(STAR(), 'Save this spot', () => { if (bare) { spotNew = { lat: site.lat, lon: site.lon, cc: site.cc, site: 1 }; renderChips(true); } else { addSpot(site.name, site.lat, site.lon, site.cc); renderChips(); } }));
+      else list.append(go(STAR(), 'Save where I\u2019m standing', e => spotHere(e.currentTarget)));
+    }
+    const sp = spots.map((x, i) => [x, i]).filter(x => hit(x[0].name));
+    if (sp.length) list.append(el('div', 'sp-h', 'Saved spots'));
+    sp.forEach(x => {
+      const r = x[0], i = x[1];
+      if (i === spotEdit) { list.append(nameRow(r.name, 'Name this spot', n => { const a = loadSpots(); if (a[i]) { a[i].name = n; writeSpots(a); if (site && spotAt(site.lat, site.lon) === i) spotLabel(n); } renderChips(); })); return; }
+      const w = el('div', 'sp-row'), ed = el('button', 'sp-x', '\u270E\uFE0E'), rm = el('button', 'sp-x', '\u2715'); ed.setAttribute('aria-label', 'Rename ' + r.name); rm.setAttribute('aria-label', 'Remove ' + r.name);
+      ed.onclick = () => { spotNew = null; spotEdit = i; renderChips(true); };
+      rm.onclick = () => { if (!confirm('Remove "' + r.name + '" from your saved spots?')) return; const a = loadSpots(); a.splice(i, 1); writeSpots(a); renderChips(); };
+      w.append(go(STAR(1), r.name, () => chooseSite(r)), ed, rm); list.append(w);
     });
-    list.hidden = !shown.length;
+    const rec = recentSites.filter(r => hit(r.name) && spotAt(r.lat, r.lon) < 0);
+    if (rec.length) list.append(el('div', 'sp-h', 'Recent places'));
+    rec.forEach(r => list.append(go('', r.name, () => chooseSite(r))));
+    list.hidden = !list.children.length;
   };
-  q.onfocus = q.onclick = q.oninput = draw;
-  q.onblur = () => setTimeout(() => { list.hidden = true; }, 150);
+  q.oninput = () => { if (spotNew || spotEdit >= 0) { spotNew = null; spotEdit = -1; } draw(); };
   draw();
+}
+function spotLabel(n) { site = Object.assign({}, site, { name: n }); store('wxSite', site); recentSites = recentSites.map(r => Math.abs(r.lat - site.lat) < 0.001 && Math.abs(r.lon - site.lon) < 0.001 ? Object.assign({}, r, { name: n }) : r); store('wxRecent', recentSites); updateLocLabel(); if (lastDraw) lastDraw(); }
+function spotHere(b) {   // a fresh, exact position, not the one the weather was loaded with
+  const lab = b.querySelector('span'); if (!navigator.geolocation) { lab.textContent = 'This browser can\u2019t give a location'; return; }
+  b.disabled = true; lab.textContent = 'Finding where you are\u2026';
+  navigator.geolocation.getCurrentPosition(p => {
+    const la = p.coords.latitude, lo = p.coords.longitude, k = spotAt(la, lo);
+    if (k >= 0) { recToast('Already saved: ' + loadSpots()[k].name, 3000); renderChips(); return; }
+    spotNew = { lat: la, lon: lo, acc: p.coords.accuracy || 0 }; renderChips(true);
+  }, () => { b.disabled = false; lab.textContent = 'No location. Check that it is allowed, then tap to try again'; }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 
 function chooseSite(s) {
@@ -6365,7 +6411,8 @@ function tnb(s) { return String(s).replace(/\s+([AP]M)\b/i, '\u00A0$1'); }   // 
 function recClean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 function recNoEmoji(s) { return recClean(String(s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')); }
 function recSiteDefault() {
-  return (typeof site !== 'undefined' && site && site.name) ? recClean(site.name) : '';
+  if (typeof site !== 'undefined' && site && site.name) return recClean(site.name);
+  const k = lastCoords ? spotAt(lastCoords.lat, lastCoords.lon) : -1; return k >= 0 ? recClean(loadSpots()[k].name) : '';   // standing at a saved spot: its name
 }
 function recCoords() {
   const c = site ? site : lastCoords;
@@ -7346,6 +7393,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
       ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
+      ['How do I save a spot?', 'Tap <b>Change</b>, then <b>Save this spot</b>. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
       ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
@@ -7366,6 +7414,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const NEWS = [
     ['A cleaner look', 'One card at the top tells you if the weather is within your limits, and why not. Tap any reading for the details.'],
     ['Update time at the top', 'See when the weather was last updated, right under the place name.'],
+    ['Saved spots', 'Keep up to 10 places under Change, with your own names. You can save where you are standing, too.'],
     ['Airspace has its own page', 'The chart, FAA map, TFR and NOTAM links are one tap from the weather.'],
     ['An easier checklist', 'Only the section you are on stays open, and checked items get shorter. Customize and Uncheck all are under the three dots.'],
     ['Simpler Settings', 'Short rows, with a page for each drone\u2019s limits. You can turn Kp off there.'],
