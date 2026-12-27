@@ -1679,7 +1679,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2b</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2c</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1704,7 +1704,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   </div>
 </div>
 
-<button type="button" class="to-top" id="to-top" aria-label="Back to the top" onclick="window.__topToTop()">↑ Top</button>
+<button type="button" class="to-top" id="to-top" aria-label="Back to the top" onclick="window.__topTap()">↑ Top</button>
 
 
 <div class="print-fields" aria-hidden="true">
@@ -2668,7 +2668,15 @@ function condGo(w) {
   // 4.6.0b: the button shows after a little scrolling (60 px; it was 350, then 140)
   // 4.3.0l: how far down the page is, whichever element the browser scrolls (window, <html> or <body>), so the Top button also shows on Safari/Mac
   function scrollPos() { return Math.max(window.pageYOffset || 0, document.documentElement ? document.documentElement.scrollTop : 0, document.body ? document.body.scrollTop : 0); }
-  function topBtn() { try { const b = document.getElementById('to-top'); if (b) b.classList.toggle('show', scrollPos() > 60); } catch (e) {} }
+  function topBtn() { try { const b = document.getElementById('to-top'); if (!b) return; const on = scrollPos() > 60, c = on && listOpen(); b.classList.toggle('show', on); if (c !== topIsClose) { topIsClose = c; b.textContent = c ? '\u2715 Close' : '\u2191 Top'; b.setAttribute('aria-label', c ? 'Close the place list and go back to the top' : 'Back to the top'); } } catch (e) {} }
+  // 4.6.2c: while the open place list fills the screen and its own Close link has scrolled away, the Top button closes the list
+  var topIsClose = false;
+  function listOpen() {
+    const p = document.getElementById('wx-picker'), l = document.querySelector('.wx-loc-btns .wx-loc-btn'); if (!p || p.hidden || !l) return false;
+    const r = p.getBoundingClientRect(), k = l.getBoundingClientRect(); if (!r.height || r.bottom < 140) return false;
+    const h = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2); return !(h && (h === l || l.contains(h)));
+  }
+  window.__topTap = function () { if (topIsClose) { toggleLocPicker(); const l = document.querySelector('.wx-loc-btns .wx-loc-btn'); if (l) l.focus({ preventScroll: true }); } window.__topToTop(); topBtn(); };
   // 4.3.1c: on a tall window the Log the flight button has nothing to jump to, so it steps aside
   var pillH = 46;
   function syncFit() { try {
