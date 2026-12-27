@@ -499,6 +499,12 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.5); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 5vh 12px 24px; -webkit-overflow-scrolling: touch; }
   .rec-box { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); }
   .rec-box h2 { font-size: 17px; margin: 0 0 12px; }
+  /* 4.6.2k: Save flight record: the title row with Close stays in sight while the form scrolls */
+  .rec-overlay.rec-form { padding-top: 0; } .rec-form .rec-box { margin-top: 5vh; padding-top: 0; }
+  .rec-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -18px; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 6px 18px; background: var(--card); border-radius: 16px 16px 0 0; }
+  .rec-top h2 { margin: 0; }
+  .rec-x { font: inherit; font-size: 15px; font-weight: 600; color: var(--link); background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 10px; cursor: pointer; }
+  .rec-box .rec-clear { color: var(--text-muted); min-height: 32px; margin-top: 10px; } .rec-box .rec-clear[hidden] { display: none; }
   .rec-pdfnote { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; margin: 14px 0 -4px; text-align: center; }
   .rec-pdfnote button { font: inherit; color: var(--link); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
   .pdfset { padding: 8px 16px 12px; border-top: 1px solid var(--border); text-align: left; }
@@ -1689,7 +1695,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2j</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2k</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -6898,7 +6904,7 @@ function recDraftGet() {
 }
 function recDraftSave(ov) {
   const v = {}; let any = false;
-  REC_DRAFT_IDS.forEach(k => { const el = ov.querySelector('#rec-' + k); if (el && el.value.trim()) { v[k] = el.value; any = true; } });
+  REC_DRAFT_IDS.forEach(k => { const el = ov.querySelector('#rec-' + k); if (el && el.value.trim() && !(k === 'site' && el.value.trim() === recSiteDefault().trim())) { v[k] = el.value; any = true; } });   // the site filled in for you is not something you typed
   try { if (any) localStorage.setItem(REC_DRAFT_KEY, JSON.stringify({ at: Date.now(), v: v })); else localStorage.removeItem(REC_DRAFT_KEY); } catch (e) {}
 }
 function recDraftClear() { try { localStorage.removeItem(REC_DRAFT_KEY); } catch (e) {} }
@@ -6989,14 +6995,14 @@ async function recCopy(text) {
     const ok = document.execCommand('copy'); ta.remove(); return !!ok;
   } catch (e) { return false; }
 }
-function openRecord(btn) {
+function openRecord(btn, keep) {
   closeRecord();
   recOpener = btn || null;
   const prefs = recPrefs();
-  const ov = document.createElement('div'); ov.className = 'rec-overlay';
+  const ov = document.createElement('div'); ov.className = 'rec-overlay rec-form';
   ov.innerHTML =
     '<div class="rec-box" role="dialog" aria-modal="true" aria-labelledby="rec-title">' +
-    '<h2 id="rec-title">Save flight record</h2>' +
+    '<div class="rec-top"><h2 id="rec-title">Save flight record</h2><button type="button" class="rec-x">Close</button></div>' +
     '<label class="rec-lbl" for="rec-cust">Customer (optional)</label><input type="text" id="rec-cust" autocomplete="off" autocapitalize="words" maxlength="120">' +
     '<label class="rec-lbl" for="rec-site">Site</label><input type="text" id="rec-site" autocomplete="off" maxlength="160" placeholder="Address or place name">' +
     '<label class="rec-lbl" for="rec-notes">Notes (optional)</label><textarea id="rec-notes" rows="3" maxlength="2000"></textarea>' +
@@ -7010,20 +7016,28 @@ function openRecord(btn) {
     '<label class="rec-check" id="rec-gps-row"><input type="checkbox" id="rec-gps"> Include GPS coordinates</label>' +
     '<div class="rec-hint" id="rec-gps-hint"></div>' +
     '<div class="rec-pdfnote" id="rec-pdfnote"></div>' +
-    '<div class="rec-actions rec-actions-2"><button type="button" class="rec-cancel">Cancel</button><button type="button" class="rec-pdf">Save PDF</button><button type="button" class="rec-save">Save text</button></div>' +
+    '<div class="rec-actions rec-actions-2"><button type="button" class="rec-cancel">Close</button><button type="button" class="rec-pdf">Save PDF</button><button type="button" class="rec-save">Save text</button></div>' +
     '<button type="button" class="rec-copy" id="rec-copy">Copy as text instead</button>' +
+    '<button type="button" class="rec-copy rec-clear" id="rec-clear" hidden>Clear the form</button>' +
     '</div>';
   document.body.appendChild(ov);
   const $ = (id) => ov.querySelector(id);
   $('#rec-pdfnote').innerHTML = 'PDF: ' + (pdfLayout() === 'compact' ? 'Compact' : 'Large print') + ' · ' + (pdfPaper() === 'a4' ? 'A4' : 'Letter') + ' <button type="button" id="rec-pdfgo">(change in Settings)</button>';
   $('#rec-pdfgo').onclick = () => {                    // typed text is already kept as a draft; close the dialog and open Settings at the PDF block
-    recOpener = null; closeRecord();
-    setView('set', true); setSection('tg-set'); sxGo('pdf');
+    const keep = { wx: $('#rec-wx').checked, un: $('#rec-un').checked, gps: $('#rec-gps').checked, more: $('#rec-more').open, y: ov.scrollTop };
+    recOpener = null; closeRecord(); window.recPdfOpen(btn, keep);
   };
   $('#rec-site').value = recSiteDefault();
   const draft = recDraftGet();
   if (draft) REC_DRAFT_IDS.forEach(k => { if (typeof draft[k] === 'string') $('#rec-' + k).value = draft[k]; });
-  ov.addEventListener('input', () => recDraftSave(ov));
+  // 4.6.2k: closing always keeps what was typed (12 hours). Clear the form, there only when something is typed, is the one way to throw it away, and it asks.
+  if (keep) setTimeout(() => { ov.scrollTop = keep.y; const f = $('#rec-pdfgo'); if (f) f.focus({ preventScroll: true }); }, 0);   // back from Settings: the ticks and the place in the form are as you left them
+  const clrSync = () => { $('#rec-clear').hidden = !REC_DRAFT_IDS.some(k => { const v = $('#rec-' + k).value.trim(); return v && !(k === 'site' && v === recSiteDefault().trim()); }); };
+  ov.addEventListener('input', () => { recDraftSave(ov); clrSync(); }); clrSync();
+  $('#rec-clear').onclick = () => {
+    if (!confirm('Clear everything typed in this form?')) return;
+    REC_DRAFT_IDS.forEach(k => { $('#rec-' + k).value = k === 'site' ? recSiteDefault() : ''; }); recDraftClear(); clrSync(); ov.scrollTop = 0; $('.rec-x').focus(); srSay('Form cleared');
+  };
   $('#rec-wx').checked = prefs.weather;
   $('#rec-un').checked = prefs.unchecked;
   $('#rec-more').open = prefs.more || !!(draft && (draft.laanc || draft.ft || draft.vo));
@@ -7035,7 +7049,8 @@ function openRecord(btn) {
     ? 'Adds the latitude and longitude the weather is using: your phone\'s location, or the flight site you chose. Accurate to about 35 feet (11 m).'
     : 'Location not available.';
   ov.addEventListener('click', (e) => { if (e.target === ov) closeRecord(); });
-  $('.rec-cancel').onclick = () => { recDraftClear(); closeRecord(); };
+  $('.rec-cancel').onclick = $('.rec-x').onclick = closeRecord;
+  if (keep) { $('#rec-wx').checked = keep.wx; $('#rec-un').checked = keep.un; $('#rec-gps').checked = gpsOk && keep.gps; $('#rec-more').open = keep.more; }
   let curFmt = prefs.fmt;
   const showFmt = () => {                      // the last-used format is the filled button on the right
     const pb = $('.rec-pdf'), tb = $('.rec-save'), pdfFirst = curFmt === 'pdf';
@@ -7077,7 +7092,7 @@ function openRecord(btn) {
     return finishSave(pdf, recPdfName(fnPrefix(), o));
   };
   document.addEventListener('keydown', recKey);
-  setTimeout(() => { const f = $('#rec-cust'); if (f) f.focus(); }, 50);
+  if (!keep) setTimeout(() => { const f = $('#rec-cust'); if (f) f.focus(); }, 50);
 }
 // Printing shrinks the page, and some browsers leave you partway down the checklist afterwards: remember the place and go back to it
 (function () {
@@ -7196,6 +7211,15 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bar.querySelector('button').onclick = () => { setView('wx', true); setTimeout(() => window.scrollTo(0, backY), 30); };
     document.body.appendChild(bar);
     sxGo(kind === 'wind' || kind === 'temp' ? 'drone:' + drData().sel : 'drones', kind === 'kp' || kind === 'ceil' ? kind : '');
+  };
+  // 4.6.2k: "change in Settings" on Save flight record opens the PDF page, with a bar back to the form as it was
+  window.recPdfOpen = function (btn, keep) {
+    const y0 = window.scrollY, prev = (document.body.className.match(/view-(wx|ck)/) || [0, 'ck'])[1];
+    clearBar(); setView('set', true); setSection('tg-set');
+    const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back';
+    bar.innerHTML = '<button type="button">\u2190 Back to flight record<small>PDF</small></button>';
+    bar.querySelector('button').onclick = () => { setView(prev, true); setTimeout(() => { window.scrollTo(0, y0); openRecord(btn, keep); }, 30); };
+    document.body.appendChild(bar); sxGo('pdf');
   };
   // 4.2.2a: "change" after "clears after 12 hours" opens Preferences at Clear saved progress after, with a bar back to the checklist
   document.addEventListener('click', function (e) {
