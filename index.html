@@ -1698,7 +1698,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2p</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2q</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7585,7 +7585,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Fixed', 'Golden hour no longer stops at midnight in the far north, and \u201CSun is down\u201D no longer shows there while the sun is up.']];
   const V = {
     // 4.6.2p: always open, and first: nothing else in Help matters as much if a phone is lost or a browser is cleared
-    help: () => '<h2>Help</h2><details class="in-c in-bak" data-q="bak" open><summary>' + BAK_IMG + '<span>Back up, back up, back up</span></summary><ul><li><b>Back up whenever you change something</b> you would hate to lose: a checklist, your drones and limits, saved spots or Shot Cards.</li>' +
+    help: () => '<h2>Help</h2><details class="in-c in-bak" data-q="bak" open><summary>' + BAK_IMG + '<span>Back up your setup</span></summary><p>Everything you set up lives only on this device. If it is lost, or the browser is cleared, a backup is the only way to get it back.</p><ul><li><b>Back up whenever you change something</b> you would hate to lose: a checklist, your drones and limits, saved spots or Shot Cards.</li>' +
       '<li><b>Each browser and each Home Screen icon keeps its own copy.</b> They do not share with each other or with your other devices.</li><li><b>To match your devices,</b> save a file on one, send it to the other and restore it there. Restoring replaces the settings, tabs and lists there, and adds or updates Shot Cards.</li>' +
       '<li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul><button type="button" class="in-go" data-to="bak" data-mark="">Open Back up &amp; restore \u203A</button></details>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
       '<div class="in-c in-l">' + ext(GUIDE_URL + '/blob/main/HOW-TO.md', 'Full guide on GitHub') + '</div>',
