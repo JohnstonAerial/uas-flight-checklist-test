@@ -1689,7 +1689,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2i</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2j</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -8218,6 +8218,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   setInterval(tick, 500);
 })();
 
+// 4.6.2j: the airspace authorization box asks first too, like the notes: its reference number is hard to get back.
 // 4.6.2g: every one-line text box, and the notes boxes, get an x at the right end while there is something in them. It is drawn in the box itself, so no layout changes. Search and paste boxes have their own button.
 (function () {
   var SEL = 'input[type=text], #rec-notes, .shot-ed-box > label.f textarea', Z = 40;
@@ -8227,7 +8228,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   mark(); new MutationObserver(function () { mark(); }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('click', function (e) {
     var i = onX(e); if (!i) return; e.preventDefault(); e.stopPropagation();
-    if (i.tagName === 'TEXTAREA' && i.value.trim().length > 12 && !confirm('Clear this text?')) return;
+    if ((i.tagName === 'TEXTAREA' || i.id === 'rec-laanc') && i.value.trim().length > 12 && !confirm('Clear this text?')) return;
     i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); if (i.isConnected) i.dispatchEvent(new Event('change', { bubbles: true })); if (i.isConnected) i.focus();
   }, true);
   document.addEventListener('mousemove', function (e) { var i = e.target; if (i && i.classList && i.classList.contains('xt')) i.style.cursor = onX(e) ? 'pointer' : ''; }, { passive: true });
