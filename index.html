@@ -1315,6 +1315,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-strip .hs-seg button { padding: 5px 10px; }
   .wx-strip .hs-title .hs-chip { padding: 4px 18px 4px 9px; }
   .wx-strip .hs-h { font-size: 11.5px; }
+  /* 4.6.2h: the place picker */
+  .hs-title .hs-loc .hs-chip { margin: 0; max-width: 100%; box-sizing: border-box; text-align: left; }
+  .hs-title .hs-loc .hs-lab { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wx-body.fc-swap * { visibility: hidden; } #wx-body.fc-swap .wx-item, #wx-body.fc-swap .wx-strip, #wx-body.fc-swap .hs-title, #wx-body.fc-swap .hs-title *, #wx-body.fc-swap .hs-cap { visibility: visible; } #wx-body.fc-swap .hs-title select { pointer-events: none; }
   .wx-strip .hs-c { font-size: 14px; border-radius: 9px; }
   .wx-strip .hs-c small { font-size: 11px; }
   .wx-strip .hs-key, .wx-strip .hs-cap { font-size: 12px; }
@@ -1685,7 +1689,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2g</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2h</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -4539,6 +4543,30 @@ let stripDay = null;   // the day tapped in the 10-day view (not remembered)
 let stripHour = null;   // 4.4.12a: the hour tapped in the 24-hour view, by its forecast time (not remembered)
 function stripViewSet(v) { stripView = v; store('wxStripView', v); if (lastDraw) lastDraw(); }
 function stripSpanSet(s) { stripSpan = s === '10d' ? '10d' : '12h'; stripDay = null; stripHour = null; store('wxStripSpan', stripSpan); if (lastDraw) lastDraw(); }
+// 4.6.2h: the place name on the Forecast card is a picker of your saved spots, so two places can be compared without going back up. It changes the place for the whole page.
+function fcPlaceHtml() {
+  const cl = t => String(t).replace(/[<>&"]/g, ''), now = cl(site ? site.name : 'My location'), all = loadSpots(); if (!all.length) return '<span class="hs-loc">' + now + '</span>';
+  const at = site ? spotAt(site.lat, site.lon) : -1, op = (v, t, on) => '<option value="' + v + '"' + (on ? ' selected' : '') + '>' + cl(t) + '</option>';
+  return '<span class="hs-loc"><span class="ws-chip hs-chip"><span class="hs-lab">' + now + '</span><select class="hs-sel" id="fc-place" aria-label="Place for the forecast and the whole page" onchange="fcPlace(this.value)">' + (site && at < 0 ? op('cur', site.name, true) : '') + op('me', 'My location', !site) + spotOrder(all.map((x, i) => [x, i])).map(x => op(x[1], x[0].name, x[1] === at)).join('') + '</select></span></span>';
+}
+let fcStay = null;   // where the Forecast card was on the screen, while the new place loads
+function fcPlace(v) {
+  if (v === 'cur') return; const s = v === 'me' ? null : loadSpots()[+v]; if (v !== 'me' && !s) return;
+  const b = document.getElementById('wx-body'), st = b.querySelector('.wx-strip'), row = st.querySelector('.hs-row');
+  fcStay = { top: st.getBoundingClientRect().top, left: row ? row.scrollLeft : 0, end: Date.now() + 30000, drawn: false };
+  b.style.minHeight = b.offsetHeight + 'px'; b.classList.add('fc-swap');   // the old place's readings are hidden, never shown under the new name
+  st.querySelector('.hs-loc .hs-lab').textContent = s ? s.name : 'My location'; const c = st.querySelector('.hs-cap'); if (c) c.textContent = 'Loading\u2026'; srSay('Loading ' + (s ? s.name : 'My location'));
+  chooseSite(s);
+}
+function fcHold() {
+  if (!fcStay) return; if (Date.now() > fcStay.end) { fcStay = null; return; }
+  const st = document.querySelector('#wx-body:not(.fc-swap) .wx-strip'); if (!st) return;
+  if (!fcStay.drawn) { fcStay.drawn = true; fcStay.end = Date.now() + 4000; const r = st.querySelector('.hs-row'), f = document.getElementById('fc-place'); if (r) r.scrollLeft = fcStay.left; if (f) f.focus({ preventScroll: true }); }   // then 4 more seconds, since alerts can arrive late above it
+  if (fcStay.moved) { fcStay = null; return; }
+  const d = st.getBoundingClientRect().top - fcStay.top; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+}
+new MutationObserver(() => { const b = document.getElementById('wx-body'); if (b.classList.contains('fc-swap')) { b.classList.remove('fc-swap'); } if (b.querySelector('.wx-strip')) b.style.minHeight = ''; else if (fcStay && !b.querySelector('.wx-loading')) { b.style.minHeight = ''; fcStay = null; b.scrollIntoView({ block: 'center' }); } fcHold(); }).observe(document.getElementById('wx-body'), { childList: true });
+setInterval(fcHold, 150); ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { if (fcStay) fcStay.moved = true; }, { passive: true }));
 function stripHourPick(t) {
   const row = document.querySelector('.hs-row'), left = row ? row.scrollLeft : 0;
   stripHour = stripHour === t ? null : t;
@@ -4823,7 +4851,7 @@ function hourStripHtml(om, hIdx) {
   }
   const seg = '<span class="hs-seg" role="group" aria-label="Forecast range"><button type="button" class="' + (dayMode ? '' : 'on') + '" aria-pressed="' + (!dayMode) + '" onclick="stripSpanSet(\'12h\')">24 hours</button><button type="button" class="' + (dayMode ? 'on' : '') + '" aria-pressed="' + dayMode + '" onclick="stripSpanSet(\'10d\')">10 days</button></span>';
   const opts = views.map(v => '<option value="' + v[0] + '"' + (v[0] === view ? ' selected' : '') + '>' + vIcon[v[0]] + ' ' + v[1] + '</option>').join('');
-  return '<div class="wx-strip"><div class="hs-title">Forecast <span class="ws-chip hs-chip"><span class="hs-lab">' + (view === 'wind' ? WIND_IMG : view === 'alt' ? ALOFT_IMG : ({ temp: TEMP_IMG, vis: VIS_IMG, cloud: CEIL_IMG, rain: RAIN_IMG })[view] || vIcon[view]) + '\u00A0' + name + '</span><select class="hs-sel" aria-label="Hourly forecast view" onchange="stripViewSet(this.value)">' + opts + '</select></span> ' + (unitLab ? '<span class="hs-unit">in ' + (view === 'wind' || view === 'alt' ? windChipHtml() : unitLab) + '</span> ' : '') + seg + '<span class="hs-loc">' + String(site ? site.name : 'My location').replace(/[<>&"]/g, '') + '</span></div><div class="hs-cap">' + capTxt + '</div><div class="hs-row" role="group" aria-label="Hour by hour ' + name + ' forecast, scrolls sideways" tabindex="0">' + cells + '</div><div class="hs-key">' + keyTxt + '</div></div>';
+  return '<div class="wx-strip"><div class="hs-title">Forecast <span class="ws-chip hs-chip"><span class="hs-lab">' + (view === 'wind' ? WIND_IMG : view === 'alt' ? ALOFT_IMG : ({ temp: TEMP_IMG, vis: VIS_IMG, cloud: CEIL_IMG, rain: RAIN_IMG })[view] || vIcon[view]) + '\u00A0' + name + '</span><select class="hs-sel" aria-label="Hourly forecast view" onchange="stripViewSet(this.value)">' + opts + '</select></span> ' + (unitLab ? '<span class="hs-unit">in ' + (view === 'wind' || view === 'alt' ? windChipHtml() : unitLab) + '</span> ' : '') + seg + fcPlaceHtml() + '</div><div class="hs-cap">' + capTxt + '</div><div class="hs-row" role="group" aria-label="Hour by hour ' + name + ' forecast, scrolls sideways" tabindex="0">' + cells + '</div><div class="hs-key">' + keyTxt + '</div></div>';
 }
 // 4.6.0a: Conditions as one short list. Tap a reading for its details; a reading in amber or red opens by itself, so a warning is never behind a tap.
 // What you opened or closed by hand is kept until that reading changes colour or the app is reopened.
@@ -5538,7 +5566,7 @@ function spotAt(lat, lon) { return loadSpots().findIndex(x => Math.abs(x.lat - l
 const spotKey = x => x.lat.toFixed(4) + ',' + x.lon.toFixed(4);
 function spotUsed(x) { const k = spotKey(x), a = recall(SPOT_USE, []); store(SPOT_USE, [k].concat((Array.isArray(a) ? a : []).filter(y => y !== k)).slice(0, SPOTS_MAX)); }
 function spotOrder(list) { const a = recall(SPOT_USE, []), r = x => { const i = Array.isArray(a) ? a.indexOf(spotKey(x[0])) : -1; return i < 0 ? 999 : i; }; return list.sort((x, y) => r(x) - r(y) || y[1] - x[1]); }
-function writeSpots(a) { store(SPOTS_KEY, a.slice(0, SPOTS_MAX)); }
+function writeSpots(a) { store(SPOTS_KEY, a.slice(0, SPOTS_MAX)); if (lastDraw) try { lastDraw(); } catch (e) {} }
 function addSpot(name, lat, lon, cc) { const a = loadSpots(), n = spotName(name); if (!n || a.length >= SPOTS_MAX) return false; const o = { name: n, lat: lat, lon: lon }; if (cc) o.cc = cc; a.push(o); writeSpots(a); spotUsed(o); return true; }
 let spotAll = false, spotEdit = -1, spotNew = null;   // the spot being renamed; the unnamed place waiting for a name
 function renderChips(keep) {
@@ -5875,6 +5903,7 @@ async function loadWeather() {
   const key = site ? site.lat + ',' + site.lon : 'gps';
   // Keep showing the last good reading (dimmed) while refreshing the same place; otherwise show Loading
   if (goodDraw && goodKey === key && lastWeatherAt) body.style.opacity = '0.55';
+  else if (body.classList.contains('fc-swap')) body.style.opacity = '';   // 4.6.2h: the Forecast card says Loading itself
   else { body.style.opacity = ''; body.innerHTML = '<div class="wx-status wx-loading">Loading...</div>'; }
   updateLocLabel();
 
