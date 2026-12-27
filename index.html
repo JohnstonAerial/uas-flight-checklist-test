@@ -1115,7 +1115,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .tab-lbl { display: inline; }
     .tab.active { display: block; padding: 6px 0 0; font-size: 13pt; text-align: left; color: #000 !important; border: 0; }
     .progress-bar-wrap, #wx-panel, #region-card, .settings, .cust-row, .edit-note, .progress-card, .complete-banner, .flag-hint, .saved-note, .coffee-note, .foot-links,
-    .newbar, .edit-bar, .toast, .item-menu, .item-link, .rec-overlay, .rec-btn, .pc-btns, .pc-mini, .add-row, .item-x, .item-ed, .cust-acts, .cust-copy, .cust-edit, .item-grip, .sec-meta, .sec-arrow, .xfer { display: none !important; }
+    .lim-back, .newbar, .edit-bar, .toast, .item-menu, .item-link, .rec-overlay, .rec-btn, .pc-btns, .pc-mini, .add-row, .item-x, .item-ed, .cust-acts, .cust-copy, .cust-edit, .item-grip, .sec-meta, .sec-arrow, .xfer { display: none !important; }
     .content { max-width: none; padding: 0; margin: 0; }
     .panel { padding: 0; }
     .print-fields { display: block; margin: 0 0 4px; }
@@ -1563,7 +1563,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .body-bak .xfer-btns { padding: 2px 15px 14px; } .body-bak .xfer-btns .cust-btn { min-height: 46px; border-radius: 14px; font-weight: 600; }
     .body-bak .shot-count { padding: 0 15px 10px; }
   }
-  @media screen { body.view-set.has-back .content { padding-top: 68px; } .lim-back button { max-width: 576px; border-radius: 14px; font-family: inherit; } .lim-back small { display: none; } }
+  @media screen { body.has-back .content { padding-top: 68px; } body.view-wx.has-back #wx-panel { margin-top: 62px; } body.view-wx.has-back .content { padding-top: 0; } .lim-back button { max-width: 576px; border-radius: 14px; font-family: inherit; } .lim-back small { display: none; } }
   /* 4.6.0j: Settings as short rows with pages of their own */
   @media screen {
     .panel:not(.editing) .body-set > :not(.sx) { display: none !important; }
@@ -1614,7 +1614,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .sx .sx-i::placeholder { color: var(--text-light); } .sx-r:has(.sx-i) .n { flex: 0 0 auto; }
     .sx button:focus-visible, .sx-r:focus-within:has(select:focus-visible), .sx input:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
     .sx .fn-ex { margin-bottom: 4px; }
-    body.view-set.has-back .newbar { display: none; }
+    body.has-back .newbar { display: none; }
   }
   @media screen and (max-width: 300px) { .sx-r { flex-wrap: wrap; } .sx .st { margin-left: auto; } }
   /* 4.6.0k: three dots in the header, update time under the place, Help / What's new / About as pages */
@@ -1696,7 +1696,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2n</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2o</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7549,21 +7549,21 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.'],
-      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.', 'Open Change or save', 'spot'],
+      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.', 'Open Change or save', 'spot'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
       ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
-      ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.']]],
+      ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.', 'Open Airspace', 'air']]],
     ['Checklist and records', [
-      ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.'],
-      ['Can I copy a list to another tab, or hide a tab?', 'Yes, both are in <b>Customize</b>. To copy, open the tab you want to replace and tap <b>Clone another tab onto this one</b>. It asks before it replaces anything. To hide a tab you do not use, tap <b>Hide this tab</b>. Its list is kept, and you can bring it back from <b>Customize</b> on any other tab.'],
+      ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.', 'Open Customize', 'cust'],
+      ['Can I copy a list to another tab, or hide a tab?', 'Yes, both are in <b>Customize</b>. To copy, open the tab you want to replace and tap <b>Clone another tab onto this one</b>. It asks before it replaces anything. To hide a tab you do not use, tap <b>Hide this tab</b>. Its list is kept, and you can bring it back from <b>Customize</b> on any other tab.', 'Open Customize', 'cust'],
       ['How do I flag an item or skip it?', 'Press and hold the item. Choose <b>Needs attention</b> to mark it amber, or <b>N/A</b> to leave it out of this flight.'],
       ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
-      ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.'],
-      ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.'],
-      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.'],
-      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.']]],
+      ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.', 'Open Save flight record', 'record'],
+      ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.', 'Open Customize at the battery', 'cust', 'batt'],
+      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.', 'Open Shot Cards', 'shots'],
+      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
@@ -7595,12 +7595,31 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     pg.querySelector('.in-b').onclick = () => { close(); window.scrollTo(0, y0); };
   }
   window.infoOpen = function (k) { if (!at) y0 = window.scrollY; show(k); window.scrollTo(0, 0); };
+  // 4.6.2o: Help links to places outside Settings. Each one opens the place and returns what Back to Help has to put back.
+  const shotsOn = () => document.body.classList.contains('shots-on'), PLACES = {
+    spot() { const air = document.body.classList.contains('cond-air'), pk = document.getElementById('wx-picker'), was = !pk.hidden; setView('wx', true); condGo('wx'); if (!was) toggleLocPicker(); window.scrollTo(0, 0); return () => { if (!was && !pk.hidden) toggleLocPicker(); if (air) condGo('air'); }; },
+    air() { const air = document.body.classList.contains('cond-air'); setView('wx', true); condGo('air'); return () => { if (!air) condGo('wx'); }; },
+    cust(mark) {
+      const sh = shotsOn(), pn = document.querySelector('.panel.active'), was = pn.classList.contains('editing'); setView('ck', true); if (was) shotClose(); else toggleEdit(pn.querySelector('.cust-toggle'));
+      if (mark === 'batt') setTimeout(() => {   // the battery line, with its section open
+        const it = [...pn.querySelectorAll('.item')].find(i => /^\s*Battery installed/.test((i.querySelector('.item-text') || i).textContent)); if (!it || !pn.classList.contains('editing') || at) return;
+        const sec = it.closest('.section'); if (sec && !it.offsetHeight) { const h = sec.querySelector('.section-header'); if (h) h.click(); }
+        setTimeout(() => { if (at || !it.offsetHeight) return; window.scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + window.scrollY - 190), behavior: 'instant' }); it.classList.remove('lim-flash-row'); void it.offsetWidth; it.classList.add('lim-flash-row'); }, 120);
+      }, 450);
+      return () => { const e = document.querySelector('.panel.editing'); if (e && !was) toggleEdit(e.querySelector('.cust-toggle')); if (sh) document.body.classList.add('shots-on'); };
+    },
+    shots() { const sh = shotsOn(); setView('ck', true); window.shotShow(); return () => { if (!sh) shotClose(); }; },
+    tagr() { const sh = shotsOn(); setView('ck', true); window.shotShow(true); return () => { window.shotTagEnd(); if (!sh) shotClose(); }; }
+  };
   pg.addEventListener('click', e => {
     const b = e.target.closest('.in-go'); if (!b) return;
-    const q = b.closest('details').dataset.q, y = window.scrollY, view = (document.body.className.match(/view-(wx|ck|set)/) || [0, 'wx'])[1], keep = y0, old = document.getElementById('lim-back'); if (old) old.remove();
-    setView('set', true); if (b.dataset.to === 'bak') { setSection('tg-bak'); window.scrollTo(0, 0); } else { setSection('tg-set'); sxGo(b.dataset.to, b.dataset.mark); }
+    const q = b.closest('details').dataset.q, y = window.scrollY, view = (document.body.className.match(/view-(wx|ck|set)/) || [0, 'wx'])[1], keep = y0, old = document.getElementById('lim-back'), to = b.dataset.to;
+    if (to === 'record') { openRecord(b); return; }   // opens on top of Help, so its Close comes back here
+    if (old) old.remove();
+    const undo = PLACES[to] ? PLACES[to](b.dataset.mark) : null;
+    if (undo) ; else if (setView('set', true), to === 'bak') { setSection('tg-bak'); window.scrollTo(0, 0); } else { setSection('tg-set'); sxGo(b.dataset.to, b.dataset.mark); }
     const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back'; bar.innerHTML = '<button type="button">\u2190 Back to Help</button>';
-    bar.querySelector('button').onclick = () => { bar.remove(); setView(view, true); y0 = keep; show('help'); const d = pg.querySelector('[data-q="' + q + '"]'); if (d) d.open = true; window.scrollTo(0, y); };
+    bar.querySelector('button').onclick = () => { bar.remove(); if (undo) undo(); setView(view, true); y0 = keep; show('help'); const d = pg.querySelector('[data-q="' + q + '"]'); if (d) d.open = true; window.scrollTo(0, y); };
     document.body.appendChild(bar);
   });
   const _sv = setView; setView = function () { close(); return _sv.apply(this, arguments); };
@@ -8126,6 +8145,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     document.body.classList.add('shots-on'); render(); window.scrollTo(0, 0);
   };
   window.shotClose = function () { document.body.classList.remove('shots-on'); };
+  // 4.6.2o: opened from Help. A card being edited is left as it is.
+  window.shotShow = function (tag) { if (st.edit) { document.body.classList.add('shots-on'); return; } window.shotOpen(); if (tag && !st.tagr && cards.length > 1) openTagger(); };
+  window.shotTagEnd = function () { if (st.tagr && !st.tagr.tag && !Object.keys(st.tagr.sel).some(function (k) { return st.tagr.sel[k]; })) { st.tagr = null; if (!st.edit) render(); } };
   // Used by Restore: add or update cards by id, never remove any
   window.shotMerge = function (arr) {
     if (!Array.isArray(arr)) return 0; var n = 0;
