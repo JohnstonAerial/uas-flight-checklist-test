@@ -935,10 +935,17 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-loc-btn[hidden] { display: none !important; }
   .wx-loc-btn { flex-shrink: 0; text-decoration: none; font-size: 12px; color: var(--link); cursor: pointer; background: none; border: 1px solid var(--border); border-radius: 14px; font-family: inherit; padding: 3px 10px; }
   .wx-picker { background: var(--section-bg); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  /* 4.6.2a: an x inside a search box, only while something is typed */
+  .cx{ position:relative; display:flex; flex:1 1 auto; min-width:0; }
+  .cx input{ flex:1 1 auto; width:100%; min-width:0; padding-right:44px !important; -webkit-appearance:none; appearance:none; }
+  .cx input::-webkit-search-cancel-button, .cx input::-webkit-search-decoration{ -webkit-appearance:none; appearance:none; display:none; }
+  .cx .cx-b{ position:absolute; right:0; top:0; bottom:0; width:44px; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .cx .cx-b svg{ width:20px; height:20px; padding:3px; box-sizing:border-box; border-radius:50%; background:var(--border); }
+  .cx input:placeholder-shown + .cx-b{ display:none; }
   .wx-search { display: flex; gap: 6px; }
   .wx-q-hint { font-size: 12px; color: var(--text-muted); margin: 6px 2px 0; }
   .wx-search input { flex: 1; min-width: 0; font-size: 16px; font-family: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
-  .wx-search button { font-size: 13px; font-family: inherit; padding: 0 12px; border: none; border-radius: 8px; background: var(--blue); color: #fff; cursor: pointer; }
+  .wx-search > button { font-size: 13px; font-family: inherit; padding: 0 12px; border: none; border-radius: 8px; background: var(--blue); color: #fff; cursor: pointer; }
   .wx-result { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 14px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; cursor: pointer; }
   .wx-result small { display: block; color: var(--text-muted); font-size: 11px; margin-top: 1px; }
   .wx-note { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
@@ -1670,7 +1677,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.1f</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2a</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1716,7 +1723,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="wx-upd" id="wx-upd" hidden></div>
   <div class="wx-picker" id="wx-picker" hidden>
     <form class="wx-search" onsubmit="searchSite(event)">
-      <input id="wx-q" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+      <span class="cx"><input id="wx-q" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search"><button type="button" class="cx-b" aria-label="Clear the search" onclick="clearSiteSearch()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
       <button type="submit">Search</button>
     </form>
     <div class="wx-q-hint" id="wx-q-hint">Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too), or paste a full Google or Apple Maps link</div>
@@ -5654,6 +5661,9 @@ function parseCoords(q) {
   return parseCoordsText(q);
 }
 
+function clearSiteSearch() {   // 4.6.2a. A fresh results box, so a search still on its way cannot fill the list again
+  const q = document.getElementById('wx-q'), o = document.getElementById('wx-results'); o.replaceWith(o.cloneNode(false)); q.value = ''; q.dispatchEvent(new Event('input')); q.focus();
+}
 async function searchSite(e) {
   e.preventDefault();
   const q = document.getElementById('wx-q').value.trim().replace(/^(\d{5})[\s\-\u2010-\u2015]?\d{4}$/, '$1');   // 4.5.7: ZIP+4 searches as the 5-digit ZIP
@@ -5853,8 +5863,8 @@ async function loadWeather() {
   if (site) { renderWeather(site.lat, site.lon); return; }
 
   if (!navigator.geolocation) {
-    body.innerHTML = '<div class="wx-status wx-alert">Location not available on this device. Tap Change to pick a flight site.</div>';
-    srSay('Location not available on this device. Tap Change to pick a flight site.');
+    body.innerHTML = '<div class="wx-status wx-alert">Location not available on this device. Tap Change or save to pick a flight site.</div>';
+    srSay('Location not available on this device. Tap Change or save to pick a flight site.');
     return;
   }
 
@@ -7904,7 +7914,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       wrap.appendChild(em); return;
     }
     var s = el('input', 'shot-search'); s.type = 'search'; s.placeholder = 'Search cards or settings'; s.value = st.q; s.setAttribute('aria-label', 'Search shot cards');
-    wrap.appendChild(s);
+    var cx = el('span', 'cx'), cb = el('button', 'cx-b'); cb.type = 'button'; cb.setAttribute('aria-label', 'Clear the search'); cb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    cb.onclick = function () { s.value = ''; s.oninput(); s.focus(); }; cx.appendChild(s); cx.appendChild(cb); wrap.appendChild(cx);
     var tg = el('div', 'shot-tags'), box = el('div', 'shot-box'); wrap.appendChild(tg); wrap.appendChild(box);
     var all = allTags(), rank = tagRank;
     function row(x) {
