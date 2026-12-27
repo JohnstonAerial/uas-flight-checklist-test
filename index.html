@@ -392,6 +392,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .add-row button { font-family: inherit; font-size: 13px; color: #fff; background: var(--blue-mid); border: none; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
   .cust-row { max-width: 600px; margin: 0 auto 10px; padding: 0 16px; text-align: center; font-size: 11px; color: var(--text-light); }
   .cust-btn { font-family: inherit; font-size: 12px; color: var(--link); background: none; border: 1px solid var(--border); border-radius: 14px; padding: 4px 12px; cursor: pointer; }
+  .cust-row .cust-actions { justify-content: flex-start !important; text-align: left; }   /* 4.6.2m: Done lives in the bar at the bottom only */
   .cust-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }
   .panel.editing .cust-toggle, .panel.editing .sec-all { display: none; }
   .cust-actions { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
@@ -1695,7 +1696,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2l</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2m</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -3602,7 +3603,7 @@ document.querySelectorAll('.panel').forEach(panelEl => {
     '<div class="tab-note">Renaming changes the tab\'s name and icon only.</div>' +
     '<div class="tab-clone"><button type="button" class="cust-btn" onclick="cloneOpen(this)">Clone another tab onto this one\u2026</button><div class="clone-box" hidden></div></div>' +
     '<div class="tab-hidden-list"></div>' +
-    '<div class="cust-actions"><button type="button" class="cust-btn primary" onclick="toggleEdit(this)">✓ Done</button><button type="button" class="cust-btn" onclick="restoreDefaults(this)">Restore original list</button></div></div>';
+    '<div class="cust-actions"><button type="button" class="cust-btn" onclick="restoreDefaults(this)">Restore original list</button></div></div>';
   panelEl.querySelector('.keep-row').after(row);
   refreshCust(panelEl);
 });
