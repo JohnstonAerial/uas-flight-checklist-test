@@ -1482,6 +1482,11 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .sec-count.done, .sec-count.attn { font-weight: 600; }
     .sec-arrow { width: 8px; height: 8px; margin: 4px 3px 0 0; font-size: 0; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(225deg); }
     .section.collapsed .sec-arrow { transform: rotate(45deg); margin-top: -4px; }
+    /* 4.6.3c: while customizing, sections fold on their own (ed-fold). All open when you start, and the folds you use on the checklist itself are not touched. */
+    .panel.editing .section .sec-arrow { transform: rotate(225deg); margin-top: 4px; }
+    .panel.editing .section.ed-fold .sec-arrow { transform: rotate(45deg); margin-top: -4px; }
+    .panel.editing .section.ed-fold .section-header { border-radius: 16px; }
+    .panel.editing .section.ed-fold .section-card, .panel.editing .section.ed-fold .add-row { display: none; }
     .panel .item { padding-left: 15px; padding-right: 15px; border-bottom-width: 1px; }
     .item.checked, .item.na { background: var(--card); }
     .check-circle { border-color: var(--text-light); }
@@ -1703,7 +1708,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.3b</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.3c</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -2732,7 +2737,7 @@ function showPanel(panel, tab) {
     const pst = prevP.querySelector('.settings'), nst = nextP.querySelector('.settings');
     const wasEditing = prevP.classList.contains('editing'), wasOpen = !!(pst && pst.classList.contains('open'));
     prevP.classList.remove('editing'); if (pst) pst.classList.remove('open');
-    if (wasEditing) nextP.classList.add('editing');
+    if (wasEditing) { nextP.classList.add('editing'); edSync(prevP); edSync(nextP); }
     if (nst && wasOpen) nst.classList.add('open');
     if (wasEditing || wasOpen) { const t = nextP.querySelector('.tg-set'); if (t) t.setAttribute('aria-expanded', 'true'); if (typeof refreshCust === 'function') refreshCust(nextP); }
   }
@@ -3506,7 +3511,8 @@ function toggleEdit(btn) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (document.body.classList.contains('view-set')) setView('set', true);   // Done pressed on the Settings view: reopen Preferences instead of leaving it blank
   }
-  refreshCust(panelEl);
+  if (on) panelEl.querySelectorAll('.ed-fold').forEach(s => s.classList.remove('ed-fold'));   // all open to start with
+  refreshCust(panelEl); edSync(panelEl);
 }
 const TAB_SVGS = { 'svg:drone-top': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><circle cx="25" cy="7" r="4.5"/><circle cx="7" cy="25" r="4.5"/><circle cx="25" cy="25" r="4.5"/><path d="M10.2 10.2L13 13M21.8 10.2L19 13M10.2 21.8L13 19M21.8 21.8L19 19"/><rect x="12" y="12" width="8" height="8" rx="2" fill="currentColor"/></svg>', 'svg:drone-side': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M19 8h10M8 8v5M24 8v5M8 13l3 1M24 13l-3 1M10 18l-3 7M22 18l3 7M5 25h5M22 25h5"/><rect x="11" y="12" width="10" height="6" rx="2" fill="currentColor"/><circle cx="16" cy="21.5" r="2.5" fill="currentColor"/></svg>', 'svg:drone-mavic': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14L4.5 9.5M21 14l6.5-4.5M1.5 8h6M24.5 8h6"/><rect x="9.5" y="12.5" width="13" height="7" rx="3" fill="currentColor"/><circle cx="16" cy="24" r="3" fill="currentColor"/><path d="M13 19.5v1M19 19.5v1"/></svg>', 'svg:drone-fpv': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L23.5 23.5M23.5 8.5L8.5 23.5"/><circle cx="7" cy="7" r="4.5"/><circle cx="25" cy="7" r="4.5"/><circle cx="7" cy="25" r="4.5"/><circle cx="25" cy="25" r="4.5"/><rect x="12.5" y="11" width="7" height="10" rx="2" fill="currentColor"/><path d="M14 8.5h4"/></svg>', 'svg:drone-whoop': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="8" cy="24" r="6"/><circle cx="24" cy="24" r="6"/><path d="M12.5 12.5L14.5 14.5M19.5 12.5L17.5 14.5M12.5 19.5L14.5 17.5M19.5 19.5L17.5 17.5"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="currentColor"/></svg>', 'svg:drone-wing': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5c1.6 0 2.2 2 2.2 4.5v15.5l-2.2 2.5-2.2-2.5V8c0-2.5.6-4.5 2.2-4.5z" fill="currentColor"/><path d="M18 12.5l11.5 5.5v2.5L18 17M14 12.5L2.5 18v2.5L14 17M13.5 26.5H9.5v1.8l6.5-1.3 6.5 1.3v-1.8h-4"/></svg>', 'svg:drone-hex': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="3.6" fill="currentColor"/><path d="M16 16L27 16M16 16L21.5 25.5M16 16L10.5 25.5M16 16L5 16M16 16L10.5 6.5M16 16L21.5 6.5"/><circle cx="27" cy="16" r="3"/><circle cx="21.5" cy="25.5" r="3"/><circle cx="10.5" cy="25.5" r="3"/><circle cx="5" cy="16" r="3"/><circle cx="10.5" cy="6.5" r="3"/><circle cx="21.5" cy="6.5" r="3"/></svg>', 'svg:drone-inspire': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h-6.5M29.5 4H23M6 4v9M26 4v9M6 13l5 2M26 13l-5 2"/><rect x="10" y="12" width="12" height="7" rx="2.5" fill="currentColor"/><circle cx="16" cy="23.5" r="3.3" fill="currentColor"/><path d="M9 28l-2 2M23 28l2 2M7 30h4M21 30h4"/></svg>' };
 const TAB_COLORS = [['#2563EB', 'Blue'], ['#0F9D75', 'Green'], ['#E8590C', 'Orange'], ['#DC2626', 'Red'], ['#9333EA', 'Purple'], ['#0891B2', 'Teal'], ['#DB2777', 'Pink'], ['#6B7280', 'Gray']];
@@ -3658,9 +3664,11 @@ function setCollapsed(sec, on, save) {
   if (!on && i >= 0) list.splice(i, 1);
   if (save) collapseSave();
 }
+function edFold(sec, on) { sec.classList.toggle('ed-fold', on); sec.querySelector('.section-header').setAttribute('aria-expanded', String(!on)); }   // 4.6.3c: only while customizing
+function edSync(panelEl) { const ed = panelEl.classList.contains('editing'); panelEl.querySelectorAll('.section').forEach(s => s.querySelector('.section-header').setAttribute('aria-expanded', String(!s.classList.contains(ed ? 'ed-fold' : 'collapsed')))); }
 function toggleSection(head) {
   const sec = head.closest('.section');
-  if (sec.closest('.panel.editing')) return;          // everything stays open while customizing
+  if (sec.closest('.panel.editing')) { edFold(sec, !sec.classList.contains('ed-fold')); return; }
   const willFold = !sec.classList.contains('collapsed');
   sec.classList.remove('auto-folded');
   setCollapsed(sec, willFold, true);
@@ -3721,6 +3729,7 @@ function foldFinishedOnLoad() { document.querySelectorAll('.panel').forEach(star
 
 function setAllSections(btn, fold) {          // Expand (fold = false) or Collapse (fold = true) every section on this tab
   const panelEl = btn.closest('.panel');
+  if (panelEl.classList.contains('editing')) { panelEl.querySelectorAll('.section').forEach(s => edFold(s, fold)); return; }
   panelEl.querySelectorAll('.section').forEach(s => setCollapsed(s, fold, false));
   collapseSave(); syncAllButton(panelEl);
   try { if (fold) localStorage.removeItem(OPEN_KEY); else localStorage.setItem(OPEN_KEY, '1'); } catch (e) {}
@@ -7558,7 +7567,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['Can I open or close everything at once?', 'Yes, for the readings, the checklist sections and an open Shot Card. When you have scrolled down and something is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.'],
+      ['Can I open or close everything at once?', 'Yes, for the readings, the checklist sections (also while you customize them) and an open Shot Card. When you have scrolled down and something is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.'],
       ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.', 'Open Change or save', 'spot'],
       ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.', 'Open Change or save', 'spot'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
@@ -7621,7 +7630,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     cust(mark) {
       const sh = shotsOn(), pn = document.querySelector('.panel.active'), was = pn.classList.contains('editing'); setView('ck', true); if (was) shotClose(); else toggleEdit(pn.querySelector('.cust-toggle'));
       if (mark === 'batt') setTimeout(() => {   // the battery line, with its section open
-        const it = [...pn.querySelectorAll('.item')].find(i => /^\s*Battery installed/.test((i.querySelector('.item-text') || i).textContent)); if (!it || !pn.classList.contains('editing') || at) return;
+        const it = [...pn.querySelectorAll('.item')].find(i => /^\s*Battery installed/.test((i.querySelector('.item-text') || i).textContent)); if (!it || !pn.classList.contains('editing') || at) return; edFold(it.closest('.section'), false);
         const sec = it.closest('.section'); if (sec && !it.offsetHeight) { const h = sec.querySelector('.section-header'); if (h) h.click(); }
         setTimeout(() => { if (at || !it.offsetHeight) return; window.scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + window.scrollY - 190), behavior: 'instant' }); it.classList.remove('lim-flash-row'); void it.offsetWidth; it.classList.add('lim-flash-row'); }, 120);
       }, 450);
@@ -8263,9 +8272,10 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   var b = document.getElementById('fabAll'), m = document.getElementById('fabMore'), o = document.getElementById('fabOth'), t = 0; if (!b) return;
   function other(on) { o.classList.toggle('show', on); o.tabIndex = on ? 0 : -1; m.textContent = on ? '\u25BE' : '\u25B4'; m.setAttribute('aria-expanded', String(on)); }
   function pos() { return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
-  function link() { return [].slice.call(document.querySelectorAll('.x-all')).filter(function (x) { return x.offsetParent !== null; })[0] || null; }
-  function items(l) { return [].slice.call(l.id === 'cr-all' ? document.querySelectorAll('#wx-body .wx-item') : l.closest('.shot-head') ? l.closest('.shot-head').parentElement.querySelectorAll('details') : l.closest('.panel').querySelectorAll('.section:not(.all-hidden)')); }
-  function isOpen(x) { if (x.tagName === 'DETAILS') return x.open; if (x.classList.contains('section')) return !x.classList.contains('collapsed'); x = x.querySelector('.cr-x'); return !!x && !x.hidden; }
+  function link() { return [].slice.call(document.querySelectorAll('.x-all')).filter(function (x) { return x.offsetParent !== null; })[0] || editing(); }
+  function editing() { var e = document.querySelector('.panel.active.editing'); return e && e.offsetParent !== null ? e.querySelector('.pc-top .x-all') : null; }   // 4.6.3c: also while customizing, where the page's own link is hidden
+  function items(l) { return [].slice.call(l.id === 'cr-all' ? document.querySelectorAll('#wx-body .wx-item') : l.closest('.shot-head') ? l.closest('.shot-head').parentElement.querySelectorAll('details') : l.closest('.panel').querySelectorAll(l.closest('.editing') ? '.section' : '.section:not(.all-hidden)')); }
+  function isOpen(x) { if (x.tagName === 'DETAILS') return x.open; if (x.classList.contains('section')) return !x.classList.contains(x.closest('.editing') ? 'ed-fold' : 'collapsed'); x = x.querySelector('.cr-x'); return !!x && !x.hidden; }
   function anyOpen(l) { return items(l).some(isOpen); }
   function cover() { var c = 0; [].slice.call(document.querySelectorAll('.header, .tabs')).forEach(function (x) { if (x.offsetParent === null) return; var p = getComputedStyle(x).position, r = x.getBoundingClientRect(); if ((p === 'sticky' || p === 'fixed') && r.top <= 2) c = Math.max(c, r.bottom); }); return Math.max(0, c); }
   function placeListUp() { return document.getElementById('to-top').textContent.indexOf('Close') >= 0; }
