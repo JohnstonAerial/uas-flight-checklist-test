@@ -942,6 +942,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .cx .cx-b{ position:absolute; right:0; top:0; bottom:0; width:44px; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .cx .cx-b svg{ width:20px; height:20px; padding:3px; box-sizing:border-box; border-radius:50%; background:var(--border); }
   .cx input:placeholder-shown + .cx-b{ display:none; }
+  .cx textarea{ flex:1 1 auto; width:100%; min-width:0; padding-right:44px; } .cx textarea:placeholder-shown + .cx-b{ display:none; } .cx textarea + .cx-b{ bottom:auto; height:44px; }
+  .xfer-code .cx { margin-top: 6px; } .xfer-code .cx .xfer-box { margin: 0; width: 100%; padding-right: 44px; } .body-bak .xfer-code .cx { margin: 0 16px; }
   .wx-search { display: flex; gap: 6px; }
   .wx-q-hint { font-size: 12px; color: var(--text-muted); margin: 6px 2px 0; }
   .wx-search input { flex: 1; min-width: 0; font-size: 16px; font-family: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
@@ -1677,7 +1679,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2a</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2b</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -3917,6 +3919,7 @@ function makeBkBanner(openBak) {
   d.querySelector('.bk-x').onclick = bkClear;
   return d;
 }
+function xferClearBox(b) { const t = b.parentElement.querySelector('.xfer-box'); t.value = ''; xferClearMsg(b.closest('.xfer')); t.focus(); }   // 4.6.2b
 function makeXfer() {
   const d = document.createElement('div');
   d.className = 'xfer';
@@ -3932,7 +3935,7 @@ function makeXfer() {
     '<button type="button" class="cust-btn xfer-paste" aria-expanded="false" onclick="xferPaste(this)">From code\u2026</button>' +
     '<input type="file" class="xfer-file" accept=".json,application/json,text/plain" hidden onchange="xferFileChosen(this)"></div>' +
     '<div class="xfer-code" hidden>' +
-    '<textarea class="xfer-box" rows="2" placeholder="Paste a backup code here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>' +
+    '<span class="cx"><textarea class="xfer-box" rows="2" placeholder="Paste a backup code here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button type="button" class="cx-b" aria-label="Clear the code" onclick="xferClearBox(this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>' +
     '<div class="xfer-btns rc"><button type="button" class="cust-btn" onclick="xferRestore(this)">Restore from code</button></div></div>' +
     '<div class="xfer-msg" role="status"></div>';
   return d;
