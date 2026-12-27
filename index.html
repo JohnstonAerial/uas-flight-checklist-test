@@ -1648,6 +1648,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .in-l a::after, .in-s a::after { margin-top: 0; transform: rotate(-45deg); }
     .in-c details[open] summary { font-weight: 700; } .in-c details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
     .in-c p { margin: 0; padding: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-c p b { color: var(--text); font-weight: 600; }
+    .in-bak { border: 1px solid var(--link); } .in-bak summary { font-size: 15.5px; font-weight: 700; } .in-bak summary svg { flex: none; width: 24px; height: 24px; } .in-bak summary::after { margin-top: -4px; } .in-bak[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+    .in-bak ul { margin: 0; padding: 0 0 14px 18px; } .in-bak li { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-bak li b { color: var(--text); font-weight: 600; }
     .in-n { padding: 12px 0 0; font-size: 14px; } .in-n p { padding: 4px 0 13px; }
     .in-go { display: block; min-height: 44px; margin: -8px 0 6px; padding: 0; border: 0; background: none; color: var(--link); font-family: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
     .in-l a, .in-s a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; box-sizing: border-box; color: var(--text); font-size: 14px; text-decoration: none; }
@@ -1696,7 +1698,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2o</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2p</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7566,8 +7568,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
+      ['Does it send notifications?', 'No. The checklist never sends alerts, so there is nothing to turn on. Open it before each flight to see the weather as it is now.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
-      ['How do I move to a new phone?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. Back up after changes too. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
+      ['How do I move to a new phone or tablet?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
       ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
@@ -7581,7 +7584,10 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Help inside the app', 'Help, What\u2019s new, backups and feedback are under the three dots at the top.'],
     ['Fixed', 'Golden hour no longer stops at midnight in the far north, and \u201CSun is down\u201D no longer shows there while the sun is up.']];
   const V = {
-    help: () => '<h2>Help</h2>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
+    // 4.6.2p: always open, and first: nothing else in Help matters as much if a phone is lost or a browser is cleared
+    help: () => '<h2>Help</h2><details class="in-c in-bak" data-q="bak" open><summary>' + BAK_IMG + '<span>Back up, back up, back up</span></summary><ul><li><b>Back up whenever you change something</b> you would hate to lose: a checklist, your drones and limits, saved spots or Shot Cards.</li>' +
+      '<li><b>Each browser and each Home Screen icon keeps its own copy.</b> They do not share with each other or with your other devices.</li><li><b>To match your devices,</b> save a file on one, send it to the other and restore it there. Restoring replaces the settings, tabs and lists there, and adds or updates Shot Cards.</li>' +
+      '<li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul><button type="button" class="in-go" data-to="bak" data-mark="">Open Back up &amp; restore \u203A</button></details>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
       '<div class="in-c in-l">' + ext(GUIDE_URL + '/blob/main/HOW-TO.md', 'Full guide on GitHub') + '</div>',
     new: () => '<h2>What\u2019s new in 4.6</h2><div class="in-c">' + NEWS.map(n => '<div class="in-n"><b>' + n[0] + '</b><p>' + n[1] + '</p></div>').join('') + '</div><div class="in-c in-l">' + ext(GUIDE_URL + '#readme', 'Earlier versions on GitHub') + '</div>',
     about: () => '<h2>About this app</h2><div class="in-c"><div class="in-n"><b>Drone Preflight Checklist ' + appVer() + '</b><p>Made by Johnston Aerial. Built by a Part 107 pilot, for pilots. Free to use, no account, and open source.</p></div>' +
