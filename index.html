@@ -1689,7 +1689,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2h</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2i</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -4545,12 +4545,17 @@ function stripViewSet(v) { stripView = v; store('wxStripView', v); if (lastDraw)
 function stripSpanSet(s) { stripSpan = s === '10d' ? '10d' : '12h'; stripDay = null; stripHour = null; store('wxStripSpan', stripSpan); if (lastDraw) lastDraw(); }
 // 4.6.2h: the place name on the Forecast card is a picker of your saved spots, so two places can be compared without going back up. It changes the place for the whole page.
 function fcPlaceHtml() {
-  const cl = t => String(t).replace(/[<>&"]/g, ''), now = cl(site ? site.name : 'My location'), all = loadSpots(); if (!all.length) return '<span class="hs-loc">' + now + '</span>';
+  const cl = t => String(t).replace(/[<>&"]/g, ''), now = cl(site ? site.name : 'My location'), all = loadSpots();
   const at = site ? spotAt(site.lat, site.lon) : -1, op = (v, t, on) => '<option value="' + v + '"' + (on ? ' selected' : '') + '>' + cl(t) + '</option>';
-  return '<span class="hs-loc"><span class="ws-chip hs-chip"><span class="hs-lab">' + now + '</span><select class="hs-sel" id="fc-place" aria-label="Place for the forecast and the whole page" onchange="fcPlace(this.value)">' + (site && at < 0 ? op('cur', site.name, true) : '') + op('me', 'My location', !site) + spotOrder(all.map((x, i) => [x, i])).map(x => op(x[1], x[0].name, x[1] === at)).join('') + '</select></span></span>';
+  return '<span class="hs-loc"><span class="ws-chip hs-chip"><span class="hs-lab">' + now + '</span><select class="hs-sel" id="fc-place" aria-label="Place for the forecast and the whole page" onchange="fcPlace(this.value)">' + (site && at < 0 ? op('cur', site.name, true) : '') + op('me', 'My location', !site) + spotOrder(all.map((x, i) => [x, i])).map(x => op(x[1], x[0].name, x[1] === at)).join('') + (all.length ? '' : op('add', 'Save a spot to compare\u2026')) + '</select></span></span>';
 }
 let fcStay = null;   // where the Forecast card was on the screen, while the new place loads
 function fcPlace(v) {
+  if (v === 'add') {   // 4.6.2i: no saved spots yet, so this line goes to Change or save at the top
+    const f = document.getElementById('fc-place'); if (f) f.value = site ? 'cur' : 'me';
+    if (document.getElementById('wx-picker').hidden) toggleLocPicker(); const t = document.querySelector('.wx-loc-btns .wx-loc-btn');
+    window.scrollTo({ top: 0, behavior: 'instant' }); if (t && document.activeElement !== document.getElementById('wx-q')) t.focus({ preventScroll: true }); return;
+  }
   if (v === 'cur') return; const s = v === 'me' ? null : loadSpots()[+v]; if (v !== 'me' && !s) return;
   const b = document.getElementById('wx-body'), st = b.querySelector('.wx-strip'), row = st.querySelector('.hs-row');
   fcStay = { top: st.getBoundingClientRect().top, left: row ? row.scrollLeft : 0, end: Date.now() + 30000, drawn: false };
