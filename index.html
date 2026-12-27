@@ -416,6 +416,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .newbar { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: calc(100% - 32px); max-width: 576px; margin: 10px auto 0; padding: 6px 6px 6px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17a: one-time "New" bar after an update */
   .newbar .nb-t { flex: 1 1 auto; min-width: 0; }
   .newbar .nb-t a { color: var(--link); font-weight: 600; white-space: nowrap; }
+  .newbar .nb-l { display: flex; flex-wrap: wrap; gap: 0 22px; } .newbar .nb-l a { display: inline-flex; align-items: center; min-height: 40px; }
   .newbar .nb-x { flex: 0 0 auto; font: inherit; font-size: 16px; line-height: 1; min-width: 34px; min-height: 34px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
   .pc-mini { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: space-between; align-items: center; flex: 1 1 100%; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 2px; }
   .pc-mini .reset-inline::before { content: '\21BA\00a0'; } .pc-mini .sec-all::before { content: '\21D5\00a0'; }
@@ -1698,7 +1699,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2q</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.2r</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -4342,7 +4343,7 @@ function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else 
 bigTextApply();
 // 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
 var GUIDE_URL = 'https://github.com/JohnstonAerial/uas-flight-checklist-test';   // the full guide; the public copy points to the public repo
-var NEW_ID = '4.6.0', NEW_KEY = 'uasNewSeen';
+var NEW_ID = '4.6.2', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
@@ -4356,10 +4357,10 @@ function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New:</b> a cleaner look. Help and backups are under the three dots. <a href="#">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New: Help that takes you there.</b> Tap an answer\u2019s link and it opens the right page.<span class="nb-l"><a href="#" data-i="help">Open Help \u203A</a><a href="#" data-i="new">What\u2019s new \u203A</a></span></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
-  const a = bar.querySelector('a'); a.onclick = e => { e.preventDefault(); done(); infoOpen('new'); };
+  bar.querySelectorAll('a').forEach(a => { a.onclick = e => { e.preventDefault(); done(); infoOpen(a.dataset.i); }; });
   hdr.after(bar);
 })();
 function trafficSet(s) { try { if (s === 'adsbx') localStorage.setItem('uasTraffic', 'adsbx'); else localStorage.removeItem('uasTraffic'); } catch (e) {} trafficApply(); }
@@ -7574,6 +7575,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
+    ['Help that takes you there', 'Most answers now have a link that opens the right page, and Back to Help returns you to the same answer. Backing up comes first.'],
+    ['Compare two places', 'On the Forecast card, tap the place name to switch between your saved spots without going back to the top.'],
+    ['A safer flight record', 'Closing Save flight record keeps what you typed for 12 hours. Clear the form is there when you want to start over.'],
+    ['Easier to use', 'An \u2715 clears any text box. Close and Expand all float at the bottom when you scroll.'],
+    ['Fixed in 4.6.2', 'Customize a list in Settings opens your list again, even when Shot Cards was the last thing you had open.'],
     ['A cleaner look', 'One card at the top tells you if the weather is within your limits, and why not. Tap any reading for the details.'],
     ['Update time at the top', 'See when the weather was last updated, right under the place name.'],
     ['Saved spots', 'Keep up to 50 places under Change or save, with your own names. You can save where you are standing, too.'],
