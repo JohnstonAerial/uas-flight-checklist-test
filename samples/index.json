@@ -269,6 +269,18 @@
     "Timelapse"
    ],
    "steps": 0
+  },
+  {
+   "file": "drone-camera-settings.json",
+   "id": "drone-camera-settings-reference",
+   "title": "Drone Camera Settings (any drone)",
+   "blurb": "A look-up card: aperture, shutter and ISO to start with, from full sun to fireworks, plus video. No check boxes.",
+   "tags": [
+    "Reference",
+    "Stills",
+    "Video"
+   ],
+   "steps": 0
   }
  ]
 }
