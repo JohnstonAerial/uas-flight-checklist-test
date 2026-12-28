@@ -1709,7 +1709,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.3e</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.3f</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -4462,7 +4462,7 @@ function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else 
 bigTextApply();
 // 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
 var GUIDE_URL = 'https://github.com/JohnstonAerial/uas-flight-checklist-test';   // the full guide; the public copy points to the public repo
-var NEW_ID = '4.6.2', NEW_KEY = 'uasNewSeen';
+var NEW_ID = '4.6.3', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
@@ -4476,7 +4476,7 @@ function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New: Help that takes you there.</b> Tap an answer\u2019s link and it opens the right page.<span class="nb-l"><a href="#" data-i="help">Open Help \u203A</a><a href="#" data-i="new">What\u2019s new \u203A</a></span></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New: a Back home section.</b> Charging moved there from Post-flight, with saving your files.<span class="nb-l"><a href="#" data-i="help">Open Help \u203A</a><a href="#" data-i="new">What\u2019s new \u203A</a></span></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
   bar.querySelectorAll('a').forEach(a => { a.onclick = e => { e.preventDefault(); done(); infoOpen(a.dataset.i); }; });
@@ -7677,8 +7677,6 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['Can I move an item to another section?', 'Yes. Tap <b>Customize</b>, then <b>Move to…</b> on the item and pick the section. It goes to the bottom of that section, where you can drag it into place. It moves on this tab only, and <b>Undo</b> shows for a few seconds.'],
-      ['Can I open or close everything at once?', 'Yes, for the readings, the checklist sections (also while you customize them) and an open Shot Card. When you have scrolled down and something is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.'],
       ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.', 'Open Change or save', 'spot'],
       ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.', 'Open Change or save', 'spot'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
@@ -7687,6 +7685,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.', 'Open Airspace', 'air']]],
     ['Checklist and records', [
       ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.', 'Open Customize', 'cust'],
+      ['Can I move an item to another section?', 'Yes. Tap <b>Customize</b>, then <b>Move to…</b> on the item and pick the section. It goes to the bottom of that section, where you can drag it into place. It moves on this tab only, and <b>Undo</b> shows for a few seconds.'],
+      ['Can I open or close everything at once?', 'Yes, for the readings, the checklist sections (also while you customize them) and an open Shot Card. When you have scrolled down and something is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.'],
       ['Can I copy a list to another tab, or hide a tab?', 'Yes, both are in <b>Customize</b>. To copy, open the tab you want to replace and tap <b>Clone another tab onto this one</b>. It asks before it replaces anything. To hide a tab you do not use, tap <b>Hide this tab</b>. Its list is kept, and you can bring it back from <b>Customize</b> on any other tab.', 'Open Customize', 'cust'],
       ['How do I flag an item or skip it?', 'Press and hold the item. Choose <b>Needs attention</b> to mark it amber, or <b>N/A</b> to leave it out of this flight.'],
       ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
@@ -7703,6 +7703,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
+    ['A Back home section', 'For what you do after you get back: cool and charge the batteries, save your files, clear the SD cards, clean the drone. Charging moved there from Post-flight, so you can finish Post-flight at the site.'],
+    ['Move an item to another section', 'Tap Customize, then Move to\u2026 on the item and pick the section. Undo shows for a few seconds.'],
+    ['Fold sections while you customize', 'Tap a section heading to fold it, so you can work on one section at a time.'],
+    ['Collapse all from anywhere', 'When you scroll down with something open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.'],
+    ['Fixed in 4.6.3', 'In the small-print PDF, one heading was printed on top of another.'],
     ['Help that takes you there', 'Most answers now have a link that opens the right page, and Back to Help returns you to the same answer. Backing up comes first.'],
     ['Compare two places', 'On the Forecast card, tap the place name to switch between your saved spots without going back to the top.'],
     ['A safer flight record', 'Closing Save flight record keeps what you typed for 12 hours. Clear the form is there when you want to start over.'],
