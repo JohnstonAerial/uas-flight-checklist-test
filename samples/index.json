@@ -166,6 +166,18 @@
    "steps": 26
   },
   {
+   "file": "night-sky-milky-way.json",
+   "id": "night-sky-milky-way-generic",
+   "title": "Night Sky and Milky Way (camera on a tripod)",
+   "blurb": "Stars and the Milky Way from the ground: pick the night, focus, first shot and star trails.",
+   "tags": [
+    "Night",
+    "Stills",
+    "Sky and water"
+   ],
+   "steps": 26
+  },
+  {
    "file": "storm-timelapse.json",
    "id": "storm-timelapse-generic",
    "title": "Storm Timelapse (any drone)",
