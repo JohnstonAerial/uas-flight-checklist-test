@@ -502,6 +502,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.5); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 5vh 12px 24px; -webkit-overflow-scrolling: touch; }
   .rec-box { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); }
   .rec-box h2 { font-size: 17px; margin: 0 0 12px; }
+  .ra .rec-box h2 { font-size: 19px; margin-bottom: 8px; } .ra p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; color: var(--text-muted); } .ra p.ra-b { margin-bottom: 8px; font-weight: 600; color: var(--text); }
+  .ra ul { margin: 0 0 14px; padding: 8px 12px 8px 30px; max-height: 26vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; background: var(--section-bg); font-size: 14px; line-height: 1.6; }
+  .ra .ra-x { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin-top: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 12px; background: transparent; color: var(--link); font: inherit; text-align: center; cursor: pointer; }
+  .ra .ra-x b { display: block; font-size: 15.5px; font-weight: 600; } .ra .ra-x small { display: block; margin-top: 1px; font-size: 13px; color: var(--text-muted); } .ra .ra-x.bad b { color: #e5484d; } .ra .ra-x.no { border: 0; min-height: 44px; }
   /* 4.6.2k: Save flight record: the title row with Close stays in sight while the form scrolls */
   .rec-overlay.rec-form { padding-top: 0; } .rec-form .rec-box { margin-top: 5vh; padding-top: 0; }
   .rec-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -18px; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 6px 18px; background: var(--card); border-radius: 16px 16px 0 0; }
@@ -1713,7 +1717,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.5c</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.5d</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -4208,8 +4212,13 @@ function xferApply(el, obj) {
   if (typeof shotRaw === 'string' && shotRaw.length < 2500000 && window.shotMerge) { try { const a = JSON.parse(shotRaw); if (Array.isArray(a)) shotN = a.length; } catch (e) {} }
   const withProg = XFER_PROGRESS in data;
   const when = obj.at ? new Date(obj.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'an earlier time';
+  // 4.6.5d: cards here that are not in the backup: ask whether to remove or keep them. Never asked when the backup has no cards.
+  let extra = []; if (shotN && window.shotExtra) { try { extra = window.shotExtra(JSON.parse(shotRaw)); } catch (e) {} }
+  if (extra.length) { xferAsk(el, when, withProg, note, shotN, extra, go); return; }
   if (!confirm('Replace this browser\'s settings' + (withProg ? ' and progress' : '') + ' with the backup from ' + when + '?' + (shotN ? ' Its ' + shotN + (shotN === 1 ? ' shot card' : ' shot cards') + ' will be added or updated. No cards here are removed.' : '') + note)) return;
-  if (shotN) { try { window.shotMerge(JSON.parse(shotRaw)); } catch (e) {} }
+  go(false);
+  function go(match) {
+  if (shotN) { try { window.shotMerge(JSON.parse(shotRaw), match); } catch (e) {} }
   XFER_KEYS.forEach(k => {
     if (k === XFER_PROGRESS && !withProg) return;               // no progress in the backup: keep what is here
     if (k === 'uasSpots' && !(k in data)) return;               // 4.6.0q: a backup with no saved spots (any made before 4.6) leaves yours alone
@@ -4218,6 +4227,25 @@ function xferApply(el, obj) {
   const len = (k, f) => { try { const v = JSON.parse(data[k] || 'null'), a = f ? f(v) : v; return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } }, say = (n, w) => n ? n + ' ' + w + (n === 1 ? '' : 's') : '';
   try { sessionStorage.setItem('uasRestored', ['settings', withProg ? 'progress' : '', say(len('uasDrones', v => v && v.list), 'drone'), say(len('uasSpots'), 'saved spot'), say(shotN, 'shot card')].filter(Boolean).join(', ')); } catch (e) {}
   location.replace(location.pathname + location.search);       // fresh load, starts at the top
+  }
+}
+function xferAsk(el, when, withProg, note, n, extra, go) {
+  const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, many = (k) => k + (k === 1 ? ' shot card' : ' shot cards'), k = extra.length;
+  const back = document.activeElement, ov = E('div', 'rec-overlay ra'), bx = E('div', 'rec-box'); bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-modal', 'true'); bx.setAttribute('aria-labelledby', 'ra-t');
+  const h = E('h2', null, 'Restore this backup?'); h.id = 'ra-t'; bx.append(h, E('p', null, 'It is from ' + when + '. It replaces this browser\'s settings' + (withProg ? ' and progress' : '') + '.' + note));
+  bx.append(E('p', 'ra-b', 'The backup has ' + many(n) + '. This device has ' + k + (k === 1 ? ' other that is' : ' others that are') + ' not in it:'));
+  const ul = E('ul'); ul.tabIndex = 0; ul.setAttribute('aria-label', 'Cards not in the backup'); extra.forEach(t => ul.append(E('li', null, t))); bx.append(ul);
+  const B = (t, sub, c, f) => { const b = E('button', 'ra-x ' + c); b.type = 'button'; b.append(E('b', null, t)); if (sub) b.append(E('small', null, sub)); b.onclick = f; bx.append(b); return b; };
+  const shut = () => { ov.remove(); document.removeEventListener('keydown', key, true); try { if (back && back.focus) back.focus({ preventScroll: true }); } catch (e) {} };
+  const first = B('Keep ' + (k === 1 ? 'it' : 'them') + ' too', 'Adds and updates cards. Removes none.', '', () => { shut(); go(false); });
+  B('Match the backup', 'Removes ' + (k === 1 ? 'that card' : 'those ' + k + ' cards') + ' from this device.', 'bad', () => { shut(); go(true); });
+  const last = B('Cancel', '', 'no', shut);
+  function key(e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); return; }
+    if (e.key !== 'Tab') return; const a = document.activeElement;
+    if (e.shiftKey && (a === ul || !ov.contains(a))) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (a === last || !ov.contains(a))) { e.preventDefault(); ul.focus(); }
+  }
+  ov.append(bx); ov.onclick = (e) => { if (e.target === ov) shut(); }; document.addEventListener('keydown', key, true); document.body.append(ov); first.focus({ preventScroll: true });
 }
 async function xferRestore(btn) {
   const box = btn.closest('.xfer').querySelector('.xfer-box');
@@ -7699,7 +7727,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['What are Shot Cards?', 'A checklist and reference card for one kind of shot, like a sunset timelapse. A card can hold steps to tick off, camera settings to glance at, and notes to remember.<br><br>On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to add ready-made ones.', 'Open Shot Cards', 'shots'],
       ['How do I find a card in a long list?', 'Tap a filter above the cards. Tap more than one to narrow the list.', 'Open Shot Cards', 'shots'],
       ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr'],
-      ['How do I remove several Shot Cards at once?', 'On <b>Shot Cards</b>, tap the three dots, then <b>Remove several cards</b>. Tap <b>Samples</b> or a tag to narrow the list, tick the cards, then tap <b>Remove</b>. They come off this device only, and <b>Undo</b> shows right after. Restoring a backup never removes cards, so do this on each device.']]],
+      ['How do I remove several Shot Cards at once?', 'On <b>Shot Cards</b>, tap the three dots, then <b>Remove several cards</b>. Tap <b>Samples</b> or a tag to narrow the list, tick the cards, then tap <b>Remove</b>. They come off this device only, and <b>Undo</b> shows right after. On your other devices, restore a backup from this one and tap <b>Match the backup</b>.'],
+      ['Does restoring a backup remove my Shot Cards?', 'Only if you say so. If this device has cards that are not in the backup, it lists them and asks. <b>Keep them too</b> leaves them alone. <b>Match the backup</b> removes them, so you end up with just the cards in the backup.', 'Open Back up & restore', 'bak']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
       ['Does it send notifications?', 'No. The checklist never sends alerts, so there is nothing to turn on. Open it before each flight to see the weather as it is now.'],
@@ -7710,6 +7739,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const NEWS = [
     ['Two new sample Shot Cards', 'Night Sky is for stars and the Milky Way with a camera on a tripod. Drone Camera Settings has starting numbers from full sun to fireworks. On Shot Cards, tap the three dots, then Look at the sample cards.'],
     ['Remove several Shot Cards at once', 'On Shot Cards, tap the three dots, then Remove several cards. Tap Samples to see only the samples. Undo shows right after.'],
+    ['Restore can match your backup', 'If this device has Shot Cards that are not in the backup, restoring now asks whether to keep them or remove them.'],
     ['A Back home section', 'For what you do after you get back: cool and charge the batteries, save your files, clear the SD cards, clean the drone. Charging moved there from Post-flight, so you can finish Post-flight at the site.'],
     ['Move an item to another section', 'Tap Customize, then Move to\u2026 on the item and pick the section. Undo shows for a few seconds.'],
     ['Fold sections while you customize', 'Tap a section heading to fold it, so you can work on one section at a time.'],
@@ -8346,10 +8376,17 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   // 4.6.2o: opened from Help. A card being edited is left as it is.
   window.shotShow = function (tag) { if (st.edit) { document.body.classList.add('shots-on'); return; } window.shotOpen(); if (tag && !st.tagr && cards.length > 1) openTagger(); };
   window.shotTagEnd = function () { if (st.tagr && !st.tagr.tag && !Object.keys(st.tagr.sel).some(function (k) { return st.tagr.sel[k]; })) { st.tagr = null; if (!st.edit) render(); } };
-  // Used by Restore: add or update cards by id, never remove any
-  window.shotMerge = function (arr) {
+  // Used by Restore: titles of the cards here that are not in the backup (none if the backup has no usable card)
+  function idsOf(arr) { var o = {}, n = 0; (Array.isArray(arr) ? arr : []).forEach(function (raw) { var c = clean(raw); if (c && !o[c.id]) { o[c.id] = 1; n++; } }); return n ? o : null; }
+  window.shotExtra = function (arr) {
+    var o = idsOf(arr), fresh = jget(KEY, []); if (!o || !Array.isArray(fresh)) return [];
+    return fresh.filter(function (c) { return c && c.id && !o[c.id]; }).map(function (c) { return String(c.title); }).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  };
+  // Used by Restore: add or update cards by id. Only with match are the cards that are not in the backup removed
+  window.shotMerge = function (arr, match) {
     if (!Array.isArray(arr)) return 0; var n = 0;
     var fresh = jget(KEY, []); if (Array.isArray(fresh)) cards = fresh;   // another tab may have changed the cards
+    var o = match && idsOf(arr); if (o) { cards = cards.filter(function (c) { if (o[c.id]) return true; delete ticks[c.id]; return false; }); }
     arr.forEach(function (raw) {
       var c = clean(raw); if (!c) return;
       var i = cards.findIndex(function (x) { return x.id === c.id; });
