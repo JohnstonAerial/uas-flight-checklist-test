@@ -1717,7 +1717,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.5f</p>
+      <p id="verTap">🧪 TEST COPY · <span class="tg">Weather, airspace and your checklist in one place · </span>v4.6.6a</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7364,8 +7364,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function clearBar() { const b = document.getElementById('lim-back'); if (b) b.remove(); }
   const _sv = setView;
   setView = function (v, noSave) { if (v !== 'set') clearBar(); return _sv.apply(this, arguments); };
+  // 4.6.6a: Customize left on covered the page a shortcut was opening, so it ends first
+  function endCust() { const p = document.querySelector('.panel.editing'), c = p && p.querySelector('.cust-toggle'); if (c) toggleEdit(c); }
   window.limOpen = function (kind) {
     backY = window.scrollY;
+    endCust();
     clearBar();
     setView('set', true);
     const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back';
@@ -7377,7 +7380,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   // 4.6.2k: "change in Settings" on Save flight record opens the PDF page, with a bar back to the form as it was
   window.recPdfOpen = function (btn, keep) {
     const y0 = window.scrollY, prev = (document.body.className.match(/view-(wx|ck)/) || [0, 'ck'])[1];
-    clearBar(); setView('set', true); setSection('tg-set');
+    endCust(); clearBar(); setView('set', true); setSection('tg-set');
     const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back';
     bar.innerHTML = '<button type="button">\u2190 Back to flight record<small>PDF</small></button>';
     bar.querySelector('button').onclick = () => { setView(prev, true); setTimeout(() => { window.scrollTo(0, y0); openRecord(btn, keep); }, 30); };
@@ -7388,7 +7391,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     const c = e.target.closest && e.target.closest('.saved-chg'); if (!c) return;
     e.preventDefault();
     const prev = (document.body.className.match(/view-(wx|ck|set)/) || [0, 'ck'])[1], y0 = window.scrollY;
-    clearBar(); setView('set', true);
+    endCust(); clearBar(); setView('set', true);
     const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back';
     bar.innerHTML = '<button type="button">\u2190 Back to Checklist<small>Clear saved progress</small></button>';
     bar.querySelector('button').onclick = () => { setView(prev === 'set' ? 'ck' : prev, true); setTimeout(() => window.scrollTo(0, y0), 30); };
