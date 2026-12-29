@@ -1133,11 +1133,12 @@ None about you. There are no accounts and no ads, and nothing in the page identi
 To show weather for where you are. If you say no, tap **Change** and search for a town, postal code (ZIP code in the USA) or coordinates instead.
 
 **Does it work offline?**
-Yes. Open it once with a connection and it opens again with none, and your checks keep saving. Live weather, radar, KP index, airport reports and place search need a connection. When you're back online the app loads the newest version. On an iPhone or iPad, open the Home Screen icon once with a signal too, since it keeps its own storage. See [Use it with no signal](HOW-TO.md#use-it-with-no-signal).
+Yes. Open it once with a connection and it opens again with none, and your checks keep saving. Live weather, radar, KP index, airport reports and place search need a connection. When you're back online the app loads the newest version. On an iPhone or iPad, open the Home Screen app once with a signal too, since it keeps its own storage. See [Use it with no signal](HOW-TO.md#use-it-with-no-signal).
 
 **How do I put it on my Home Screen like an app?**
 - **iPhone / iPad (Safari):** tap Share → **Add to Home Screen**
 - **Android (Chrome):** tap the ⋮ menu → **Install app** (or **Add to Home screen**)
+- **Mac (Safari):** choose **File → Add to Dock**
 - **Computer (Chrome or Edge):** click the install icon at the right end of the address bar
 
 On an iPhone or iPad the Home Screen app keeps its own saved data, separate from Safari, so set it up once and use that one. Use **Back up & restore** to bring your settings across.

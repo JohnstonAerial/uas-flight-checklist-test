@@ -29,7 +29,7 @@ On a long page, a small **↑ Top** button appears at the bottom right after you
 
 The app remembers the tab you used last on that device. Tapping **Customize** in Settings takes you to the checklist so you can edit it. Backing up and restoring work the same from any tab, because they save everything the app has stored on that device.
 
-**Change the place you're checking.** On **Conditions**, tap **Change**, then tap the search box. Your saved places (the last 10) drop down; type to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
+**Change the place you're checking.** On **Conditions**, tap **Change**, then tap the search box. Your saved spots and up to 10 recent places drop down; type to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
 
 **Check the sky for this place in Afterglow.** On **Conditions**, under the Golden hour times, tap **Afterglow sky forecast and planner**. Afterglow opens with the place you are checking already chosen, so you can see tonight's sunset or tomorrow's sunrise forecast for the same spot. A phone or tablet opens it in the same tab: tap Back to return. In a Home Screen app it opens over this app: tap **X** to come back. Afterglow also has a **Drone Preflight Checklist** button that brings you back here with its place.
 
@@ -87,7 +87,7 @@ Back up on the first device, send the file or code to the second (AirDrop, email
 
 - **Progress expires, even in a backup.** Your ticks are kept for the time set under **Clear saved progress after** (12 hours unless you changed it; on the **Checklist** tab, tap **change** at the end of the "clears after" note to open that setting), counted from the last time you ticked something. If you restore a backup after that time has passed, the app restores your setup, leaves the old ticks out and tells you the progress has expired. So a backup with progress works for moving to another device today, not for storing for later.
 - **Restoring replaces everything on that device:** tabs, hidden and added items, units and saved places. If you want to keep what you have, save a backup of it first.
-- **Each place keeps its own copy.** Safari and the Home Screen icon on the same iPhone store their settings separately. You can back up from one and restore into the other. That's an easy way to move to the Home Screen app.
+- **Each place keeps its own copy.** Safari and the Home Screen app on the same iPhone store their settings separately. You can back up from one and restore into the other. That's an easy way to move to the Home Screen app.
 - **You can restore on the same device too.** It's a quick way to undo a round of changes you regret, if you saved a backup first.
 - **Uncheck all and Restore original list are different.** **Uncheck all** on the main screen clears only your ticks, flags and N/A marks on that tab. **Restore original list**, in the customize panel, undoes your customizing on that tab: hidden items come back, items you added are removed and the tab name and icon are reset.
 - **Your files are yours.** They're plain text files that stay on your device or wherever you put them. Nothing is sent to the website.
@@ -238,7 +238,7 @@ The checklist works with no signal. Once you've opened the app **once with a con
 1. Open the app once while you have a signal (home Wi-Fi is fine).
 2. Close it, switch on airplane mode, and open it again to check it loads.
 
-**iPhone and iPad:** a Home Screen icon has its own storage, separate from Safari. If you use the icon, open it once with a signal as well.
+**iPhone and iPad:** the Home Screen app has its own storage, separate from Safari. If you use it, open it once with a signal as well.
 
 Still worth doing: the checklist's own tip to screenshot your mission brief. The app is offline-ready, but your brief, airspace map and NOTAMs aren't.
 
